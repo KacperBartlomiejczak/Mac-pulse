@@ -1,0 +1,19 @@
+{
+  "" : {
+    "diagnostics" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulse-p.build/Objects-normal/arm64/MacPulse-primary.dia",
+    "emit-module-dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulse-p.build/Objects-normal/arm64/MacPulse-primary-emit-module.d",
+    "emit-module-diagnostics" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulse-p.build/Objects-normal/arm64/MacPulse-primary-emit-module.dia",
+    "pch" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulse-p.build/Objects-normal/arm64/MacPulse-primary-Bridging-header.pch",
+    "swift-dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulse-p.build/Objects-normal/arm64/MacPulse-primary.swiftdeps"
+  },
+  "/Users/kacperbartlomiejczak/Developer/macos-app/Sources/MacPulse/MacPulseApp.swift" : {
+    "const-values" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulse-p.build/Objects-normal/arm64/MacPulseApp.swiftconstvalues",
+    "dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulse-p.build/Objects-normal/arm64/MacPulseApp.d",
+    "diagnostics" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulse-p.build/Objects-normal/arm64/MacPulseApp.dia",
+    "index-unit-output-path" : "/MacPulse.build/Debug/MacPulse-p.build/Objects-normal/arm64/MacPulseApp.o",
+    "llvm-bc" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulse-p.build/Objects-normal/arm64/MacPulseApp.bc",
+    "object" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulse-p.build/Objects-normal/arm64/MacPulseApp.o",
+    "swift-dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulse-p.build/Objects-normal/arm64/MacPulseApp.swiftdeps",
+    "swiftmodule" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulse-p.build/Objects-normal/arm64/MacPulseApp~partial.swiftmodule"
+  }
+}

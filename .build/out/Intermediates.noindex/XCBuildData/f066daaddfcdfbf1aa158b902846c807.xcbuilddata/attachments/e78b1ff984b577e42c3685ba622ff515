@@ -1,0 +1,689 @@
+{
+  "" : {
+    "diagnostics" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/MacPulseCore-primary.dia",
+    "emit-module-dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/MacPulseCore-primary-emit-module.d",
+    "emit-module-diagnostics" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/MacPulseCore-primary-emit-module.dia",
+    "pch" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/MacPulseCore-primary-Bridging-header.pch",
+    "swift-dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/MacPulseCore-primary.swiftdeps"
+  },
+  "/Users/kacperbartlomiejczak/Developer/macos-app/Sources/MacPulseCore/Dashboard/DashboardView.swift" : {
+    "const-values" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DashboardView.swiftconstvalues",
+    "dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DashboardView.d",
+    "diagnostics" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DashboardView.dia",
+    "index-unit-output-path" : "/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DashboardView.o",
+    "llvm-bc" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DashboardView.bc",
+    "object" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DashboardView.o",
+    "swift-dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DashboardView.swiftdeps",
+    "swiftmodule" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DashboardView~partial.swiftmodule"
+  },
+  "/Users/kacperbartlomiejczak/Developer/macos-app/Sources/MacPulseCore/Dashboard/DashboardViewModel.swift" : {
+    "const-values" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DashboardViewModel.swiftconstvalues",
+    "dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DashboardViewModel.d",
+    "diagnostics" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DashboardViewModel.dia",
+    "index-unit-output-path" : "/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DashboardViewModel.o",
+    "llvm-bc" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DashboardViewModel.bc",
+    "object" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DashboardViewModel.o",
+    "swift-dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DashboardViewModel.swiftdeps",
+    "swiftmodule" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DashboardViewModel~partial.swiftmodule"
+  },
+  "/Users/kacperbartlomiejczak/Developer/macos-app/Sources/MacPulseCore/Dashboard/MetricCardView.swift" : {
+    "const-values" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/MetricCardView.swiftconstvalues",
+    "dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/MetricCardView.d",
+    "diagnostics" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/MetricCardView.dia",
+    "index-unit-output-path" : "/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/MetricCardView.o",
+    "llvm-bc" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/MetricCardView.bc",
+    "object" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/MetricCardView.o",
+    "swift-dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/MetricCardView.swiftdeps",
+    "swiftmodule" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/MetricCardView~partial.swiftmodule"
+  },
+  "/Users/kacperbartlomiejczak/Developer/macos-app/Sources/MacPulseCore/Dashboard/PlaceholderFeatureView.swift" : {
+    "const-values" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/PlaceholderFeatureView.swiftconstvalues",
+    "dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/PlaceholderFeatureView.d",
+    "diagnostics" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/PlaceholderFeatureView.dia",
+    "index-unit-output-path" : "/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/PlaceholderFeatureView.o",
+    "llvm-bc" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/PlaceholderFeatureView.bc",
+    "object" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/PlaceholderFeatureView.o",
+    "swift-dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/PlaceholderFeatureView.swiftdeps",
+    "swiftmodule" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/PlaceholderFeatureView~partial.swiftmodule"
+  },
+  "/Users/kacperbartlomiejczak/Developer/macos-app/Sources/MacPulseCore/DesignSystem/GamingButtonStyle.swift" : {
+    "const-values" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/GamingButtonStyle.swiftconstvalues",
+    "dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/GamingButtonStyle.d",
+    "diagnostics" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/GamingButtonStyle.dia",
+    "index-unit-output-path" : "/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/GamingButtonStyle.o",
+    "llvm-bc" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/GamingButtonStyle.bc",
+    "object" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/GamingButtonStyle.o",
+    "swift-dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/GamingButtonStyle.swiftdeps",
+    "swiftmodule" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/GamingButtonStyle~partial.swiftmodule"
+  },
+  "/Users/kacperbartlomiejczak/Developer/macos-app/Sources/MacPulseCore/DesignSystem/GlassCard.swift" : {
+    "const-values" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/GlassCard.swiftconstvalues",
+    "dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/GlassCard.d",
+    "diagnostics" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/GlassCard.dia",
+    "index-unit-output-path" : "/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/GlassCard.o",
+    "llvm-bc" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/GlassCard.bc",
+    "object" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/GlassCard.o",
+    "swift-dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/GlassCard.swiftdeps",
+    "swiftmodule" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/GlassCard~partial.swiftmodule"
+  },
+  "/Users/kacperbartlomiejczak/Developer/macos-app/Sources/MacPulseCore/DesignSystem/GradientProgressBar.swift" : {
+    "const-values" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/GradientProgressBar.swiftconstvalues",
+    "dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/GradientProgressBar.d",
+    "diagnostics" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/GradientProgressBar.dia",
+    "index-unit-output-path" : "/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/GradientProgressBar.o",
+    "llvm-bc" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/GradientProgressBar.bc",
+    "object" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/GradientProgressBar.o",
+    "swift-dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/GradientProgressBar.swiftdeps",
+    "swiftmodule" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/GradientProgressBar~partial.swiftmodule"
+  },
+  "/Users/kacperbartlomiejczak/Developer/macos-app/Sources/MacPulseCore/DesignSystem/MetricSparklineChart.swift" : {
+    "const-values" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/MetricSparklineChart.swiftconstvalues",
+    "dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/MetricSparklineChart.d",
+    "diagnostics" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/MetricSparklineChart.dia",
+    "index-unit-output-path" : "/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/MetricSparklineChart.o",
+    "llvm-bc" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/MetricSparklineChart.bc",
+    "object" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/MetricSparklineChart.o",
+    "swift-dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/MetricSparklineChart.swiftdeps",
+    "swiftmodule" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/MetricSparklineChart~partial.swiftmodule"
+  },
+  "/Users/kacperbartlomiejczak/Developer/macos-app/Sources/MacPulseCore/DesignSystem/ThemeColors.swift" : {
+    "const-values" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ThemeColors.swiftconstvalues",
+    "dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ThemeColors.d",
+    "diagnostics" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ThemeColors.dia",
+    "index-unit-output-path" : "/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ThemeColors.o",
+    "llvm-bc" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ThemeColors.bc",
+    "object" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ThemeColors.o",
+    "swift-dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ThemeColors.swiftdeps",
+    "swiftmodule" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ThemeColors~partial.swiftmodule"
+  },
+  "/Users/kacperbartlomiejczak/Developer/macos-app/Sources/MacPulseCore/DesignSystem/ThemeSpacing.swift" : {
+    "const-values" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ThemeSpacing.swiftconstvalues",
+    "dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ThemeSpacing.d",
+    "diagnostics" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ThemeSpacing.dia",
+    "index-unit-output-path" : "/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ThemeSpacing.o",
+    "llvm-bc" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ThemeSpacing.bc",
+    "object" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ThemeSpacing.o",
+    "swift-dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ThemeSpacing.swiftdeps",
+    "swiftmodule" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ThemeSpacing~partial.swiftmodule"
+  },
+  "/Users/kacperbartlomiejczak/Developer/macos-app/Sources/MacPulseCore/DesignSystem/ThemeTypography.swift" : {
+    "const-values" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ThemeTypography.swiftconstvalues",
+    "dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ThemeTypography.d",
+    "diagnostics" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ThemeTypography.dia",
+    "index-unit-output-path" : "/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ThemeTypography.o",
+    "llvm-bc" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ThemeTypography.bc",
+    "object" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ThemeTypography.o",
+    "swift-dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ThemeTypography.swiftdeps",
+    "swiftmodule" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ThemeTypography~partial.swiftmodule"
+  },
+  "/Users/kacperbartlomiejczak/Developer/macos-app/Sources/MacPulseCore/DiskScanner/DiskFileCategory.swift" : {
+    "const-values" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskFileCategory.swiftconstvalues",
+    "dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskFileCategory.d",
+    "diagnostics" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskFileCategory.dia",
+    "index-unit-output-path" : "/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskFileCategory.o",
+    "llvm-bc" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskFileCategory.bc",
+    "object" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskFileCategory.o",
+    "swift-dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskFileCategory.swiftdeps",
+    "swiftmodule" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskFileCategory~partial.swiftmodule"
+  },
+  "/Users/kacperbartlomiejczak/Developer/macos-app/Sources/MacPulseCore/DiskScanner/DiskItemIconCache.swift" : {
+    "const-values" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskItemIconCache.swiftconstvalues",
+    "dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskItemIconCache.d",
+    "diagnostics" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskItemIconCache.dia",
+    "index-unit-output-path" : "/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskItemIconCache.o",
+    "llvm-bc" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskItemIconCache.bc",
+    "object" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskItemIconCache.o",
+    "swift-dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskItemIconCache.swiftdeps",
+    "swiftmodule" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskItemIconCache~partial.swiftmodule"
+  },
+  "/Users/kacperbartlomiejczak/Developer/macos-app/Sources/MacPulseCore/DiskScanner/DiskScanEntry.swift" : {
+    "const-values" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScanEntry.swiftconstvalues",
+    "dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScanEntry.d",
+    "diagnostics" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScanEntry.dia",
+    "index-unit-output-path" : "/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScanEntry.o",
+    "llvm-bc" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScanEntry.bc",
+    "object" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScanEntry.o",
+    "swift-dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScanEntry.swiftdeps",
+    "swiftmodule" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScanEntry~partial.swiftmodule"
+  },
+  "/Users/kacperbartlomiejczak/Developer/macos-app/Sources/MacPulseCore/DiskScanner/DiskScanItemKind.swift" : {
+    "const-values" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScanItemKind.swiftconstvalues",
+    "dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScanItemKind.d",
+    "diagnostics" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScanItemKind.dia",
+    "index-unit-output-path" : "/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScanItemKind.o",
+    "llvm-bc" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScanItemKind.bc",
+    "object" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScanItemKind.o",
+    "swift-dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScanItemKind.swiftdeps",
+    "swiftmodule" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScanItemKind~partial.swiftmodule"
+  },
+  "/Users/kacperbartlomiejczak/Developer/macos-app/Sources/MacPulseCore/DiskScanner/DiskScanLocationPreset.swift" : {
+    "const-values" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScanLocationPreset.swiftconstvalues",
+    "dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScanLocationPreset.d",
+    "diagnostics" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScanLocationPreset.dia",
+    "index-unit-output-path" : "/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScanLocationPreset.o",
+    "llvm-bc" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScanLocationPreset.bc",
+    "object" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScanLocationPreset.o",
+    "swift-dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScanLocationPreset.swiftdeps",
+    "swiftmodule" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScanLocationPreset~partial.swiftmodule"
+  },
+  "/Users/kacperbartlomiejczak/Developer/macos-app/Sources/MacPulseCore/DiskScanner/DiskScanProgress.swift" : {
+    "const-values" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScanProgress.swiftconstvalues",
+    "dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScanProgress.d",
+    "diagnostics" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScanProgress.dia",
+    "index-unit-output-path" : "/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScanProgress.o",
+    "llvm-bc" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScanProgress.bc",
+    "object" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScanProgress.o",
+    "swift-dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScanProgress.swiftdeps",
+    "swiftmodule" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScanProgress~partial.swiftmodule"
+  },
+  "/Users/kacperbartlomiejczak/Developer/macos-app/Sources/MacPulseCore/DiskScanner/DiskScanResult.swift" : {
+    "const-values" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScanResult.swiftconstvalues",
+    "dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScanResult.d",
+    "diagnostics" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScanResult.dia",
+    "index-unit-output-path" : "/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScanResult.o",
+    "llvm-bc" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScanResult.bc",
+    "object" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScanResult.o",
+    "swift-dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScanResult.swiftdeps",
+    "swiftmodule" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScanResult~partial.swiftmodule"
+  },
+  "/Users/kacperbartlomiejczak/Developer/macos-app/Sources/MacPulseCore/DiskScanner/DiskScanRowView.swift" : {
+    "const-values" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScanRowView.swiftconstvalues",
+    "dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScanRowView.d",
+    "diagnostics" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScanRowView.dia",
+    "index-unit-output-path" : "/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScanRowView.o",
+    "llvm-bc" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScanRowView.bc",
+    "object" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScanRowView.o",
+    "swift-dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScanRowView.swiftdeps",
+    "swiftmodule" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScanRowView~partial.swiftmodule"
+  },
+  "/Users/kacperbartlomiejczak/Developer/macos-app/Sources/MacPulseCore/DiskScanner/DiskScanSizeThreshold.swift" : {
+    "const-values" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScanSizeThreshold.swiftconstvalues",
+    "dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScanSizeThreshold.d",
+    "diagnostics" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScanSizeThreshold.dia",
+    "index-unit-output-path" : "/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScanSizeThreshold.o",
+    "llvm-bc" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScanSizeThreshold.bc",
+    "object" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScanSizeThreshold.o",
+    "swift-dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScanSizeThreshold.swiftdeps",
+    "swiftmodule" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScanSizeThreshold~partial.swiftmodule"
+  },
+  "/Users/kacperbartlomiejczak/Developer/macos-app/Sources/MacPulseCore/DiskScanner/DiskScanSortField.swift" : {
+    "const-values" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScanSortField.swiftconstvalues",
+    "dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScanSortField.d",
+    "diagnostics" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScanSortField.dia",
+    "index-unit-output-path" : "/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScanSortField.o",
+    "llvm-bc" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScanSortField.bc",
+    "object" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScanSortField.o",
+    "swift-dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScanSortField.swiftdeps",
+    "swiftmodule" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScanSortField~partial.swiftmodule"
+  },
+  "/Users/kacperbartlomiejczak/Developer/macos-app/Sources/MacPulseCore/DiskScanner/DiskScannerProvider.swift" : {
+    "const-values" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScannerProvider.swiftconstvalues",
+    "dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScannerProvider.d",
+    "diagnostics" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScannerProvider.dia",
+    "index-unit-output-path" : "/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScannerProvider.o",
+    "llvm-bc" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScannerProvider.bc",
+    "object" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScannerProvider.o",
+    "swift-dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScannerProvider.swiftdeps",
+    "swiftmodule" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScannerProvider~partial.swiftmodule"
+  },
+  "/Users/kacperbartlomiejczak/Developer/macos-app/Sources/MacPulseCore/DiskScanner/DiskScannerView.swift" : {
+    "const-values" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScannerView.swiftconstvalues",
+    "dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScannerView.d",
+    "diagnostics" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScannerView.dia",
+    "index-unit-output-path" : "/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScannerView.o",
+    "llvm-bc" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScannerView.bc",
+    "object" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScannerView.o",
+    "swift-dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScannerView.swiftdeps",
+    "swiftmodule" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScannerView~partial.swiftmodule"
+  },
+  "/Users/kacperbartlomiejczak/Developer/macos-app/Sources/MacPulseCore/DiskScanner/DiskScannerViewModel.swift" : {
+    "const-values" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScannerViewModel.swiftconstvalues",
+    "dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScannerViewModel.d",
+    "diagnostics" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScannerViewModel.dia",
+    "index-unit-output-path" : "/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScannerViewModel.o",
+    "llvm-bc" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScannerViewModel.bc",
+    "object" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScannerViewModel.o",
+    "swift-dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScannerViewModel.swiftdeps",
+    "swiftmodule" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScannerViewModel~partial.swiftmodule"
+  },
+  "/Users/kacperbartlomiejczak/Developer/macos-app/Sources/MacPulseCore/DiskScanner/LiveDiskScannerService.swift" : {
+    "const-values" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/LiveDiskScannerService.swiftconstvalues",
+    "dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/LiveDiskScannerService.d",
+    "diagnostics" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/LiveDiskScannerService.dia",
+    "index-unit-output-path" : "/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/LiveDiskScannerService.o",
+    "llvm-bc" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/LiveDiskScannerService.bc",
+    "object" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/LiveDiskScannerService.o",
+    "swift-dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/LiveDiskScannerService.swiftdeps",
+    "swiftmodule" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/LiveDiskScannerService~partial.swiftmodule"
+  },
+  "/Users/kacperbartlomiejczak/Developer/macos-app/Sources/MacPulseCore/DiskScanner/QuickLookPreviewController.swift" : {
+    "const-values" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/QuickLookPreviewController.swiftconstvalues",
+    "dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/QuickLookPreviewController.d",
+    "diagnostics" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/QuickLookPreviewController.dia",
+    "index-unit-output-path" : "/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/QuickLookPreviewController.o",
+    "llvm-bc" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/QuickLookPreviewController.bc",
+    "object" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/QuickLookPreviewController.o",
+    "swift-dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/QuickLookPreviewController.swiftdeps",
+    "swiftmodule" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/QuickLookPreviewController~partial.swiftmodule"
+  },
+  "/Users/kacperbartlomiejczak/Developer/macos-app/Sources/MacPulseCore/MenuBar/MenuBarStatusView.swift" : {
+    "const-values" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/MenuBarStatusView.swiftconstvalues",
+    "dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/MenuBarStatusView.d",
+    "diagnostics" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/MenuBarStatusView.dia",
+    "index-unit-output-path" : "/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/MenuBarStatusView.o",
+    "llvm-bc" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/MenuBarStatusView.bc",
+    "object" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/MenuBarStatusView.o",
+    "swift-dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/MenuBarStatusView.swiftdeps",
+    "swiftmodule" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/MenuBarStatusView~partial.swiftmodule"
+  },
+  "/Users/kacperbartlomiejczak/Developer/macos-app/Sources/MacPulseCore/Models/CPUMetrics.swift" : {
+    "const-values" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/CPUMetrics.swiftconstvalues",
+    "dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/CPUMetrics.d",
+    "diagnostics" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/CPUMetrics.dia",
+    "index-unit-output-path" : "/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/CPUMetrics.o",
+    "llvm-bc" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/CPUMetrics.bc",
+    "object" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/CPUMetrics.o",
+    "swift-dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/CPUMetrics.swiftdeps",
+    "swiftmodule" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/CPUMetrics~partial.swiftmodule"
+  },
+  "/Users/kacperbartlomiejczak/Developer/macos-app/Sources/MacPulseCore/Models/DiskMetrics.swift" : {
+    "const-values" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskMetrics.swiftconstvalues",
+    "dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskMetrics.d",
+    "diagnostics" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskMetrics.dia",
+    "index-unit-output-path" : "/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskMetrics.o",
+    "llvm-bc" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskMetrics.bc",
+    "object" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskMetrics.o",
+    "swift-dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskMetrics.swiftdeps",
+    "swiftmodule" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskMetrics~partial.swiftmodule"
+  },
+  "/Users/kacperbartlomiejczak/Developer/macos-app/Sources/MacPulseCore/Models/MemoryMetrics.swift" : {
+    "const-values" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/MemoryMetrics.swiftconstvalues",
+    "dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/MemoryMetrics.d",
+    "diagnostics" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/MemoryMetrics.dia",
+    "index-unit-output-path" : "/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/MemoryMetrics.o",
+    "llvm-bc" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/MemoryMetrics.bc",
+    "object" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/MemoryMetrics.o",
+    "swift-dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/MemoryMetrics.swiftdeps",
+    "swiftmodule" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/MemoryMetrics~partial.swiftmodule"
+  },
+  "/Users/kacperbartlomiejczak/Developer/macos-app/Sources/MacPulseCore/Models/NavigationSection.swift" : {
+    "const-values" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/NavigationSection.swiftconstvalues",
+    "dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/NavigationSection.d",
+    "diagnostics" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/NavigationSection.dia",
+    "index-unit-output-path" : "/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/NavigationSection.o",
+    "llvm-bc" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/NavigationSection.bc",
+    "object" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/NavigationSection.o",
+    "swift-dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/NavigationSection.swiftdeps",
+    "swiftmodule" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/NavigationSection~partial.swiftmodule"
+  },
+  "/Users/kacperbartlomiejczak/Developer/macos-app/Sources/MacPulseCore/Models/NetworkMetrics.swift" : {
+    "const-values" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/NetworkMetrics.swiftconstvalues",
+    "dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/NetworkMetrics.d",
+    "diagnostics" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/NetworkMetrics.dia",
+    "index-unit-output-path" : "/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/NetworkMetrics.o",
+    "llvm-bc" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/NetworkMetrics.bc",
+    "object" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/NetworkMetrics.o",
+    "swift-dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/NetworkMetrics.swiftdeps",
+    "swiftmodule" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/NetworkMetrics~partial.swiftmodule"
+  },
+  "/Users/kacperbartlomiejczak/Developer/macos-app/Sources/MacPulseCore/Models/ResourceLoadLevel.swift" : {
+    "const-values" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ResourceLoadLevel.swiftconstvalues",
+    "dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ResourceLoadLevel.d",
+    "diagnostics" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ResourceLoadLevel.dia",
+    "index-unit-output-path" : "/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ResourceLoadLevel.o",
+    "llvm-bc" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ResourceLoadLevel.bc",
+    "object" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ResourceLoadLevel.o",
+    "swift-dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ResourceLoadLevel.swiftdeps",
+    "swiftmodule" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ResourceLoadLevel~partial.swiftmodule"
+  },
+  "/Users/kacperbartlomiejczak/Developer/macos-app/Sources/MacPulseCore/Models/SystemSnapshot.swift" : {
+    "const-values" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/SystemSnapshot.swiftconstvalues",
+    "dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/SystemSnapshot.d",
+    "diagnostics" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/SystemSnapshot.dia",
+    "index-unit-output-path" : "/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/SystemSnapshot.o",
+    "llvm-bc" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/SystemSnapshot.bc",
+    "object" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/SystemSnapshot.o",
+    "swift-dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/SystemSnapshot.swiftdeps",
+    "swiftmodule" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/SystemSnapshot~partial.swiftmodule"
+  },
+  "/Users/kacperbartlomiejczak/Developer/macos-app/Sources/MacPulseCore/Processes/LiveProcessMonitorService.swift" : {
+    "const-values" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/LiveProcessMonitorService.swiftconstvalues",
+    "dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/LiveProcessMonitorService.d",
+    "diagnostics" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/LiveProcessMonitorService.dia",
+    "index-unit-output-path" : "/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/LiveProcessMonitorService.o",
+    "llvm-bc" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/LiveProcessMonitorService.bc",
+    "object" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/LiveProcessMonitorService.o",
+    "swift-dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/LiveProcessMonitorService.swiftdeps",
+    "swiftmodule" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/LiveProcessMonitorService~partial.swiftmodule"
+  },
+  "/Users/kacperbartlomiejczak/Developer/macos-app/Sources/MacPulseCore/Processes/NettopOutputParser.swift" : {
+    "const-values" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/NettopOutputParser.swiftconstvalues",
+    "dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/NettopOutputParser.d",
+    "diagnostics" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/NettopOutputParser.dia",
+    "index-unit-output-path" : "/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/NettopOutputParser.o",
+    "llvm-bc" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/NettopOutputParser.bc",
+    "object" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/NettopOutputParser.o",
+    "swift-dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/NettopOutputParser.swiftdeps",
+    "swiftmodule" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/NettopOutputParser~partial.swiftmodule"
+  },
+  "/Users/kacperbartlomiejczak/Developer/macos-app/Sources/MacPulseCore/Processes/ProcessDeltaCalculator.swift" : {
+    "const-values" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessDeltaCalculator.swiftconstvalues",
+    "dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessDeltaCalculator.d",
+    "diagnostics" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessDeltaCalculator.dia",
+    "index-unit-output-path" : "/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessDeltaCalculator.o",
+    "llvm-bc" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessDeltaCalculator.bc",
+    "object" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessDeltaCalculator.o",
+    "swift-dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessDeltaCalculator.swiftdeps",
+    "swiftmodule" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessDeltaCalculator~partial.swiftmodule"
+  },
+  "/Users/kacperbartlomiejczak/Developer/macos-app/Sources/MacPulseCore/Processes/ProcessDeltaResult.swift" : {
+    "const-values" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessDeltaResult.swiftconstvalues",
+    "dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessDeltaResult.d",
+    "diagnostics" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessDeltaResult.dia",
+    "index-unit-output-path" : "/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessDeltaResult.o",
+    "llvm-bc" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessDeltaResult.bc",
+    "object" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessDeltaResult.o",
+    "swift-dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessDeltaResult.swiftdeps",
+    "swiftmodule" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessDeltaResult~partial.swiftmodule"
+  },
+  "/Users/kacperbartlomiejczak/Developer/macos-app/Sources/MacPulseCore/Processes/ProcessEntry.swift" : {
+    "const-values" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessEntry.swiftconstvalues",
+    "dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessEntry.d",
+    "diagnostics" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessEntry.dia",
+    "index-unit-output-path" : "/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessEntry.o",
+    "llvm-bc" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessEntry.bc",
+    "object" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessEntry.o",
+    "swift-dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessEntry.swiftdeps",
+    "swiftmodule" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessEntry~partial.swiftmodule"
+  },
+  "/Users/kacperbartlomiejczak/Developer/macos-app/Sources/MacPulseCore/Processes/ProcessFilterMode.swift" : {
+    "const-values" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessFilterMode.swiftconstvalues",
+    "dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessFilterMode.d",
+    "diagnostics" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessFilterMode.dia",
+    "index-unit-output-path" : "/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessFilterMode.o",
+    "llvm-bc" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessFilterMode.bc",
+    "object" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessFilterMode.o",
+    "swift-dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessFilterMode.swiftdeps",
+    "swiftmodule" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessFilterMode~partial.swiftmodule"
+  },
+  "/Users/kacperbartlomiejczak/Developer/macos-app/Sources/MacPulseCore/Processes/ProcessIconCache.swift" : {
+    "const-values" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessIconCache.swiftconstvalues",
+    "dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessIconCache.d",
+    "diagnostics" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessIconCache.dia",
+    "index-unit-output-path" : "/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessIconCache.o",
+    "llvm-bc" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessIconCache.bc",
+    "object" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessIconCache.o",
+    "swift-dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessIconCache.swiftdeps",
+    "swiftmodule" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessIconCache~partial.swiftmodule"
+  },
+  "/Users/kacperbartlomiejczak/Developer/macos-app/Sources/MacPulseCore/Processes/ProcessMonitorProvider.swift" : {
+    "const-values" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessMonitorProvider.swiftconstvalues",
+    "dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessMonitorProvider.d",
+    "diagnostics" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessMonitorProvider.dia",
+    "index-unit-output-path" : "/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessMonitorProvider.o",
+    "llvm-bc" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessMonitorProvider.bc",
+    "object" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessMonitorProvider.o",
+    "swift-dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessMonitorProvider.swiftdeps",
+    "swiftmodule" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessMonitorProvider~partial.swiftmodule"
+  },
+  "/Users/kacperbartlomiejczak/Developer/macos-app/Sources/MacPulseCore/Processes/ProcessNetworkTotals.swift" : {
+    "const-values" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessNetworkTotals.swiftconstvalues",
+    "dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessNetworkTotals.d",
+    "diagnostics" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessNetworkTotals.dia",
+    "index-unit-output-path" : "/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessNetworkTotals.o",
+    "llvm-bc" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessNetworkTotals.bc",
+    "object" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessNetworkTotals.o",
+    "swift-dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessNetworkTotals.swiftdeps",
+    "swiftmodule" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessNetworkTotals~partial.swiftmodule"
+  },
+  "/Users/kacperbartlomiejczak/Developer/macos-app/Sources/MacPulseCore/Processes/ProcessResourceSample.swift" : {
+    "const-values" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessResourceSample.swiftconstvalues",
+    "dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessResourceSample.d",
+    "diagnostics" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessResourceSample.dia",
+    "index-unit-output-path" : "/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessResourceSample.o",
+    "llvm-bc" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessResourceSample.bc",
+    "object" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessResourceSample.o",
+    "swift-dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessResourceSample.swiftdeps",
+    "swiftmodule" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessResourceSample~partial.swiftmodule"
+  },
+  "/Users/kacperbartlomiejczak/Developer/macos-app/Sources/MacPulseCore/Processes/ProcessRowView.swift" : {
+    "const-values" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessRowView.swiftconstvalues",
+    "dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessRowView.d",
+    "diagnostics" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessRowView.dia",
+    "index-unit-output-path" : "/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessRowView.o",
+    "llvm-bc" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessRowView.bc",
+    "object" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessRowView.o",
+    "swift-dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessRowView.swiftdeps",
+    "swiftmodule" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessRowView~partial.swiftmodule"
+  },
+  "/Users/kacperbartlomiejczak/Developer/macos-app/Sources/MacPulseCore/Processes/ProcessSortDirection.swift" : {
+    "const-values" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessSortDirection.swiftconstvalues",
+    "dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessSortDirection.d",
+    "diagnostics" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessSortDirection.dia",
+    "index-unit-output-path" : "/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessSortDirection.o",
+    "llvm-bc" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessSortDirection.bc",
+    "object" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessSortDirection.o",
+    "swift-dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessSortDirection.swiftdeps",
+    "swiftmodule" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessSortDirection~partial.swiftmodule"
+  },
+  "/Users/kacperbartlomiejczak/Developer/macos-app/Sources/MacPulseCore/Processes/ProcessSortField.swift" : {
+    "const-values" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessSortField.swiftconstvalues",
+    "dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessSortField.d",
+    "diagnostics" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessSortField.dia",
+    "index-unit-output-path" : "/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessSortField.o",
+    "llvm-bc" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessSortField.bc",
+    "object" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessSortField.o",
+    "swift-dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessSortField.swiftdeps",
+    "swiftmodule" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessSortField~partial.swiftmodule"
+  },
+  "/Users/kacperbartlomiejczak/Developer/macos-app/Sources/MacPulseCore/Processes/ProcessTerminationMode.swift" : {
+    "const-values" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessTerminationMode.swiftconstvalues",
+    "dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessTerminationMode.d",
+    "diagnostics" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessTerminationMode.dia",
+    "index-unit-output-path" : "/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessTerminationMode.o",
+    "llvm-bc" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessTerminationMode.bc",
+    "object" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessTerminationMode.o",
+    "swift-dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessTerminationMode.swiftdeps",
+    "swiftmodule" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessTerminationMode~partial.swiftmodule"
+  },
+  "/Users/kacperbartlomiejczak/Developer/macos-app/Sources/MacPulseCore/Processes/ProcessTerminationRequest.swift" : {
+    "const-values" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessTerminationRequest.swiftconstvalues",
+    "dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessTerminationRequest.d",
+    "diagnostics" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessTerminationRequest.dia",
+    "index-unit-output-path" : "/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessTerminationRequest.o",
+    "llvm-bc" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessTerminationRequest.bc",
+    "object" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessTerminationRequest.o",
+    "swift-dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessTerminationRequest.swiftdeps",
+    "swiftmodule" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessTerminationRequest~partial.swiftmodule"
+  },
+  "/Users/kacperbartlomiejczak/Developer/macos-app/Sources/MacPulseCore/Processes/ProcessesView.swift" : {
+    "const-values" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessesView.swiftconstvalues",
+    "dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessesView.d",
+    "diagnostics" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessesView.dia",
+    "index-unit-output-path" : "/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessesView.o",
+    "llvm-bc" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessesView.bc",
+    "object" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessesView.o",
+    "swift-dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessesView.swiftdeps",
+    "swiftmodule" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessesView~partial.swiftmodule"
+  },
+  "/Users/kacperbartlomiejczak/Developer/macos-app/Sources/MacPulseCore/Processes/ProcessesViewModel.swift" : {
+    "const-values" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessesViewModel.swiftconstvalues",
+    "dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessesViewModel.d",
+    "diagnostics" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessesViewModel.dia",
+    "index-unit-output-path" : "/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessesViewModel.o",
+    "llvm-bc" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessesViewModel.bc",
+    "object" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessesViewModel.o",
+    "swift-dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessesViewModel.swiftdeps",
+    "swiftmodule" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ProcessesViewModel~partial.swiftmodule"
+  },
+  "/Users/kacperbartlomiejczak/Developer/macos-app/Sources/MacPulseCore/Processes/RunningAppMetadata.swift" : {
+    "const-values" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/RunningAppMetadata.swiftconstvalues",
+    "dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/RunningAppMetadata.d",
+    "diagnostics" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/RunningAppMetadata.dia",
+    "index-unit-output-path" : "/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/RunningAppMetadata.o",
+    "llvm-bc" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/RunningAppMetadata.bc",
+    "object" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/RunningAppMetadata.o",
+    "swift-dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/RunningAppMetadata.swiftdeps",
+    "swiftmodule" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/RunningAppMetadata~partial.swiftmodule"
+  },
+  "/Users/kacperbartlomiejczak/Developer/macos-app/Sources/MacPulseCore/Services/ByteFormatter.swift" : {
+    "const-values" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ByteFormatter.swiftconstvalues",
+    "dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ByteFormatter.d",
+    "diagnostics" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ByteFormatter.dia",
+    "index-unit-output-path" : "/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ByteFormatter.o",
+    "llvm-bc" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ByteFormatter.bc",
+    "object" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ByteFormatter.o",
+    "swift-dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ByteFormatter.swiftdeps",
+    "swiftmodule" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ByteFormatter~partial.swiftmodule"
+  },
+  "/Users/kacperbartlomiejczak/Developer/macos-app/Sources/MacPulseCore/Services/CPUSampleCalculator.swift" : {
+    "const-values" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/CPUSampleCalculator.swiftconstvalues",
+    "dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/CPUSampleCalculator.d",
+    "diagnostics" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/CPUSampleCalculator.dia",
+    "index-unit-output-path" : "/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/CPUSampleCalculator.o",
+    "llvm-bc" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/CPUSampleCalculator.bc",
+    "object" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/CPUSampleCalculator.o",
+    "swift-dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/CPUSampleCalculator.swiftdeps",
+    "swiftmodule" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/CPUSampleCalculator~partial.swiftmodule"
+  },
+  "/Users/kacperbartlomiejczak/Developer/macos-app/Sources/MacPulseCore/Services/CPUTickSample.swift" : {
+    "const-values" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/CPUTickSample.swiftconstvalues",
+    "dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/CPUTickSample.d",
+    "diagnostics" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/CPUTickSample.dia",
+    "index-unit-output-path" : "/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/CPUTickSample.o",
+    "llvm-bc" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/CPUTickSample.bc",
+    "object" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/CPUTickSample.o",
+    "swift-dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/CPUTickSample.swiftdeps",
+    "swiftmodule" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/CPUTickSample~partial.swiftmodule"
+  },
+  "/Users/kacperbartlomiejczak/Developer/macos-app/Sources/MacPulseCore/Services/LiveSystemMetricsService.swift" : {
+    "const-values" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/LiveSystemMetricsService.swiftconstvalues",
+    "dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/LiveSystemMetricsService.d",
+    "diagnostics" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/LiveSystemMetricsService.dia",
+    "index-unit-output-path" : "/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/LiveSystemMetricsService.o",
+    "llvm-bc" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/LiveSystemMetricsService.bc",
+    "object" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/LiveSystemMetricsService.o",
+    "swift-dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/LiveSystemMetricsService.swiftdeps",
+    "swiftmodule" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/LiveSystemMetricsService~partial.swiftmodule"
+  },
+  "/Users/kacperbartlomiejczak/Developer/macos-app/Sources/MacPulseCore/Services/SystemMetricsProvider.swift" : {
+    "const-values" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/SystemMetricsProvider.swiftconstvalues",
+    "dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/SystemMetricsProvider.d",
+    "diagnostics" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/SystemMetricsProvider.dia",
+    "index-unit-output-path" : "/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/SystemMetricsProvider.o",
+    "llvm-bc" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/SystemMetricsProvider.bc",
+    "object" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/SystemMetricsProvider.o",
+    "swift-dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/SystemMetricsProvider.swiftdeps",
+    "swiftmodule" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/SystemMetricsProvider~partial.swiftmodule"
+  },
+  "/Users/kacperbartlomiejczak/Developer/macos-app/Sources/MacPulseCore/Settings/SettingsView.swift" : {
+    "const-values" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/SettingsView.swiftconstvalues",
+    "dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/SettingsView.d",
+    "diagnostics" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/SettingsView.dia",
+    "index-unit-output-path" : "/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/SettingsView.o",
+    "llvm-bc" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/SettingsView.bc",
+    "object" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/SettingsView.o",
+    "swift-dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/SettingsView.swiftdeps",
+    "swiftmodule" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/SettingsView~partial.swiftmodule"
+  },
+  "/Users/kacperbartlomiejczak/Developer/macos-app/Sources/MacPulseCore/Shell/MainWindowView.swift" : {
+    "const-values" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/MainWindowView.swiftconstvalues",
+    "dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/MainWindowView.d",
+    "diagnostics" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/MainWindowView.dia",
+    "index-unit-output-path" : "/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/MainWindowView.o",
+    "llvm-bc" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/MainWindowView.bc",
+    "object" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/MainWindowView.o",
+    "swift-dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/MainWindowView.swiftdeps",
+    "swiftmodule" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/MainWindowView~partial.swiftmodule"
+  },
+  "/Users/kacperbartlomiejczak/Developer/macos-app/Sources/MacPulseCore/Widgets/DesktopWidgetCardView.swift" : {
+    "const-values" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DesktopWidgetCardView.swiftconstvalues",
+    "dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DesktopWidgetCardView.d",
+    "diagnostics" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DesktopWidgetCardView.dia",
+    "index-unit-output-path" : "/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DesktopWidgetCardView.o",
+    "llvm-bc" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DesktopWidgetCardView.bc",
+    "object" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DesktopWidgetCardView.o",
+    "swift-dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DesktopWidgetCardView.swiftdeps",
+    "swiftmodule" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DesktopWidgetCardView~partial.swiftmodule"
+  },
+  "/Users/kacperbartlomiejczak/Developer/macos-app/Sources/MacPulseCore/Widgets/DesktopWidgetManager.swift" : {
+    "const-values" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DesktopWidgetManager.swiftconstvalues",
+    "dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DesktopWidgetManager.d",
+    "diagnostics" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DesktopWidgetManager.dia",
+    "index-unit-output-path" : "/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DesktopWidgetManager.o",
+    "llvm-bc" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DesktopWidgetManager.bc",
+    "object" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DesktopWidgetManager.o",
+    "swift-dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DesktopWidgetManager.swiftdeps",
+    "swiftmodule" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DesktopWidgetManager~partial.swiftmodule"
+  },
+  "/Users/kacperbartlomiejczak/Developer/macos-app/Sources/MacPulseCore/Widgets/DesktopWidgetPanel.swift" : {
+    "const-values" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DesktopWidgetPanel.swiftconstvalues",
+    "dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DesktopWidgetPanel.d",
+    "diagnostics" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DesktopWidgetPanel.dia",
+    "index-unit-output-path" : "/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DesktopWidgetPanel.o",
+    "llvm-bc" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DesktopWidgetPanel.bc",
+    "object" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DesktopWidgetPanel.o",
+    "swift-dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DesktopWidgetPanel.swiftdeps",
+    "swiftmodule" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DesktopWidgetPanel~partial.swiftmodule"
+  },
+  "/Users/kacperbartlomiejczak/Developer/macos-app/Sources/MacPulseCore/Widgets/DesktopWidgetPlacementMode.swift" : {
+    "const-values" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DesktopWidgetPlacementMode.swiftconstvalues",
+    "dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DesktopWidgetPlacementMode.d",
+    "diagnostics" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DesktopWidgetPlacementMode.dia",
+    "index-unit-output-path" : "/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DesktopWidgetPlacementMode.o",
+    "llvm-bc" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DesktopWidgetPlacementMode.bc",
+    "object" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DesktopWidgetPlacementMode.o",
+    "swift-dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DesktopWidgetPlacementMode.swiftdeps",
+    "swiftmodule" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DesktopWidgetPlacementMode~partial.swiftmodule"
+  },
+  "/Users/kacperbartlomiejczak/Developer/macos-app/Sources/MacPulseCore/Widgets/DesktopWidgetStyle.swift" : {
+    "const-values" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DesktopWidgetStyle.swiftconstvalues",
+    "dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DesktopWidgetStyle.d",
+    "diagnostics" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DesktopWidgetStyle.dia",
+    "index-unit-output-path" : "/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DesktopWidgetStyle.o",
+    "llvm-bc" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DesktopWidgetStyle.bc",
+    "object" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DesktopWidgetStyle.o",
+    "swift-dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DesktopWidgetStyle.swiftdeps",
+    "swiftmodule" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DesktopWidgetStyle~partial.swiftmodule"
+  },
+  "/Users/kacperbartlomiejczak/Developer/macos-app/Sources/MacPulseCore/Widgets/MenuBarMetricFormatter.swift" : {
+    "const-values" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/MenuBarMetricFormatter.swiftconstvalues",
+    "dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/MenuBarMetricFormatter.d",
+    "diagnostics" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/MenuBarMetricFormatter.dia",
+    "index-unit-output-path" : "/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/MenuBarMetricFormatter.o",
+    "llvm-bc" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/MenuBarMetricFormatter.bc",
+    "object" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/MenuBarMetricFormatter.o",
+    "swift-dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/MenuBarMetricFormatter.swiftdeps",
+    "swiftmodule" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/MenuBarMetricFormatter~partial.swiftmodule"
+  },
+  "/Users/kacperbartlomiejczak/Developer/macos-app/Sources/MacPulseCore/Widgets/WidgetMetricKind.swift" : {
+    "const-values" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/WidgetMetricKind.swiftconstvalues",
+    "dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/WidgetMetricKind.d",
+    "diagnostics" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/WidgetMetricKind.dia",
+    "index-unit-output-path" : "/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/WidgetMetricKind.o",
+    "llvm-bc" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/WidgetMetricKind.bc",
+    "object" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/WidgetMetricKind.o",
+    "swift-dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/WidgetMetricKind.swiftdeps",
+    "swiftmodule" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/WidgetMetricKind~partial.swiftmodule"
+  },
+  "/Users/kacperbartlomiejczak/Developer/macos-app/Sources/MacPulseCore/Widgets/WidgetPoint.swift" : {
+    "const-values" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/WidgetPoint.swiftconstvalues",
+    "dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/WidgetPoint.d",
+    "diagnostics" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/WidgetPoint.dia",
+    "index-unit-output-path" : "/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/WidgetPoint.o",
+    "llvm-bc" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/WidgetPoint.bc",
+    "object" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/WidgetPoint.o",
+    "swift-dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/WidgetPoint.swiftdeps",
+    "swiftmodule" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/WidgetPoint~partial.swiftmodule"
+  },
+  "/Users/kacperbartlomiejczak/Developer/macos-app/Sources/MacPulseCore/Widgets/WidgetSettingsStore.swift" : {
+    "const-values" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/WidgetSettingsStore.swiftconstvalues",
+    "dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/WidgetSettingsStore.d",
+    "diagnostics" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/WidgetSettingsStore.dia",
+    "index-unit-output-path" : "/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/WidgetSettingsStore.o",
+    "llvm-bc" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/WidgetSettingsStore.bc",
+    "object" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/WidgetSettingsStore.o",
+    "swift-dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/WidgetSettingsStore.swiftdeps",
+    "swiftmodule" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/WidgetSettingsStore~partial.swiftmodule"
+  }
+}

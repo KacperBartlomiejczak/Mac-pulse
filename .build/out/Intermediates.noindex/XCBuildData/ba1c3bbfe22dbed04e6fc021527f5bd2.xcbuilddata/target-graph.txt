@@ -1,0 +1,10 @@
+Target dependency graph (4 targets)
+Target 'AllExcludingTests' in project 'Aggregate'
+➜ Explicit dependency on target 'MacPulseCore-product' in project 'MacPulse'
+➜ Explicit dependency on target 'MacPulse-product' in project 'MacPulse'
+➜ Explicit dependency on target 'MacPulseCore' in project 'MacPulse'
+Target 'MacPulse-product' in project 'MacPulse'
+➜ Explicit dependency on target 'MacPulseCore' in project 'MacPulse'
+Target 'MacPulseCore-product' in project 'MacPulse'
+➜ Explicit dependency on target 'MacPulseCore' in project 'MacPulse'
+Target 'MacPulseCore' in project 'MacPulse' (no dependencies)

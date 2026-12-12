@@ -1,0 +1,65 @@
+{
+  "/Users/kacperbartlomiejczak/Developer/macos-app/Sources/MacPulseCore/DiskScanner/DiskScanRowView.swift" : {
+    "const-values" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScanRowView.swiftconstvalues",
+    "dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScanRowView.d",
+    "diagnostics" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScanRowView.dia",
+    "object" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScanRowView.o",
+    "swift-dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScanRowView.swiftdeps"
+  },
+  "/Users/kacperbartlomiejczak/Developer/macos-app/Sources/MacPulseCore/DiskScanner/DiskScanSizeThreshold.swift" : {
+    "const-values" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScanSizeThreshold.swiftconstvalues",
+    "dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScanSizeThreshold.d",
+    "diagnostics" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScanSizeThreshold.dia",
+    "object" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScanSizeThreshold.o",
+    "swift-dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScanSizeThreshold.swiftdeps"
+  },
+  "/Users/kacperbartlomiejczak/Developer/macos-app/Sources/MacPulseCore/DiskScanner/DiskScanSortField.swift" : {
+    "const-values" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScanSortField.swiftconstvalues",
+    "dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScanSortField.d",
+    "diagnostics" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScanSortField.dia",
+    "object" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScanSortField.o",
+    "swift-dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScanSortField.swiftdeps"
+  },
+  "/Users/kacperbartlomiejczak/Developer/macos-app/Sources/MacPulseCore/DiskScanner/DiskScannerProvider.swift" : {
+    "const-values" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScannerProvider.swiftconstvalues",
+    "dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScannerProvider.d",
+    "diagnostics" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScannerProvider.dia",
+    "object" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScannerProvider.o",
+    "swift-dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScannerProvider.swiftdeps"
+  },
+  "/Users/kacperbartlomiejczak/Developer/macos-app/Sources/MacPulseCore/DiskScanner/DiskScannerView.swift" : {
+    "const-values" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScannerView.swiftconstvalues",
+    "dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScannerView.d",
+    "diagnostics" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScannerView.dia",
+    "object" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScannerView.o",
+    "swift-dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScannerView.swiftdeps"
+  },
+  "/Users/kacperbartlomiejczak/Developer/macos-app/Sources/MacPulseCore/DiskScanner/DiskScannerViewModel.swift" : {
+    "const-values" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScannerViewModel.swiftconstvalues",
+    "dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScannerViewModel.d",
+    "diagnostics" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScannerViewModel.dia",
+    "object" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScannerViewModel.o",
+    "swift-dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DiskScannerViewModel.swiftdeps"
+  },
+  "/Users/kacperbartlomiejczak/Developer/macos-app/Sources/MacPulseCore/DiskScanner/LiveDiskScannerService.swift" : {
+    "const-values" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/LiveDiskScannerService.swiftconstvalues",
+    "dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/LiveDiskScannerService.d",
+    "diagnostics" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/LiveDiskScannerService.dia",
+    "object" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/LiveDiskScannerService.o",
+    "swift-dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/LiveDiskScannerService.swiftdeps"
+  },
+  "/Users/kacperbartlomiejczak/Developer/macos-app/Sources/MacPulseCore/DiskScanner/QuickLookPreviewController.swift" : {
+    "const-values" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/QuickLookPreviewController.swiftconstvalues",
+    "dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/QuickLookPreviewController.d",
+    "diagnostics" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/QuickLookPreviewController.dia",
+    "object" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/QuickLookPreviewController.o",
+    "swift-dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/QuickLookPreviewController.swiftdeps"
+  },
+  "/Users/kacperbartlomiejczak/Developer/macos-app/Sources/MacPulseCore/MenuBar/MenuBarStatusView.swift" : {
+    "const-values" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/MenuBarStatusView.swiftconstvalues",
+    "dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/MenuBarStatusView.d",
+    "diagnostics" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/MenuBarStatusView.dia",
+    "object" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/MenuBarStatusView.o",
+    "swift-dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/MenuBarStatusView.swiftdeps"
+  }
+}

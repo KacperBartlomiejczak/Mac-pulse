@@ -1,0 +1,65 @@
+{
+  "/Users/kacperbartlomiejczak/Developer/macos-app/Sources/MacPulseCore/Dashboard/DashboardView.swift" : {
+    "const-values" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DashboardView.swiftconstvalues",
+    "dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DashboardView.d",
+    "diagnostics" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DashboardView.dia",
+    "object" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DashboardView.o",
+    "swift-dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DashboardView.swiftdeps"
+  },
+  "/Users/kacperbartlomiejczak/Developer/macos-app/Sources/MacPulseCore/Dashboard/DashboardViewModel.swift" : {
+    "const-values" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DashboardViewModel.swiftconstvalues",
+    "dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DashboardViewModel.d",
+    "diagnostics" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DashboardViewModel.dia",
+    "object" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DashboardViewModel.o",
+    "swift-dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/DashboardViewModel.swiftdeps"
+  },
+  "/Users/kacperbartlomiejczak/Developer/macos-app/Sources/MacPulseCore/Dashboard/MetricCardView.swift" : {
+    "const-values" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/MetricCardView.swiftconstvalues",
+    "dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/MetricCardView.d",
+    "diagnostics" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/MetricCardView.dia",
+    "object" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/MetricCardView.o",
+    "swift-dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/MetricCardView.swiftdeps"
+  },
+  "/Users/kacperbartlomiejczak/Developer/macos-app/Sources/MacPulseCore/Dashboard/PlaceholderFeatureView.swift" : {
+    "const-values" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/PlaceholderFeatureView.swiftconstvalues",
+    "dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/PlaceholderFeatureView.d",
+    "diagnostics" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/PlaceholderFeatureView.dia",
+    "object" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/PlaceholderFeatureView.o",
+    "swift-dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/PlaceholderFeatureView.swiftdeps"
+  },
+  "/Users/kacperbartlomiejczak/Developer/macos-app/Sources/MacPulseCore/DesignSystem/GamingButtonStyle.swift" : {
+    "const-values" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/GamingButtonStyle.swiftconstvalues",
+    "dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/GamingButtonStyle.d",
+    "diagnostics" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/GamingButtonStyle.dia",
+    "object" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/GamingButtonStyle.o",
+    "swift-dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/GamingButtonStyle.swiftdeps"
+  },
+  "/Users/kacperbartlomiejczak/Developer/macos-app/Sources/MacPulseCore/DesignSystem/GlassCard.swift" : {
+    "const-values" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/GlassCard.swiftconstvalues",
+    "dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/GlassCard.d",
+    "diagnostics" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/GlassCard.dia",
+    "object" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/GlassCard.o",
+    "swift-dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/GlassCard.swiftdeps"
+  },
+  "/Users/kacperbartlomiejczak/Developer/macos-app/Sources/MacPulseCore/DesignSystem/GradientProgressBar.swift" : {
+    "const-values" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/GradientProgressBar.swiftconstvalues",
+    "dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/GradientProgressBar.d",
+    "diagnostics" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/GradientProgressBar.dia",
+    "object" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/GradientProgressBar.o",
+    "swift-dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/GradientProgressBar.swiftdeps"
+  },
+  "/Users/kacperbartlomiejczak/Developer/macos-app/Sources/MacPulseCore/DesignSystem/MetricSparklineChart.swift" : {
+    "const-values" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/MetricSparklineChart.swiftconstvalues",
+    "dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/MetricSparklineChart.d",
+    "diagnostics" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/MetricSparklineChart.dia",
+    "object" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/MetricSparklineChart.o",
+    "swift-dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/MetricSparklineChart.swiftdeps"
+  },
+  "/Users/kacperbartlomiejczak/Developer/macos-app/Sources/MacPulseCore/DesignSystem/ThemeColors.swift" : {
+    "const-values" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ThemeColors.swiftconstvalues",
+    "dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ThemeColors.d",
+    "diagnostics" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ThemeColors.dia",
+    "object" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ThemeColors.o",
+    "swift-dependencies" : "/Users/kacperbartlomiejczak/Developer/macos-app/.build/out/Intermediates.noindex/MacPulse.build/Debug/MacPulseCore-t.build/Objects-normal/arm64/ThemeColors.swiftdeps"
+  }
+}

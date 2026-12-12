@@ -1,0 +1,699 @@
+import SwiftUI
+
+public struct DiskScannerView: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @Bindable private var viewModel: DiskScannerViewModel
+
+    public init(viewModel: DiskScannerViewModel) {
+        self.viewModel = viewModel
+    }
+
+    public var body: some View {
+        VStack(alignment: .leading, spacing: ThemeSpacing.lg) {
+            headerSection
+            locationControlCard
+
+            if viewModel.isScanning {
+                scanningProgressCard
+            } else if viewModel.hasScanned {
+                summaryStrip
+            }
+
+            if viewModel.progress.permissionDeniedCount > 0 && !viewModel.isScanning {
+                permissionWarningBanner
+            }
+
+            if let banner = viewModel.statusBannerMessage {
+                statusBanner(banner)
+            }
+
+            toolbarSection
+            resultsTableCard
+        }
+        .padding(ThemeSpacing.xl)
+        .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
+        .background(ThemeColors.bgCanvas)
+        .preferredColorScheme(.dark)
+        .onDisappear {
+            viewModel.cancelScan()
+        }
+        .alert(
+            "Przenieść do Kosza?",
+            isPresented: Binding(
+                get: { viewModel.pendingTrashEntry != nil },
+                set: { isPresented in
+                    if !isPresented {
+                        viewModel.cancelMoveToTrash()
+                    }
+                }
+            ),
+            presenting: viewModel.pendingTrashEntry
+        ) { _ in
+            Button("Anuluj", role: .cancel) {
+                viewModel.cancelMoveToTrash()
+            }
+            Button("Przenieś do Kosza", role: .destructive) {
+                Task {
+                    await viewModel.confirmMoveToTrash()
+                }
+            }
+        } message: { entry in
+            Text("Element „\(entry.name)” (\(ByteFormatter.formatBytes(entry.sizeBytes))) zostanie przeniesiony do Kosza macOS. Możesz go później przywrócić z Kosza.")
+        }
+    }
+
+    // MARK: - Header
+
+    private var headerSection: some View {
+        HStack(alignment: .center, spacing: ThemeSpacing.md) {
+            VStack(alignment: .leading, spacing: ThemeSpacing.xxs) {
+                Text("Skaner dysku")
+                    .font(ThemeTypography.sectionTitle)
+                    .foregroundStyle(ThemeColors.textPrimary)
+
+                Text("Wyszukiwanie największych plików i folderów zajmujących miejsce na MacBooku")
+                    .font(ThemeTypography.caption)
+                    .foregroundStyle(ThemeColors.textSecondary)
+            }
+
+            Spacer()
+
+            if viewModel.reclaimedBytesSession > 0 {
+                HStack(spacing: ThemeSpacing.xs) {
+                    Image(systemName: "sparkles")
+                        .font(.system(size: 12, weight: .semibold))
+                        .foregroundStyle(ThemeColors.statusOptimal)
+                    Text("Odzyskano \(ByteFormatter.formatBytes(viewModel.reclaimedBytesSession))")
+                        .font(ThemeTypography.micro)
+                        .monospacedDigit()
+                        .foregroundStyle(ThemeColors.textPrimary)
+                }
+                .padding(.horizontal, ThemeSpacing.sm)
+                .padding(.vertical, ThemeSpacing.xs)
+                .background(
+                    Capsule()
+                        .fill(ThemeColors.bgElevated)
+                        .overlay(Capsule().strokeBorder(ThemeColors.borderSubtle, lineWidth: 1))
+                )
+            }
+
+            Button {
+                if viewModel.isScanning {
+                    viewModel.cancelScan()
+                } else {
+                    viewModel.startScan()
+                }
+            } label: {
+                Label(
+                    viewModel.isScanning ? "Zatrzymaj" : "Skanuj",
+                    systemImage: viewModel.isScanning ? "stop.fill" : "magnifyingglass"
+                )
+            }
+            .buttonStyle(GamingButtonStyle(variant: .primary))
+        }
+    }
+
+    // MARK: - Location & Threshold Control Card
+
+    private var locationControlCard: some View {
+        GlassCard {
+            VStack(alignment: .leading, spacing: ThemeSpacing.sm) {
+                HStack(spacing: ThemeSpacing.sm) {
+                    HStack(spacing: ThemeSpacing.xxs) {
+                        ForEach(DiskScanLocationPreset.allCases) { preset in
+                            presetPill(for: preset)
+                        }
+                    }
+
+                    Spacer()
+
+                    Button {
+                        viewModel.chooseDirectory()
+                    } label: {
+                        Label("Wybierz folder…", systemImage: "folder.badge.plus")
+                    }
+                    .buttonStyle(GamingButtonStyle(variant: .secondary))
+                    .disabled(viewModel.isScanning)
+                }
+
+                Divider()
+                    .overlay(ThemeColors.borderSubtle)
+
+                HStack(spacing: ThemeSpacing.md) {
+                    HStack(spacing: ThemeSpacing.xs) {
+                        Image(systemName: "folder.fill")
+                            .font(.system(size: 12, weight: .semibold))
+                            .foregroundStyle(ThemeColors.accentPurple)
+
+                        Text(viewModel.selectedDirectoryURL.path)
+                            .font(ThemeTypography.caption)
+                            .foregroundStyle(ThemeColors.textSecondary)
+                            .lineLimit(1)
+                            .truncationMode(.middle)
+                    }
+
+                    Spacer()
+
+                    HStack(spacing: ThemeSpacing.xs) {
+                        Text("PRÓG:")
+                            .font(ThemeTypography.micro)
+                            .tracking(0.5)
+                            .foregroundStyle(ThemeColors.textTertiary)
+
+                        HStack(spacing: ThemeSpacing.xxs) {
+                            ForEach(DiskScanSizeThreshold.allCases) { threshold in
+                                thresholdPill(for: threshold)
+                            }
+                        }
+                        .padding(ThemeSpacing.xxs)
+                        .background {
+                            let shape = RoundedRectangle(cornerRadius: ThemeSpacing.controlCornerRadius, style: .continuous)
+                            shape
+                                .fill(ThemeColors.bgCanvas.opacity(0.6))
+                                .overlay(shape.strokeBorder(ThemeColors.borderSubtle, lineWidth: 1))
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    private func presetPill(for preset: DiskScanLocationPreset) -> some View {
+        let isSelected = viewModel.selectedDirectoryURL.path == preset.url.standardizedFileURL.path
+        let shape = RoundedRectangle(cornerRadius: ThemeSpacing.rowCornerRadius, style: .continuous)
+
+        return Button {
+            if reduceMotion {
+                viewModel.selectDirectory(preset.url)
+            } else {
+                withAnimation(.easeOut(duration: 0.14)) {
+                    viewModel.selectDirectory(preset.url)
+                }
+            }
+        } label: {
+            HStack(spacing: ThemeSpacing.xxs) {
+                Image(systemName: preset.systemImage)
+                    .font(.system(size: 11, weight: .semibold))
+                Text(preset.title)
+                    .font(ThemeTypography.caption)
+                    .fontWeight(isSelected ? .semibold : .regular)
+            }
+            .foregroundStyle(isSelected ? ThemeColors.textPrimary : ThemeColors.textSecondary)
+            .padding(.horizontal, ThemeSpacing.sm)
+            .padding(.vertical, ThemeSpacing.xs)
+            .background {
+                if isSelected {
+                    shape
+                        .fill(ThemeColors.brandGradient.opacity(0.28))
+                        .overlay(shape.strokeBorder(ThemeColors.borderAccent, lineWidth: 1))
+                } else {
+                    shape
+                        .fill(ThemeColors.bgCanvas.opacity(0.45))
+                        .overlay(shape.strokeBorder(ThemeColors.borderSubtle, lineWidth: 1))
+                }
+            }
+        }
+        .buttonStyle(.plain)
+        .disabled(viewModel.isScanning)
+    }
+
+    private func thresholdPill(for threshold: DiskScanSizeThreshold) -> some View {
+        let isSelected = viewModel.sizeThreshold == threshold
+        let shape = RoundedRectangle(cornerRadius: ThemeSpacing.rowCornerRadius, style: .continuous)
+
+        return Button {
+            if reduceMotion {
+                viewModel.sizeThreshold = threshold
+            } else {
+                withAnimation(.easeOut(duration: 0.14)) {
+                    viewModel.sizeThreshold = threshold
+                }
+            }
+        } label: {
+            Text(threshold.title)
+                .font(ThemeTypography.micro)
+                .monospacedDigit()
+                .fontWeight(isSelected ? .semibold : .regular)
+                .foregroundStyle(isSelected ? ThemeColors.textPrimary : ThemeColors.textSecondary)
+                .padding(.horizontal, ThemeSpacing.xs)
+                .padding(.vertical, ThemeSpacing.xxs)
+                .background {
+                    if isSelected {
+                        shape
+                            .fill(ThemeColors.brandGradient.opacity(0.28))
+                            .overlay(shape.strokeBorder(ThemeColors.borderAccent, lineWidth: 1))
+                    }
+                }
+        }
+        .buttonStyle(.plain)
+        .disabled(viewModel.isScanning)
+    }
+
+    // MARK: - Scanning Progress Card
+
+    private var scanningProgressCard: some View {
+        GlassCard(isHighlighted: true) {
+            VStack(alignment: .leading, spacing: ThemeSpacing.sm) {
+                HStack {
+                    HStack(spacing: ThemeSpacing.xs) {
+                        ProgressView()
+                            .controlSize(.small)
+                            .tint(ThemeColors.accentPurple)
+
+                        Text("SKANOWANIE W TOKU")
+                            .font(ThemeTypography.cardHeader)
+                            .tracking(0.5)
+                            .foregroundStyle(ThemeColors.textPrimary)
+                    }
+
+                    Spacer()
+
+                    Text("\(viewModel.progress.scannedFilesCount) plików • \(ByteFormatter.formatBytes(viewModel.progress.totalScannedBytes))")
+                        .font(ThemeTypography.rowValue)
+                        .monospacedDigit()
+                        .foregroundStyle(ThemeColors.textPrimary)
+                }
+
+                scanningProgressBar
+
+                Text(viewModel.progress.currentPath)
+                    .font(ThemeTypography.micro)
+                    .foregroundStyle(ThemeColors.textSecondary)
+                    .lineLimit(1)
+                    .truncationMode(.middle)
+            }
+        }
+    }
+
+    private var scanningProgressBar: some View {
+        let pulseProgress: Double = {
+            let count = viewModel.progress.scannedFilesCount
+            guard count > 0 else { return 0.15 }
+            return 0.15 + 0.85 * (1.0 - exp(-Double(count) / 12_000.0))
+        }()
+        return GradientProgressBar(progress: pulseProgress, height: 8)
+    }
+
+    // MARK: - Summary Strip
+
+    private var summaryStrip: some View {
+        HStack(spacing: ThemeSpacing.md) {
+            summaryCard(
+                title: viewModel.itemKind == .file ? "ZNALEZIONE PLIKI" : "ZNALEZIONE FOLDERY",
+                value: ByteFormatter.formatBytes(viewModel.totalFilteredBytes),
+                detail: "\(viewModel.filteredItems.count) elementów spełnia próg \(viewModel.sizeThreshold.title)",
+                accent: ThemeColors.accentPurple
+            )
+
+            summaryCard(
+                title: "PRZESKANOWANO",
+                value: ByteFormatter.formatBytes(viewModel.progress.totalScannedBytes),
+                detail: "\(viewModel.progress.scannedFilesCount) plików w \(viewModel.progress.scannedDirectoriesCount) folderach",
+                accent: ThemeColors.accentBlue
+            )
+
+            summaryCard(
+                title: "NAJWIĘKSZY ELEMENT",
+                value: viewModel.largestItem.map { ByteFormatter.formatBytes($0.sizeBytes) } ?? "0 B",
+                detail: viewModel.largestItem?.name ?? "Brak wyników",
+                accent: ThemeColors.accentCyan
+            )
+        }
+    }
+
+    private func summaryCard(title: String, value: String, detail: String, accent: Color) -> some View {
+        GlassCard {
+            VStack(alignment: .leading, spacing: ThemeSpacing.xs) {
+                HStack(spacing: ThemeSpacing.xs) {
+                    Circle()
+                        .fill(accent)
+                        .frame(width: 8, height: 8)
+                    Text(title)
+                        .font(ThemeTypography.cardHeader)
+                        .tracking(0.5)
+                        .foregroundStyle(ThemeColors.textSecondary)
+                }
+
+                Text(value)
+                    .font(ThemeTypography.kpiValue)
+                    .monospacedDigit()
+                    .foregroundStyle(ThemeColors.textPrimary)
+                    .lineLimit(1)
+
+                Text(detail)
+                    .font(ThemeTypography.caption)
+                    .monospacedDigit()
+                    .foregroundStyle(ThemeColors.textSecondary)
+                    .lineLimit(1)
+                    .truncationMode(.tail)
+            }
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+    }
+
+    // MARK: - Banners
+
+    private var permissionWarningBanner: some View {
+        HStack(spacing: ThemeSpacing.sm) {
+            Image(systemName: "lock.shield.fill")
+                .foregroundStyle(ThemeColors.statusElevated)
+
+            Text("Pominięto \(viewModel.progress.permissionDeniedCount) chronionych lokalizacji (brak uprawnień). Przyznaj Pełny dostęp do dysku, aby skanować wszystkie katalogi.")
+                .font(ThemeTypography.caption)
+                .monospacedDigit()
+                .foregroundStyle(ThemeColors.textPrimary)
+
+            Spacer()
+
+            Button("Ustawienia prywatności") {
+                viewModel.openFullDiskAccessSettings()
+            }
+            .buttonStyle(GamingButtonStyle(variant: .secondary))
+        }
+        .padding(.horizontal, ThemeSpacing.md)
+        .padding(.vertical, ThemeSpacing.xs)
+        .background {
+            let shape = RoundedRectangle(cornerRadius: ThemeSpacing.controlCornerRadius, style: .continuous)
+            shape
+                .fill(ThemeColors.bgElevated)
+                .overlay(shape.strokeBorder(ThemeColors.statusElevated.opacity(0.45), lineWidth: 1))
+        }
+    }
+
+    private func statusBanner(_ message: String) -> some View {
+        HStack(spacing: ThemeSpacing.sm) {
+            Image(systemName: "info.circle.fill")
+                .foregroundStyle(ThemeColors.accentCyan)
+
+            Text(message)
+                .font(ThemeTypography.caption)
+                .monospacedDigit()
+                .foregroundStyle(ThemeColors.textPrimary)
+
+            Spacer()
+
+            Button {
+                viewModel.clearStatusBanner()
+            } label: {
+                Image(systemName: "xmark")
+                    .font(.system(size: 11, weight: .semibold))
+                    .foregroundStyle(ThemeColors.textSecondary)
+            }
+            .buttonStyle(.plain)
+            .accessibilityLabel("Zamknij komunikat")
+            .help("Zamknij")
+        }
+        .padding(.horizontal, ThemeSpacing.md)
+        .padding(.vertical, ThemeSpacing.xs)
+        .background {
+            let shape = RoundedRectangle(cornerRadius: ThemeSpacing.controlCornerRadius, style: .continuous)
+            shape
+                .fill(ThemeColors.bgElevated)
+                .overlay(shape.strokeBorder(ThemeColors.borderAccent, lineWidth: 1))
+        }
+    }
+
+    // MARK: - Toolbar (Search + Mode + Category Filters)
+
+    private var toolbarSection: some View {
+        VStack(alignment: .leading, spacing: ThemeSpacing.xs) {
+            HStack(spacing: ThemeSpacing.md) {
+                HStack(spacing: ThemeSpacing.xs) {
+                    Image(systemName: "magnifyingglass")
+                        .font(.system(size: 13, weight: .medium))
+                        .foregroundStyle(ThemeColors.textTertiary)
+
+                    TextField("Szukaj po nazwie lub ścieżce pliku...", text: $viewModel.searchText)
+                        .textFieldStyle(.plain)
+                        .font(ThemeTypography.rowValue)
+                        .foregroundStyle(ThemeColors.textPrimary)
+
+                    if !viewModel.searchText.isEmpty {
+                        Button {
+                            viewModel.searchText = ""
+                        } label: {
+                            Image(systemName: "xmark.circle.fill")
+                                .font(.system(size: 13))
+                                .foregroundStyle(ThemeColors.textTertiary)
+                        }
+                        .buttonStyle(.plain)
+                        .accessibilityLabel("Wyczyść wyszukiwanie")
+                        .help("Wyczyść wyszukiwanie")
+                    }
+                }
+                .padding(.horizontal, ThemeSpacing.sm)
+                .padding(.vertical, ThemeSpacing.xs)
+                .background {
+                    let shape = RoundedRectangle(cornerRadius: ThemeSpacing.controlCornerRadius, style: .continuous)
+                    shape
+                        .fill(ThemeColors.bgElevated)
+                        .overlay(shape.strokeBorder(ThemeColors.borderSubtle, lineWidth: 1))
+                }
+                .frame(maxWidth: 320)
+
+                HStack(spacing: ThemeSpacing.xxs) {
+                    ForEach(DiskScanItemKind.allCases) { kind in
+                        kindPill(for: kind)
+                    }
+                }
+                .padding(ThemeSpacing.xxs)
+                .background {
+                    let shape = RoundedRectangle(cornerRadius: ThemeSpacing.controlCornerRadius, style: .continuous)
+                    shape
+                        .fill(ThemeColors.bgElevated)
+                        .overlay(shape.strokeBorder(ThemeColors.borderSubtle, lineWidth: 1))
+                }
+
+                Spacer()
+
+                Text("\(viewModel.filteredItems.count) wyników")
+                    .font(ThemeTypography.micro)
+                    .monospacedDigit()
+                    .foregroundStyle(ThemeColors.textSecondary)
+            }
+
+            if viewModel.itemKind == .file {
+                ScrollView(.horizontal, showsIndicators: false) {
+                    HStack(spacing: ThemeSpacing.xxs) {
+                        ForEach(DiskFileCategory.allCases) { category in
+                            categoryPill(for: category)
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    private func kindPill(for kind: DiskScanItemKind) -> some View {
+        let isSelected = viewModel.itemKind == kind
+        let shape = RoundedRectangle(cornerRadius: ThemeSpacing.rowCornerRadius, style: .continuous)
+
+        return Button {
+            if reduceMotion {
+                viewModel.itemKind = kind
+            } else {
+                withAnimation(.easeOut(duration: 0.14)) {
+                    viewModel.itemKind = kind
+                }
+            }
+        } label: {
+            HStack(spacing: ThemeSpacing.xxs) {
+                Image(systemName: kind.systemImage)
+                    .font(.system(size: 11, weight: .semibold))
+                Text(kind.title)
+                    .font(ThemeTypography.caption)
+                    .fontWeight(isSelected ? .semibold : .regular)
+            }
+            .foregroundStyle(isSelected ? ThemeColors.textPrimary : ThemeColors.textSecondary)
+            .padding(.horizontal, ThemeSpacing.sm)
+            .padding(.vertical, ThemeSpacing.xxs)
+            .background {
+                if isSelected {
+                    shape
+                        .fill(ThemeColors.brandGradient.opacity(0.28))
+                        .overlay(shape.strokeBorder(ThemeColors.borderAccent, lineWidth: 1))
+                }
+            }
+        }
+        .buttonStyle(.plain)
+    }
+
+    private func categoryPill(for category: DiskFileCategory) -> some View {
+        let isSelected = viewModel.selectedCategory == category
+        let shape = RoundedRectangle(cornerRadius: ThemeSpacing.rowCornerRadius, style: .continuous)
+
+        return Button {
+            if reduceMotion {
+                viewModel.selectedCategory = category
+            } else {
+                withAnimation(.easeOut(duration: 0.14)) {
+                    viewModel.selectedCategory = category
+                }
+            }
+        } label: {
+            HStack(spacing: ThemeSpacing.xxs) {
+                Image(systemName: category.systemImage)
+                    .font(.system(size: 11, weight: .medium))
+                Text(category.title)
+                    .font(ThemeTypography.micro)
+                    .fontWeight(isSelected ? .semibold : .regular)
+            }
+            .foregroundStyle(isSelected ? ThemeColors.textPrimary : ThemeColors.textSecondary)
+            .padding(.horizontal, ThemeSpacing.sm)
+            .padding(.vertical, ThemeSpacing.xxs)
+            .background {
+                if isSelected {
+                    shape
+                        .fill(ThemeColors.brandGradient.opacity(0.24))
+                        .overlay(shape.strokeBorder(ThemeColors.borderAccent, lineWidth: 1))
+                } else {
+                    shape
+                        .fill(ThemeColors.bgElevated)
+                        .overlay(shape.strokeBorder(ThemeColors.borderSubtle, lineWidth: 1))
+                }
+            }
+        }
+        .buttonStyle(.plain)
+    }
+
+    // MARK: - Results Table Card
+
+    private var resultsTableCard: some View {
+        GlassCard {
+            VStack(spacing: 0) {
+                tableHeader
+                    .padding(.bottom, ThemeSpacing.xs)
+
+                Divider()
+                    .overlay(ThemeColors.borderSubtle)
+
+                if viewModel.filteredItems.isEmpty {
+                    emptyState
+                } else {
+                    let maxBytes = viewModel.largestItemSize
+                    ScrollView {
+                        LazyVStack(spacing: ThemeSpacing.xxs) {
+                            ForEach(viewModel.filteredItems) { entry in
+                                DiskScanRowView(
+                                    entry: entry,
+                                    maxSizeBytes: maxBytes,
+                                    isSelected: viewModel.selectedEntryID == entry.id,
+                                    onSelect: {
+                                        viewModel.selectedEntryID = entry.id
+                                    },
+                                    onQuickLook: {
+                                        viewModel.quickLook(entry: entry)
+                                    },
+                                    onRevealInFinder: {
+                                        viewModel.revealInFinder(entry: entry)
+                                    },
+                                    onMoveToTrash: {
+                                        viewModel.requestMoveToTrash(entry: entry)
+                                    }
+                                )
+                            }
+                        }
+                        .padding(.top, ThemeSpacing.xs)
+                    }
+                }
+            }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+    }
+
+    private var tableHeader: some View {
+        HStack(spacing: ThemeSpacing.sm) {
+            sortHeaderButton(for: .name, alignment: .leading)
+                .frame(minWidth: 240, maxWidth: .infinity, alignment: .leading)
+
+            Text("UDZIAŁ")
+                .font(ThemeTypography.cardHeader)
+                .tracking(0.5)
+                .foregroundStyle(ThemeColors.textSecondary)
+                .frame(width: 120, alignment: .leading)
+
+            sortHeaderButton(for: .size, alignment: .trailing)
+                .frame(width: 92, alignment: .trailing)
+
+            sortHeaderButton(for: .modifiedDate, alignment: .trailing)
+                .frame(width: 100, alignment: .trailing)
+
+            Text("AKCJE")
+                .font(ThemeTypography.cardHeader)
+                .tracking(0.5)
+                .foregroundStyle(ThemeColors.textSecondary)
+                .frame(width: 88, alignment: .trailing)
+        }
+        .padding(.horizontal, ThemeSpacing.sm)
+    }
+
+    private func sortHeaderButton(for field: DiskScanSortField, alignment: Alignment) -> some View {
+        let isActive = viewModel.sortField == field
+
+        return Button {
+            viewModel.toggleSort(for: field)
+        } label: {
+            HStack(spacing: ThemeSpacing.xxs) {
+                Text(field.title.uppercased())
+                    .font(ThemeTypography.cardHeader)
+                    .tracking(0.5)
+                    .foregroundStyle(isActive ? ThemeColors.textPrimary : ThemeColors.textSecondary)
+
+                if isActive {
+                    Image(systemName: viewModel.sortDirection == .ascending ? "chevron.up" : "chevron.down")
+                        .font(.system(size: 10, weight: .bold))
+                        .foregroundStyle(ThemeColors.accentPurple)
+                }
+            }
+            .frame(maxWidth: .infinity, alignment: alignment)
+            .contentShape(Rectangle())
+        }
+        .buttonStyle(.plain)
+    }
+
+    private var emptyState: some View {
+        VStack(spacing: ThemeSpacing.sm) {
+            Image(systemName: viewModel.hasScanned ? "checkmark.circle" : "internaldrive")
+                .font(.system(size: 32, weight: .semibold))
+                .foregroundStyle(viewModel.hasScanned ? ThemeColors.statusOptimal : ThemeColors.accentPurple)
+
+            if viewModel.isScanning {
+                Text("Przeszukiwanie katalogu…")
+                    .font(ThemeTypography.rowPrimary)
+                    .foregroundStyle(ThemeColors.textSecondary)
+            } else if !viewModel.hasScanned {
+                Text("Gotowy do skanowania")
+                    .font(ThemeTypography.rowPrimary)
+                    .foregroundStyle(ThemeColors.textPrimary)
+
+                Text("Wybierz katalog powyżej i kliknij „Skanuj”, aby znaleźć największe pliki oraz foldery.")
+                    .font(ThemeTypography.caption)
+                    .foregroundStyle(ThemeColors.textSecondary)
+                    .multilineTextAlignment(.center)
+                    .frame(maxWidth: 420)
+
+                Button {
+                    viewModel.startScan()
+                } label: {
+                    Label("Rozpocznij skanowanie", systemImage: "magnifyingglass")
+                }
+                .buttonStyle(GamingButtonStyle(variant: .primary))
+                .padding(.top, ThemeSpacing.xs)
+            } else {
+                Text("Brak elementów spełniających wybrane kryteria")
+                    .font(ThemeTypography.rowPrimary)
+                    .foregroundStyle(ThemeColors.textSecondary)
+
+                if !viewModel.searchText.isEmpty || viewModel.selectedCategory != .all {
+                    Button("Wyczyść filtry") {
+                        viewModel.searchText = ""
+                        viewModel.selectedCategory = .all
+                    }
+                    .buttonStyle(GamingButtonStyle(variant: .secondary))
+                }
+            }
+        }
+        .frame(maxWidth: .infinity, maxHeight: .infinity)
+        .padding(ThemeSpacing.xl)
+    }
+}

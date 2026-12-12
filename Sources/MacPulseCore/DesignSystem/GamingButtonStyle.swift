@@ -1,0 +1,85 @@
+import SwiftUI
+
+public enum GamingButtonVariant: Sendable {
+    case primary
+    case secondary
+}
+
+public struct GamingButtonStyle: ButtonStyle {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+
+    private let variant: GamingButtonVariant
+    private let fullWidth: Bool
+
+    public init(variant: GamingButtonVariant = .primary, fullWidth: Bool = false) {
+        self.variant = variant
+        self.fullWidth = fullWidth
+    }
+
+    public func makeBody(configuration: Configuration) -> some View {
+        GamingButtonBody(
+            configuration: configuration,
+            variant: variant,
+            fullWidth: fullWidth,
+            reduceMotion: reduceMotion
+        )
+    }
+}
+
+private struct GamingButtonBody: View {
+    @Environment(\.isEnabled) private var isEnabled
+    @State private var isHovered = false
+
+    let configuration: ButtonStyle.Configuration
+    let variant: GamingButtonVariant
+    let fullWidth: Bool
+    let reduceMotion: Bool
+
+    var body: some View {
+        let shape = RoundedRectangle(
+            cornerRadius: ThemeSpacing.rowCornerRadius,
+            style: .continuous
+        )
+
+        configuration.label
+            .font(variant == .primary ? ThemeTypography.rowPrimary : ThemeTypography.caption)
+            .foregroundStyle(variant == .primary ? ThemeColors.textPrimary : ThemeColors.textSecondary)
+            .frame(maxWidth: fullWidth ? .infinity : nil)
+            .padding(.horizontal, ThemeSpacing.sm)
+            .padding(.vertical, ThemeSpacing.xs)
+            .background {
+                switch variant {
+                case .primary:
+                    shape
+                        .fill(ThemeColors.brandGradient)
+                        .opacity(isHovered ? 0.94 : 1.0)
+                case .secondary:
+                    shape
+                        .fill(isHovered ? ThemeColors.bgSurfaceHover : ThemeColors.bgElevated)
+                        .overlay(shape.strokeBorder(ThemeColors.borderSubtle, lineWidth: 1))
+                }
+            }
+            .clipShape(shape)
+            .shadow(
+                color: variant == .primary
+                    ? ThemeColors.brandGlowColor.opacity(isHovered ? 0.35 : 0.28)
+                    : .clear,
+                radius: variant == .primary ? 12 : 0,
+                x: 0,
+                y: 2
+            )
+            .scaleEffect(configuration.isPressed && isEnabled && !reduceMotion ? 0.97 : 1.0)
+            .opacity(isEnabled ? 1.0 : 0.45)
+            .animation(
+                reduceMotion ? nil : .easeOut(duration: 0.14),
+                value: configuration.isPressed
+            )
+            .animation(
+                reduceMotion ? nil : .easeOut(duration: 0.14),
+                value: isHovered
+            )
+            .onHover { hovering in
+                isHovered = hovering
+            }
+    }
+}
