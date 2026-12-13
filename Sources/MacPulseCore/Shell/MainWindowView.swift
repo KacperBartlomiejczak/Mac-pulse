@@ -43,14 +43,14 @@ public struct MainWindowView: View {
         // Przebudowa drzewa widoków po zmianie trybu lub języka.
         .id("\(mode.rawValue)-\(widgetSettings.appLanguage.rawValue)")
         .background {
-            if mode == .translucent {
+            if mode.isTranslucent {
                 TranslucentWindowBackground()
                     .ignoresSafeArea()
             } else {
                 ThemeColors.bgCanvas
             }
         }
-        .background(WindowTransparencyConfigurator(isTranslucent: mode == .translucent))
+        .background(WindowTransparencyConfigurator(mode: mode))
         .preferredColorScheme(mode.preferredColorScheme)
         .task {
             dashboardViewModel.startMonitoring()
@@ -74,7 +74,7 @@ public struct MainWindowView: View {
         .padding(ThemeSpacing.md)
         .frame(width: 224)
         .background {
-            if widgetSettings.appearanceMode == .translucent {
+            if widgetSettings.appearanceMode.isTranslucent {
                 ThemeColors.bgElevated
             } else {
                 ZStack {
@@ -95,7 +95,7 @@ public struct MainWindowView: View {
 
                 Image(systemName: "waveform.path.ecg")
                     .font(.system(size: 16, weight: .bold))
-                    .foregroundStyle(ThemeColors.textPrimary)
+                    .foregroundStyle(ThemeColors.textOnAccent)
             }
 
             VStack(alignment: .leading, spacing: ThemeSpacing.xxs) {

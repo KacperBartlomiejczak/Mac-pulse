@@ -33,6 +33,17 @@ private struct GamingButtonBody: View {
     let variant: GamingButtonVariant
     let fullWidth: Bool
 
+    private var foregroundColor: Color {
+        switch variant {
+        case .primary:
+            ThemeColors.textOnAccent
+        case .secondary:
+            ThemeColors.textSecondary
+        case .destructive:
+            ThemeColors.textPrimary
+        }
+    }
+
     var body: some View {
         let shape = RoundedRectangle(
             cornerRadius: ThemeSpacing.rowCornerRadius,
@@ -41,7 +52,7 @@ private struct GamingButtonBody: View {
 
         configuration.label
             .font(variant == .secondary ? ThemeTypography.caption : ThemeTypography.rowPrimary)
-            .foregroundStyle(variant == .secondary ? ThemeColors.textSecondary : ThemeColors.textPrimary)
+            .foregroundStyle(foregroundColor)
             .frame(maxWidth: fullWidth ? .infinity : nil)
             .padding(.horizontal, ThemeSpacing.sm)
             .padding(.vertical, ThemeSpacing.xs)

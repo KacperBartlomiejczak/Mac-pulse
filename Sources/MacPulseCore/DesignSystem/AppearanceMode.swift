@@ -5,8 +5,10 @@ import SwiftUI
 public enum AppearanceMode: String, CaseIterable, Identifiable, Sendable {
     /// Ciemny, gamingowy styl z fioletowo-niebieskim gradientem (domyślny).
     case gaming
-    /// Przezroczyste, minimalistyczne okno w duchu natywnego macOS.
+    /// Przezroczyste, minimalistyczne okno w duchu natywnego macOS (wg systemu).
     case translucent
+    /// Jasny, minimalistyczny styl w duchu natywnego macOS.
+    case light
 
     public var id: String { rawValue }
 
@@ -17,17 +19,34 @@ public enum AppearanceMode: String, CaseIterable, Identifiable, Sendable {
         UserDefaults.standard.string(forKey: defaultsKey).flatMap(AppearanceMode.init(rawValue:)) ?? .gaming
     }
 
+    public var isTranslucent: Bool {
+        switch self {
+        case .gaming:
+            false
+        case .translucent, .light:
+            true
+        }
+    }
+
     public var title: String {
         switch self {
-        case .gaming: "Gamingowy"
-        case .translucent: "Przezroczysty macOS"
+        case .gaming:
+            L10n.text("Gamingowy", en: "Gaming Dark")
+        case .translucent:
+            L10n.text("Minimalistyczny", en: "Minimalist")
+        case .light:
+            L10n.text("Minimalistyczny Jasny", en: "Minimalist Light")
         }
     }
 
     public var description: String {
         switch self {
-        case .gaming: "Ciemny motyw z gradientem i poświatą"
-        case .translucent: "Szklane okno, minimalizm, jasny/ciemny wg systemu"
+        case .gaming:
+            L10n.text("Ciemny motyw z gradientem i poświatą", en: "Dark theme with purple-blue gradient and glow")
+        case .translucent:
+            L10n.text("Szklane okno, minimalizm, jasny/ciemny wg systemu", en: "Translucent macOS glass, follows system theme")
+        case .light:
+            L10n.text("Jasne, minimalistyczne szkło w stylu macOS", en: "Clean light minimalist macOS glass theme")
         }
     }
 
@@ -35,6 +54,7 @@ public enum AppearanceMode: String, CaseIterable, Identifiable, Sendable {
         switch self {
         case .gaming: "gamecontroller.fill"
         case .translucent: "macwindow"
+        case .light: "sun.max.fill"
         }
     }
 
@@ -43,10 +63,15 @@ public enum AppearanceMode: String, CaseIterable, Identifiable, Sendable {
         switch self {
         case .gaming: .dark
         case .translucent: nil
+        case .light: .light
         }
     }
 
     public var next: AppearanceMode {
-        self == .gaming ? .translucent : .gaming
+        switch self {
+        case .gaming: .translucent
+        case .translucent: .light
+        case .light: .gaming
+        }
     }
 }

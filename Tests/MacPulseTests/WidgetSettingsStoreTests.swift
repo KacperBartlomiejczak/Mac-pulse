@@ -57,9 +57,14 @@ struct WidgetSettingsStoreTests {
     @Test("Appearance mode toggles and maps to the expected color scheme")
     func appearanceModeBehavior() {
         #expect(AppearanceMode.gaming.next == .translucent)
-        #expect(AppearanceMode.translucent.next == .gaming)
+        #expect(AppearanceMode.translucent.next == .light)
+        #expect(AppearanceMode.light.next == .gaming)
         #expect(AppearanceMode.gaming.preferredColorScheme == .dark)
         #expect(AppearanceMode.translucent.preferredColorScheme == nil)
+        #expect(AppearanceMode.light.preferredColorScheme == .light)
+        #expect(!AppearanceMode.gaming.isTranslucent)
+        #expect(AppearanceMode.translucent.isTranslucent)
+        #expect(AppearanceMode.light.isTranslucent)
     }
 
     @Test("Enable and disable all Menu Bar widgets updates set cleanly")

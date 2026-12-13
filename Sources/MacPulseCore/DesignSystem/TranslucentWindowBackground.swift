@@ -17,12 +17,12 @@ public struct TranslucentWindowBackground: NSViewRepresentable {
     public func updateNSView(_ view: NSVisualEffectView, context: Context) {}
 }
 
-/// Ustawia przezroczystość okna zależnie od trybu wyglądu.
+/// Ustawia przezroczystość oraz wygląd `NSWindow` zależnie od trybu wyglądu.
 public struct WindowTransparencyConfigurator: NSViewRepresentable {
-    private let isTranslucent: Bool
+    private let mode: AppearanceMode
 
-    public init(isTranslucent: Bool) {
-        self.isTranslucent = isTranslucent
+    public init(mode: AppearanceMode) {
+        self.mode = mode
     }
 
     public func makeNSView(context: Context) -> NSView {
@@ -30,12 +30,20 @@ public struct WindowTransparencyConfigurator: NSViewRepresentable {
     }
 
     public func updateNSView(_ view: NSView, context: Context) {
-        let translucent = isTranslucent
+        let currentMode = mode
         DispatchQueue.main.async {
             guard let window = view.window else { return }
-            window.isOpaque = !translucent
-            window.backgroundColor = translucent ? .clear : .windowBackgroundColor
+            window.isOpaque = !currentMode.isTranslucent
+            window.backgroundColor = currentMode.isTranslucent ? .clear : .windowBackgroundColor
             window.titlebarAppearsTransparent = true
+            switch currentMode {
+            case .gaming:
+                window.appearance = NSAppearance(named: .darkAqua)
+            case .translucent:
+                window.appearance = nil
+            case .light:
+                window.appearance = NSAppearance(named: .aqua)
+            }
         }
     }
 }

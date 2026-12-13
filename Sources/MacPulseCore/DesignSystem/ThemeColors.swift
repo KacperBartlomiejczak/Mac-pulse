@@ -2,7 +2,7 @@ import AppKit
 import SwiftUI
 
 public enum ThemeColors {
-    private static var isTranslucent: Bool { AppearanceMode.current == .translucent }
+    private static var isTranslucent: Bool { AppearanceMode.current.isTranslucent }
 
     // MARK: - Backgrounds & Surfaces
     public static var bgCanvas: Color {
@@ -62,6 +62,9 @@ public enum ThemeColors {
     }
     public static var textTertiary: Color {
         isTranslucent ? Color(nsColor: .tertiaryLabelColor) : Color(hex: 0x64748B)
+    }
+    public static var textOnAccent: Color {
+        isTranslucent ? .white : Color(hex: 0xF8FAFC)
     }
 
     // MARK: - Gradients
