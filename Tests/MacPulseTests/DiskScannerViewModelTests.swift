@@ -80,6 +80,48 @@ struct DiskScannerViewModelTests {
             )
         ]
 
+        let moviesNode = DiskTreemapNode(
+            url: root.appendingPathComponent("Movies", isDirectory: true),
+            sizeBytes: 2_147_483_648,
+            kind: .folder,
+            itemCount: 1,
+            modifiedDate: now.addingTimeInterval(-3600),
+            children: [
+                DiskTreemapNode(
+                    url: root.appendingPathComponent("Movies/cyberpunk.mp4"),
+                    sizeBytes: 2_147_483_648,
+                    kind: .file,
+                    category: .video,
+                    modifiedDate: now.addingTimeInterval(-3600)
+                )
+            ]
+        )
+
+        let downloadsNode = DiskTreemapNode(
+            url: root.appendingPathComponent("Downloads", isDirectory: true),
+            sizeBytes: 536_870_912,
+            kind: .folder,
+            itemCount: 1,
+            modifiedDate: now,
+            children: [
+                DiskTreemapNode(
+                    url: root.appendingPathComponent("Downloads/Xcode.dmg"),
+                    sizeBytes: 536_870_912,
+                    kind: .file,
+                    category: .diskImage,
+                    modifiedDate: now
+                )
+            ]
+        )
+
+        let rootNode = DiskTreemapNode(
+            url: root,
+            sizeBytes: 2_684_354_560,
+            kind: .folder,
+            itemCount: 2,
+            children: [moviesNode, downloadsNode]
+        )
+
         let progress = DiskScanProgress(
             scannedFilesCount: 120,
             scannedDirectoriesCount: 14,
@@ -92,6 +134,7 @@ struct DiskScannerViewModelTests {
             rootURL: root,
             files: files,
             folders: folders,
+            rootNode: rootNode,
             progress: progress,
             completedAt: now,
             wasCancelled: false
@@ -180,5 +223,44 @@ struct DiskScannerViewModelTests {
         #expect(viewModel.files.count == 3)
         #expect(viewModel.reclaimedBytesSession == 0)
         #expect(viewModel.statusBannerMessage?.contains("Nie udało się") == true)
+    }
+
+    @Test("Navigates treemap hierarchy with breadcrumbs and updates tree after moving item to Trash")
+    func navigatesTreemapAndUpdatesOnTrash() async throws {
+        let provider = MockDiskScannerProvider(result: makeFixtureResult())
+        let viewModel = DiskScannerViewModel(
+            scannerProvider: provider,
+            initialDirectory: URL(fileURLWithPath: "/Users/test", isDirectory: true)
+        )
+        await viewModel.scanNow()
+
+        viewModel.viewMode = .treemap
+        #expect(viewModel.treemapBreadcrumbs.count == 1)
+        #expect(viewModel.canNavigateTreemapUp == false)
+        #expect(viewModel.treemapDisplayChildren.map(\.name) == ["Movies", "Downloads"])
+
+        let moviesNode = try #require(viewModel.treemapDisplayChildren.first)
+        viewModel.drillIntoTreemap(node: moviesNode)
+
+        #expect(viewModel.treemapBreadcrumbs.map(\.name) == ["test", "Movies"])
+        #expect(viewModel.canNavigateTreemapUp == true)
+        #expect(viewModel.treemapDisplayChildren.map(\.name) == ["cyberpunk.mp4"])
+
+        // Search filters treemap children
+        viewModel.searchText = "nonexistent"
+        #expect(viewModel.treemapDisplayChildren.isEmpty)
+        viewModel.searchText = ""
+
+        // Move cyberpunk.mp4 to Trash and verify treemap updates
+        let videoNode = try #require(viewModel.treemapDisplayChildren.first)
+        viewModel.requestMoveToTrash(node: videoNode)
+        await viewModel.confirmMoveToTrash()
+
+        #expect(viewModel.currentTreemapNode?.children.isEmpty == true)
+        #expect(viewModel.rootNode?.sizeBytes == 536_870_912)
+
+        viewModel.navigateTreemapUp()
+        #expect(viewModel.treemapBreadcrumbs.count == 1)
+        #expect(viewModel.canNavigateTreemapUp == false)
     }
 }

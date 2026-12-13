@@ -1,0 +1,405 @@
+import AppKit
+import SwiftUI
+
+struct ProcessApplicationGroupRowView: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
+    @State private var isHovered = false
+
+    let group: ProcessApplicationGroup
+    let isExpanded: Bool
+    let selectedProcessID: pid_t?
+    let onToggleExpand: () -> Void
+    let onSelectProcess: (pid_t) -> Void
+    let onRevealInFinder: (ProcessEntry) -> Void
+    let onTerminate: (ProcessEntry, ProcessTerminationMode) -> Void
+
+    private var isGroupSelected: Bool {
+        selectedProcessID == group.mainProcess.pid
+    }
+
+    var body: some View {
+        VStack(alignment: .leading, spacing: ThemeSpacing.xxs) {
+            groupHeaderRow
+
+            if isExpanded && group.hasSubprocesses {
+                expandedSubprocessList
+            }
+        }
+    }
+
+    // MARK: - Main Application Row
+
+    private var groupHeaderRow: some View {
+        let shape = RoundedRectangle(cornerRadius: ThemeSpacing.rowCornerRadius, style: .continuous)
+
+        return HStack(spacing: ThemeSpacing.sm) {
+            applicationIdentity
+                .frame(minWidth: 220, maxWidth: .infinity, alignment: .leading)
+
+            cpuColumn
+                .frame(width: 80, alignment: .trailing)
+
+            memoryColumn
+                .frame(width: 88, alignment: .trailing)
+
+            diskColumn
+                .frame(width: 112, alignment: .trailing)
+
+            networkColumn
+                .frame(width: 128, alignment: .trailing)
+
+            actionsColumn
+                .frame(width: 64, alignment: .trailing)
+        }
+        .padding(.horizontal, ThemeSpacing.sm)
+        .padding(.vertical, ThemeSpacing.xs)
+        .background {
+            if isGroupSelected {
+                shape
+                    .fill(ThemeColors.brandGradient.opacity(0.18))
+                    .overlay(shape.strokeBorder(ThemeColors.borderAccent, lineWidth: 1))
+            } else if isHovered {
+                shape.fill(ThemeColors.bgSurfaceHover)
+            }
+        }
+        .contentShape(Rectangle())
+        .onTapGesture {
+            onSelectProcess(group.mainProcess.pid)
+            if group.hasSubprocesses {
+                performToggle()
+            }
+        }
+        .accessibilityElement(children: .combine)
+        .accessibilityAddTraits(isGroupSelected ? [.isButton, .isSelected] : .isButton)
+        .accessibilityHint(
+            group.hasSubprocesses
+                ? (isExpanded ? "Kliknij, aby zwinąć podprocesy" : "Kliknij, aby rozwinąć podprocesy")
+                : "Kliknij, aby zaznaczyć aplikację"
+        )
+        .accessibilityAction(.default) {
+            onSelectProcess(group.mainProcess.pid)
+            if group.hasSubprocesses {
+                performToggle()
+            }
+        }
+        .accessibilityAction(named: isExpanded ? "Zwiń podprocesy" : "Rozwiń podprocesy") {
+            if group.hasSubprocesses {
+                performToggle()
+            }
+        }
+        .accessibilityAction(named: "Pokaż w Finderze") {
+            if group.mainProcess.executablePath != nil {
+                onRevealInFinder(group.mainProcess)
+            }
+        }
+        .accessibilityAction(named: "Zakończ aplikację") {
+            onTerminate(group.mainProcess, .graceful)
+        }
+        .onHover { hovering in
+            if reduceMotion {
+                isHovered = hovering
+            } else {
+                withAnimation(.easeOut(duration: 0.14)) {
+                    isHovered = hovering
+                }
+            }
+        }
+        .contextMenu {
+            if group.hasSubprocesses {
+                Button {
+                    performToggle()
+                } label: {
+                    Label(
+                        isExpanded ? "Zwiń podprocesy" : "Rozwiń podprocesy (\(group.totalProcessCount))",
+                        systemImage: isExpanded ? "chevron.up" : "chevron.down"
+                    )
+                }
+
+                Divider()
+            }
+
+            Button {
+                onRevealInFinder(group.mainProcess)
+            } label: {
+                Label("Pokaż w Finderze", systemImage: "folder")
+            }
+            .disabled(group.mainProcess.executablePath == nil)
+
+            Divider()
+
+            Button(role: .destructive) {
+                onTerminate(group.mainProcess, .graceful)
+            } label: {
+                Label("Zakończ aplikację", systemImage: "xmark.circle")
+            }
+
+            Button(role: .destructive) {
+                onTerminate(group.mainProcess, .force)
+            } label: {
+                Label("Wymuś zakończenie", systemImage: "bolt.slash.circle")
+            }
+        }
+    }
+
+    // MARK: - Expanded Subprocesses
+
+    private var expandedSubprocessList: some View {
+        HStack(alignment: .top, spacing: ThemeSpacing.xs) {
+            Rectangle()
+                .fill(ThemeColors.borderAccent)
+                .frame(width: 2)
+                .padding(.leading, ThemeSpacing.md)
+                .padding(.vertical, ThemeSpacing.xxs)
+
+            VStack(spacing: ThemeSpacing.xxs) {
+                ProcessRowView(
+                    process: group.mainProcess,
+                    isSelected: selectedProcessID == group.mainProcess.pid,
+                    isSubprocess: true,
+                    customBadgeText: "Główny",
+                    onSelect: { onSelectProcess(group.mainProcess.pid) },
+                    onRevealInFinder: { onRevealInFinder(group.mainProcess) },
+                    onTerminate: { mode in onTerminate(group.mainProcess, mode) }
+                )
+
+                ForEach(group.subprocesses) { subprocess in
+                    ProcessRowView(
+                        process: subprocess,
+                        isSelected: selectedProcessID == subprocess.pid,
+                        isSubprocess: true,
+                        onSelect: { onSelectProcess(subprocess.pid) },
+                        onRevealInFinder: { onRevealInFinder(subprocess) },
+                        onTerminate: { mode in onTerminate(subprocess, mode) }
+                    )
+                }
+            }
+        }
+    }
+
+    // MARK: - Identity & Columns
+
+    private var applicationIdentity: some View {
+        HStack(spacing: ThemeSpacing.xs) {
+            if group.hasSubprocesses {
+                Button {
+                    performToggle()
+                } label: {
+                    Image(systemName: "chevron.right")
+                        .font(.system(size: 10, weight: .bold))
+                        .foregroundStyle(isExpanded ? ThemeColors.accentPurple : ThemeColors.textSecondary)
+                        .rotationEffect(.degrees(isExpanded ? 90 : 0))
+                        .frame(width: 24, height: 24)
+                }
+                .buttonStyle(CompactInteractiveButtonStyle())
+                .accessibilityLabel(isExpanded ? "Zwiń podprocesy \(group.mainProcess.name)" : "Rozwiń podprocesy \(group.mainProcess.name)")
+                .help(isExpanded ? "Zwiń podprocesy" : "Rozwiń podprocesy")
+            } else {
+                Color.clear
+                    .frame(width: 24, height: 24)
+            }
+
+            applicationIcon
+
+            VStack(alignment: .leading, spacing: ThemeSpacing.xxs) {
+                HStack(spacing: ThemeSpacing.xs) {
+                    Text(group.mainProcess.name)
+                        .font(ThemeTypography.rowPrimary)
+                        .foregroundStyle(ThemeColors.textPrimary)
+                        .lineLimit(1)
+
+                    if group.hasSubprocesses {
+                        Text("\(group.totalProcessCount)")
+                            .font(ThemeTypography.micro)
+                            .monospacedDigit()
+                            .foregroundStyle(isExpanded ? ThemeColors.textPrimary : ThemeColors.accentCyan)
+                            .padding(.horizontal, ThemeSpacing.xs)
+                            .padding(.vertical, ThemeSpacing.xxs)
+                            .background(
+                                Capsule()
+                                    .fill(
+                                        isExpanded
+                                            ? ThemeColors.accentPurple.opacity(0.28)
+                                            : ThemeColors.accentCyan.opacity(0.14)
+                                    )
+                            )
+                    }
+                }
+
+                HStack(spacing: ThemeSpacing.xs) {
+                    Text("PID \(group.mainProcess.pid)")
+                        .font(ThemeTypography.micro)
+                        .monospacedDigit()
+                        .foregroundStyle(ThemeColors.textTertiary)
+
+                    if group.hasSubprocesses {
+                        Text("•")
+                            .font(ThemeTypography.micro)
+                            .foregroundStyle(ThemeColors.textTertiary)
+
+                        Text("\(group.subprocesses.count) \(subprocessCountLabel(group.subprocesses.count))")
+                            .font(ThemeTypography.micro)
+                            .monospacedDigit()
+                            .foregroundStyle(ThemeColors.textSecondary)
+                    } else if let path = group.mainProcess.executablePath {
+                        Text("•")
+                            .font(ThemeTypography.micro)
+                            .foregroundStyle(ThemeColors.textTertiary)
+
+                        Text(path)
+                            .font(ThemeTypography.micro)
+                            .foregroundStyle(ThemeColors.textSecondary)
+                            .lineLimit(1)
+                            .truncationMode(.middle)
+                    }
+                }
+            }
+        }
+    }
+
+    @ViewBuilder
+    private var applicationIcon: some View {
+        if let nsImage = ProcessIconCache.shared.icon(for: group.mainProcess.executablePath) {
+            Image(nsImage: nsImage)
+                .resizable()
+                .interpolation(.high)
+                .aspectRatio(contentMode: .fit)
+                .frame(width: 24, height: 24)
+        } else {
+            ZStack {
+                RoundedRectangle(cornerRadius: ThemeSpacing.rowCornerRadius, style: .continuous)
+                    .fill(ThemeColors.bgElevated)
+                    .overlay(
+                        RoundedRectangle(cornerRadius: ThemeSpacing.rowCornerRadius, style: .continuous)
+                            .strokeBorder(ThemeColors.borderSubtle, lineWidth: 1)
+                    )
+                Image(systemName: "app.fill")
+                    .font(.system(size: 12, weight: .semibold))
+                    .foregroundStyle(ThemeColors.accentPurple)
+            }
+            .frame(width: 24, height: 24)
+        }
+    }
+
+    private var cpuColumn: some View {
+        Text(ByteFormatter.formatUnclampedPercent(group.totalCPUPercent))
+            .font(ThemeTypography.rowValue)
+            .monospacedDigit()
+            .foregroundStyle(cpuColor)
+    }
+
+    private var memoryColumn: some View {
+        Text(ByteFormatter.formatBytes(group.totalMemoryBytes))
+            .font(ThemeTypography.rowValue)
+            .monospacedDigit()
+            .foregroundStyle(memoryColor)
+    }
+
+    private var diskColumn: some View {
+        Group {
+            if group.totalDiskBytesPerSecond > 0 {
+                Text(ByteFormatter.formatRate(group.totalDiskBytesPerSecond))
+                    .foregroundStyle(ThemeColors.textPrimary)
+            } else {
+                Text("0 B/s")
+                    .foregroundStyle(ThemeColors.textTertiary)
+            }
+        }
+        .font(ThemeTypography.rowValue)
+        .monospacedDigit()
+    }
+
+    private var networkColumn: some View {
+        Group {
+            if group.totalNetworkBytesPerSecond > 0 {
+                VStack(alignment: .trailing, spacing: ThemeSpacing.xxs) {
+                    Text("↓ \(ByteFormatter.formatRate(group.totalNetworkDownloadBytesPerSecond))")
+                        .foregroundStyle(ThemeColors.accentCyan)
+                    Text("↑ \(ByteFormatter.formatRate(group.totalNetworkUploadBytesPerSecond))")
+                        .foregroundStyle(ThemeColors.textPrimary)
+                }
+                .font(ThemeTypography.micro)
+            } else {
+                Text("0 B/s")
+                    .font(ThemeTypography.rowValue)
+                    .foregroundStyle(ThemeColors.textTertiary)
+            }
+        }
+        .monospacedDigit()
+    }
+
+    private var actionsColumn: some View {
+        HStack(spacing: ThemeSpacing.xs) {
+            Button {
+                onRevealInFinder(group.mainProcess)
+            } label: {
+                Image(systemName: "folder")
+                    .font(.system(size: 12, weight: .medium))
+                    .foregroundStyle(ThemeColors.textSecondary)
+                    .frame(width: 24, height: 24)
+            }
+            .buttonStyle(CompactInteractiveButtonStyle())
+            .disabled(group.mainProcess.executablePath == nil)
+            .accessibilityLabel("Pokaż w Finderze")
+            .help("Pokaż w Finderze")
+
+            Button {
+                onTerminate(group.mainProcess, .graceful)
+            } label: {
+                Image(systemName: "xmark.circle")
+                    .font(.system(size: 12, weight: .medium))
+                    .foregroundStyle(ThemeColors.statusCritical)
+                    .frame(width: 24, height: 24)
+            }
+            .buttonStyle(CompactInteractiveButtonStyle())
+            .accessibilityLabel("Zakończ aplikację")
+            .help("Zakończ aplikację")
+        }
+        .opacity(isHovered || isGroupSelected ? 1 : 0)
+        .allowsHitTesting(isHovered || isGroupSelected)
+        .accessibilityHidden(!(isHovered || isGroupSelected))
+    }
+
+    private var cpuColor: Color {
+        if group.totalCPUPercent >= 80 {
+            return ThemeColors.statusCritical
+        } else if group.totalCPUPercent >= 50 {
+            return ThemeColors.statusElevated
+        } else if group.totalCPUPercent >= 5 {
+            return ThemeColors.textPrimary
+        } else {
+            return ThemeColors.textSecondary
+        }
+    }
+
+    private var memoryColor: Color {
+        if group.totalMemoryBytes >= 2 * 1_073_741_824 {
+            return ThemeColors.statusCritical
+        } else if group.totalMemoryBytes >= 512 * 1_048_576 {
+            return ThemeColors.statusElevated
+        } else {
+            return ThemeColors.textPrimary
+        }
+    }
+
+    private func subprocessCountLabel(_ count: Int) -> String {
+        if count == 1 {
+            return "podproces"
+        }
+        let mod10 = count % 10
+        let mod100 = count % 100
+        if (2...4).contains(mod10) && !(12...14).contains(mod100) {
+            return "podprocesy"
+        }
+        return "podprocesów"
+    }
+
+    private func performToggle() {
+        if reduceMotion {
+            onToggleExpand()
+        } else {
+            withAnimation(.spring(duration: 0.3, bounce: 0.15)) {
+                onToggleExpand()
+            }
+        }
+    }
+}

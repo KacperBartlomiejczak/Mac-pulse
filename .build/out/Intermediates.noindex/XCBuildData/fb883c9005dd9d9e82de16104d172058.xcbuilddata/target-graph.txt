@@ -1,4 +1,0 @@
-Target dependency graph (2 targets)
-Target 'MacPulse-product' in project 'MacPulse'
-➜ Explicit dependency on target 'MacPulseCore' in project 'MacPulse'
-Target 'MacPulseCore' in project 'MacPulse' (no dependencies)

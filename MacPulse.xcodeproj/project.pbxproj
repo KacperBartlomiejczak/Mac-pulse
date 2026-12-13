@@ -1,0 +1,795 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		5AD94EDF685539C52E316F76 /* DashboardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6305A93ADC54773BBC87368F /* DashboardView.swift */; };
+		47405D0CB14412F921A43B7E /* DashboardViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7FC26BCAFAEB5C72B31A4DA1 /* DashboardViewModel.swift */; };
+		76E2DF38A06698B4BE7543F0 /* MetricCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = DA4C17E88D5F4CDAC0A52B9F /* MetricCardView.swift */; };
+		B0E2D66500ECF0E7197243A3 /* PlaceholderFeatureView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 33D65DB649A70B8B2A558DF8 /* PlaceholderFeatureView.swift */; };
+		4F35511C7E7E8DAE766454E7 /* GamingButtonStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 99CF8190D3F02723FEFA7045 /* GamingButtonStyle.swift */; };
+		A1C0100000000000000000A1 /* AppearanceMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C0100000000000000000B1 /* AppearanceMode.swift */; };
+		A1C0100000000000000000A2 /* TranslucentWindowBackground.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C0100000000000000000B2 /* TranslucentWindowBackground.swift */; };
+		213D3736F0FE6B492D608D1C /* GlassCard.swift in Sources */ = {isa = PBXBuildFile; fileRef = 43DEC85F28C56C26C81E213A /* GlassCard.swift */; };
+		D9858BC488793CCB5980CC68 /* GradientProgressBar.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4EB12A0095604017B0524829 /* GradientProgressBar.swift */; };
+		49A999A2EA24CBDDA8A6D6D7 /* MetricSparklineChart.swift in Sources */ = {isa = PBXBuildFile; fileRef = D2E70E03B76CC1D07C7A3522 /* MetricSparklineChart.swift */; };
+		8F16E2902170EA4E3C918FA1 /* SelectableCardButtonStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5DE7BEACCB1F7B47DC9BC5E0 /* SelectableCardButtonStyle.swift */; };
+		13D7ECBB853771EAD2F2B716 /* ThemeColors.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0E4FDAEDED8A5F6CF5CDC849 /* ThemeColors.swift */; };
+		D45478733D7CED8D8E9E6A84 /* ThemeSpacing.swift in Sources */ = {isa = PBXBuildFile; fileRef = 123B3E50D917B469B2183AF7 /* ThemeSpacing.swift */; };
+		4F6A841843A3D696C7061597 /* ThemeTypography.swift in Sources */ = {isa = PBXBuildFile; fileRef = C05ED272CF2248F51F777044 /* ThemeTypography.swift */; };
+		B8CDAD44D0333F6BE8EF2B09 /* DiskFileCategory.swift in Sources */ = {isa = PBXBuildFile; fileRef = CA1A245AF926BF9189E39C9F /* DiskFileCategory.swift */; };
+		6FA48AA98E3D25AD889138CA /* DiskItemIconCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E51B9EB544C5D1834F85722 /* DiskItemIconCache.swift */; };
+		A936E7AB2507F6CBCC7295F1 /* DiskScanEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = F678D7DD8E2DAAC3D50CBD43 /* DiskScanEntry.swift */; };
+		2BA9481AD6331B8BF3EF34FE /* DiskScanItemKind.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0D61DF3F7DE8EE4572075E31 /* DiskScanItemKind.swift */; };
+		5FB0CE069A230EA16D78DE53 /* DiskScanLocationPreset.swift in Sources */ = {isa = PBXBuildFile; fileRef = DE5A54734F7AB1349788E6E4 /* DiskScanLocationPreset.swift */; };
+		69BC13B79C2D78DF4A2240F0 /* DiskScanProgress.swift in Sources */ = {isa = PBXBuildFile; fileRef = A800FB482A8AA035D3CDA396 /* DiskScanProgress.swift */; };
+		C4CC292AA00601C31DE7F82B /* DiskScanResult.swift in Sources */ = {isa = PBXBuildFile; fileRef = C1F0D1FB96F53161FE76FCB9 /* DiskScanResult.swift */; };
+		986BAFE8D6EAD35CFCF2B81A /* DiskScanRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EB2E3601A56DD96CF7601139 /* DiskScanRowView.swift */; };
+		E182A0D089C437794344810E /* DiskScanSizeThreshold.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9871CB3F92633422D6344FBA /* DiskScanSizeThreshold.swift */; };
+		03A608B25B23822EEB7B82E6 /* DiskScanSortField.swift in Sources */ = {isa = PBXBuildFile; fileRef = A00E4288DA61EF4603BC24F3 /* DiskScanSortField.swift */; };
+		C6E2E40B3509270F49EE00FA /* DiskScannerProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE522A3584FD2CA47B86687C /* DiskScannerProvider.swift */; };
+		CFFD73910F59C03D88A9E9C0 /* DiskScannerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4425B534D875640F02944BEB /* DiskScannerView.swift */; };
+		23B3D058F1B3DCEB278EFD6D /* DiskScannerViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4BF4F308B050E2F9C6EE8938 /* DiskScannerViewModel.swift */; };
+		EFA4F60514AAA8CC48C1BD89 /* LiveDiskScannerService.swift in Sources */ = {isa = PBXBuildFile; fileRef = C55CE952378407CA925D5B39 /* LiveDiskScannerService.swift */; };
+		13527253976764292A373248 /* QuickLookPreviewController.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6EAD770AA332EE3FCBFEEC16 /* QuickLookPreviewController.swift */; };
+		241ED9D75BC91E728AFC8E92 /* MenuBarStatusManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = B836DFE0FDD377E6CE68890D /* MenuBarStatusManager.swift */; };
+		A85EF70AA56EBCF79F4F6CCD /* CPUMetrics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9C67D9CCA585DD58FAD2B120 /* CPUMetrics.swift */; };
+		F852DDEBCE9D1A62791CB032 /* DiskMetrics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 09F8232382EAF36408BBCB89 /* DiskMetrics.swift */; };
+		74A78A80A15549AB04AB83E2 /* MemoryMetrics.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46534F8F108ABBF76872E2DE /* MemoryMetrics.swift */; };
+		E2381BC86C18D65DC4778903 /* NavigationSection.swift in Sources */ = {isa = PBXBuildFile; fileRef = C7CDAB756F692FB55A7A3B9D /* NavigationSection.swift */; };
+		7B16C54715D846A036B189A2 /* NetworkMetrics.swift in Sources */ = {isa = PBXBuildFile; fileRef = D46BE9DDDFB04D6FBE022C20 /* NetworkMetrics.swift */; };
+		07E71F6AC6DBFA804FD55CF8 /* ResourceLoadLevel.swift in Sources */ = {isa = PBXBuildFile; fileRef = D317E2D11C215A77FBB1FBB5 /* ResourceLoadLevel.swift */; };
+		681AC7334FD6EA29AD8DA8F9 /* SystemSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4A1996B5D1DB03F35B0F3E5C /* SystemSnapshot.swift */; };
+		1152F86C82554ED9145FBFDE /* LiveProcessMonitorService.swift in Sources */ = {isa = PBXBuildFile; fileRef = F99F54D8E449113F496FDEBE /* LiveProcessMonitorService.swift */; };
+		8966286FBBFE91273F88D754 /* NettopOutputParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5AC6CF252DAF392EED6DFDE1 /* NettopOutputParser.swift */; };
+		99E19C87501C18FACD7F746F /* ProcessDeltaCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 46D67663EABE329761C30304 /* ProcessDeltaCalculator.swift */; };
+		3C46799AE1757447B48D95CB /* ProcessDeltaResult.swift in Sources */ = {isa = PBXBuildFile; fileRef = DF0F43A2F087D5B5817ED064 /* ProcessDeltaResult.swift */; };
+		2CBDD8C28D278BE0A8C8F30C /* ProcessEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1965D69CB14AAE40A6F1B991 /* ProcessEntry.swift */; };
+		8E1B9A6274C9040299FEA23D /* ProcessFilterMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8752B73126CC2A185A4F6101 /* ProcessFilterMode.swift */; };
+		84EEFF7FEA9F37306DEEC360 /* ProcessIconCache.swift in Sources */ = {isa = PBXBuildFile; fileRef = B71BECE7F6F92BE26281D7C0 /* ProcessIconCache.swift */; };
+		96FA73DBCF17258DF26C8845 /* ProcessMonitorProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87718550836AD7BF143356BF /* ProcessMonitorProvider.swift */; };
+		445EF2A388B91DE45B5D1337 /* ProcessNetworkTotals.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1DCB97A32BFA1F567F9CC441 /* ProcessNetworkTotals.swift */; };
+		4D884CE8BEA0C019177BC358 /* ProcessResourceSample.swift in Sources */ = {isa = PBXBuildFile; fileRef = 137C600818F093A01D864203 /* ProcessResourceSample.swift */; };
+		ADBD75AD728EFD8CCA51DD77 /* ProcessRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9289D16F36271E177B6939C7 /* ProcessRowView.swift */; };
+		EF874729CC90246FF07CB11C /* ProcessSortDirection.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6480A3ACF0B2BF79D9FD73B0 /* ProcessSortDirection.swift */; };
+		F09626551C3652B0CBA74BA7 /* ProcessSortField.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1F9FD1035E477E98E6B0B6F5 /* ProcessSortField.swift */; };
+		F7E82D340B8005C12B8C315C /* ProcessTerminationMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9AC2D030713B2B7A2AC98D3B /* ProcessTerminationMode.swift */; };
+		552B6BE9F039418E0C94E3C5 /* ProcessTerminationRequest.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2B64B8D6F2043599CF0621B2 /* ProcessTerminationRequest.swift */; };
+		C1DB2E80FC6DBC977CCEA0FB /* ProcessesView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 70BA8D36A69D6982EF32CE1C /* ProcessesView.swift */; };
+		527FD36085718AC5F2B08215 /* ProcessesViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F537B58E73EB7494507F810 /* ProcessesViewModel.swift */; };
+		AB19260E68A51651A4AB8487 /* RunningAppMetadata.swift in Sources */ = {isa = PBXBuildFile; fileRef = FC776D2E6DEEEEB2E5921063 /* RunningAppMetadata.swift */; };
+		9B1339E383E71AFEC2E21A5C /* ByteFormatter.swift in Sources */ = {isa = PBXBuildFile; fileRef = BFEFCBB7214FA433B73A9C92 /* ByteFormatter.swift */; };
+		029A6BDB0B1157EA50E36653 /* CPUSampleCalculator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 071E27271718E229B03FE7DC /* CPUSampleCalculator.swift */; };
+		4194781E139EB70E876233FC /* CPUTickSample.swift in Sources */ = {isa = PBXBuildFile; fileRef = B0EC6C32571CA705F93F2B9D /* CPUTickSample.swift */; };
+		3207CC71F6DCA35F5CD5FED4 /* LiveSystemMetricsService.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8B2E90B77B1A053C220EDC54 /* LiveSystemMetricsService.swift */; };
+		5B99174F7D92881ECD140045 /* SystemMetricsProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 357BBE51F2194BD5038FF979 /* SystemMetricsProvider.swift */; };
+		B630F380BC4A9BA211F16EC3 /* SettingsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 7F417EA305F19229E4A28BBD /* SettingsView.swift */; };
+		CEB48DB9A046B8C896ADB48E /* MainWindowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 945D0E9FEFE0C4A2D26923F6 /* MainWindowView.swift */; };
+		C48B7AA4CB06D39DB8365E9C /* MenuBarMetricFormatter.swift in Sources */ = {isa = PBXBuildFile; fileRef = C72FBFD1B403737C29638BED /* MenuBarMetricFormatter.swift */; };
+		77483BD8B7806AAB8DE4E29A /* MenuBarTextPosition.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4EF53D3840E86272BB42A7DE /* MenuBarTextPosition.swift */; };
+		5AD9C712EB0FD39564730FB5 /* MenuBarValueFormat.swift in Sources */ = {isa = PBXBuildFile; fileRef = 89694917FC8A53E1E64B1603 /* MenuBarValueFormat.swift */; };
+		42CE60DD8F89F4807F5BCC31 /* SharedWidgetSnapshot.swift in Sources */ = {isa = PBXBuildFile; fileRef = 93E3633628FD16692B18F357 /* SharedWidgetSnapshot.swift */; };
+		1E51C05D00E8AC7EA857CAF3 /* SharedWidgetSnapshotStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = F9C564340B6EB950465F2D74 /* SharedWidgetSnapshotStore.swift */; };
+		E9D088FAC4296B08B501EB2B /* WidgetMetricKind.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4DF740375EE684F3965E1922 /* WidgetMetricKind.swift */; };
+		64A4A5245259C9944B0F1F57 /* WidgetSettingsStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = 217BBA64CE9328EAEB2D176A /* WidgetSettingsStore.swift */; };
+		A1C0A0000000000000000001 /* AppIcon.icns in Resources */ = {isa = PBXBuildFile; fileRef = A1C0C0000000000000000001 /* AppIcon.icns */; };
+		330E8A48693A61570DFDA12B /* MacPulseApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 48A312C2943D7E89CEC74A9F /* MacPulseApp.swift */; };
+		A1C0D0000000000000000001 /* MainWindowOpener.swift in Sources */ = {isa = PBXBuildFile; fileRef = A1C0E0000000000000000001 /* MainWindowOpener.swift */; };
+		D890EA817CF20DD7A7CC72D5 /* CircularMetricGauge.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0AC23456E94C4C4425CFBFF4 /* CircularMetricGauge.swift */; };
+		E07796E17BF3527A0927ECA5 /* MacPulseTimelineProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = 658F890FE996AC6BA2287FA4 /* MacPulseTimelineProvider.swift */; };
+		2B848B007E260B0AB558AEAA /* MacPulseWidgetEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = D8632E55F0ED721A3F8B3D25 /* MacPulseWidgetEntry.swift */; };
+		E98A91BE4884D294721F35E2 /* MacPulseWidgetsBundle.swift in Sources */ = {isa = PBXBuildFile; fileRef = E15727C60CD8EE8C3CD1B146 /* MacPulseWidgetsBundle.swift */; };
+		32DE53AE55D38C091BC64EB7 /* OverviewWidgetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EFC271C255F8CEE965C736D9 /* OverviewWidgetView.swift */; };
+		34D9DD435524CE3C6A5D0C63 /* SingleMetricWidgetView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0BAAC541997611695DB2E4F4 /* SingleMetricWidgetView.swift */; };
+		CF09C6FE78FC43EC02DD1B76 /* libMacPulseCore.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 674B1A0C6D4749662556F25E /* libMacPulseCore.a */; };
+		D07FC401FF57FA40ABB423A5 /* libMacPulseCore.a in Frameworks */ = {isa = PBXBuildFile; fileRef = 674B1A0C6D4749662556F25E /* libMacPulseCore.a */; };
+		C8A0F6434E9FBC0DDAAC74AE /* MacPulseWidgets.appex in Embed Foundation Extensions */ = {isa = PBXBuildFile; fileRef = CA582E6E5EDB891B1F6310E4 /* MacPulseWidgets.appex */; settings = {ATTRIBUTES = (RemoveHeadersOnCopy, ); }; };
+		B4AA77364DA2F06B6EEC21FA /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B3D72A918BE3EBF1E72D6C4E /* WidgetKit.framework */; };
+		E96A39335CBF560D6BD0412D /* WidgetKit.framework in Frameworks */ = {isa = PBXBuildFile; fileRef = B3D72A918BE3EBF1E72D6C4E /* WidgetKit.framework */; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		0E0E5008D0399E78DE8DA5DA /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 98F54143AB4E86B28C3AFEE0 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 1CAB175758F6FA39536067A1;
+			remoteInfo = MacPulseCore;
+		};
+		E4E12A57622824EF09A3BD10 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 98F54143AB4E86B28C3AFEE0 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 594FB2586458FCA19BB67BE5;
+			remoteInfo = MacPulseWidgets;
+		};
+		A552A1DD9CDF7B267DF2F539 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 98F54143AB4E86B28C3AFEE0 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 1CAB175758F6FA39536067A1;
+			remoteInfo = MacPulseCore;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXCopyFilesBuildPhase section */
+		E06C09E76832434992902B1D /* Embed Foundation Extensions */ = {
+			isa = PBXCopyFilesBuildPhase;
+			buildActionMask = 2147483647;
+			dstPath = "";
+			dstSubfolderSpec = 13;
+			files = (
+				C8A0F6434E9FBC0DDAAC74AE /* MacPulseWidgets.appex in Embed Foundation Extensions */,
+			);
+			name = "Embed Foundation Extensions";
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXCopyFilesBuildPhase section */
+
+/* Begin PBXFileReference section */
+		6305A93ADC54773BBC87368F /* DashboardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DashboardView.swift"; path = "Sources/MacPulseCore/Dashboard/DashboardView.swift"; sourceTree = SOURCE_ROOT; };
+		7FC26BCAFAEB5C72B31A4DA1 /* DashboardViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DashboardViewModel.swift"; path = "Sources/MacPulseCore/Dashboard/DashboardViewModel.swift"; sourceTree = SOURCE_ROOT; };
+		DA4C17E88D5F4CDAC0A52B9F /* MetricCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "MetricCardView.swift"; path = "Sources/MacPulseCore/Dashboard/MetricCardView.swift"; sourceTree = SOURCE_ROOT; };
+		33D65DB649A70B8B2A558DF8 /* PlaceholderFeatureView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "PlaceholderFeatureView.swift"; path = "Sources/MacPulseCore/Dashboard/PlaceholderFeatureView.swift"; sourceTree = SOURCE_ROOT; };
+		99CF8190D3F02723FEFA7045 /* GamingButtonStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "GamingButtonStyle.swift"; path = "Sources/MacPulseCore/DesignSystem/GamingButtonStyle.swift"; sourceTree = SOURCE_ROOT; };
+		A1C0100000000000000000B1 /* AppearanceMode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AppearanceMode.swift"; path = "Sources/MacPulseCore/DesignSystem/AppearanceMode.swift"; sourceTree = SOURCE_ROOT; };
+		A1C0100000000000000000B2 /* TranslucentWindowBackground.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "TranslucentWindowBackground.swift"; path = "Sources/MacPulseCore/DesignSystem/TranslucentWindowBackground.swift"; sourceTree = SOURCE_ROOT; };
+		43DEC85F28C56C26C81E213A /* GlassCard.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "GlassCard.swift"; path = "Sources/MacPulseCore/DesignSystem/GlassCard.swift"; sourceTree = SOURCE_ROOT; };
+		4EB12A0095604017B0524829 /* GradientProgressBar.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "GradientProgressBar.swift"; path = "Sources/MacPulseCore/DesignSystem/GradientProgressBar.swift"; sourceTree = SOURCE_ROOT; };
+		D2E70E03B76CC1D07C7A3522 /* MetricSparklineChart.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "MetricSparklineChart.swift"; path = "Sources/MacPulseCore/DesignSystem/MetricSparklineChart.swift"; sourceTree = SOURCE_ROOT; };
+		5DE7BEACCB1F7B47DC9BC5E0 /* SelectableCardButtonStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SelectableCardButtonStyle.swift"; path = "Sources/MacPulseCore/DesignSystem/SelectableCardButtonStyle.swift"; sourceTree = SOURCE_ROOT; };
+		0E4FDAEDED8A5F6CF5CDC849 /* ThemeColors.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ThemeColors.swift"; path = "Sources/MacPulseCore/DesignSystem/ThemeColors.swift"; sourceTree = SOURCE_ROOT; };
+		123B3E50D917B469B2183AF7 /* ThemeSpacing.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ThemeSpacing.swift"; path = "Sources/MacPulseCore/DesignSystem/ThemeSpacing.swift"; sourceTree = SOURCE_ROOT; };
+		C05ED272CF2248F51F777044 /* ThemeTypography.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ThemeTypography.swift"; path = "Sources/MacPulseCore/DesignSystem/ThemeTypography.swift"; sourceTree = SOURCE_ROOT; };
+		CA1A245AF926BF9189E39C9F /* DiskFileCategory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DiskFileCategory.swift"; path = "Sources/MacPulseCore/DiskScanner/DiskFileCategory.swift"; sourceTree = SOURCE_ROOT; };
+		1E51B9EB544C5D1834F85722 /* DiskItemIconCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DiskItemIconCache.swift"; path = "Sources/MacPulseCore/DiskScanner/DiskItemIconCache.swift"; sourceTree = SOURCE_ROOT; };
+		F678D7DD8E2DAAC3D50CBD43 /* DiskScanEntry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DiskScanEntry.swift"; path = "Sources/MacPulseCore/DiskScanner/DiskScanEntry.swift"; sourceTree = SOURCE_ROOT; };
+		0D61DF3F7DE8EE4572075E31 /* DiskScanItemKind.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DiskScanItemKind.swift"; path = "Sources/MacPulseCore/DiskScanner/DiskScanItemKind.swift"; sourceTree = SOURCE_ROOT; };
+		DE5A54734F7AB1349788E6E4 /* DiskScanLocationPreset.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DiskScanLocationPreset.swift"; path = "Sources/MacPulseCore/DiskScanner/DiskScanLocationPreset.swift"; sourceTree = SOURCE_ROOT; };
+		A800FB482A8AA035D3CDA396 /* DiskScanProgress.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DiskScanProgress.swift"; path = "Sources/MacPulseCore/DiskScanner/DiskScanProgress.swift"; sourceTree = SOURCE_ROOT; };
+		C1F0D1FB96F53161FE76FCB9 /* DiskScanResult.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DiskScanResult.swift"; path = "Sources/MacPulseCore/DiskScanner/DiskScanResult.swift"; sourceTree = SOURCE_ROOT; };
+		EB2E3601A56DD96CF7601139 /* DiskScanRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DiskScanRowView.swift"; path = "Sources/MacPulseCore/DiskScanner/DiskScanRowView.swift"; sourceTree = SOURCE_ROOT; };
+		9871CB3F92633422D6344FBA /* DiskScanSizeThreshold.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DiskScanSizeThreshold.swift"; path = "Sources/MacPulseCore/DiskScanner/DiskScanSizeThreshold.swift"; sourceTree = SOURCE_ROOT; };
+		A00E4288DA61EF4603BC24F3 /* DiskScanSortField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DiskScanSortField.swift"; path = "Sources/MacPulseCore/DiskScanner/DiskScanSortField.swift"; sourceTree = SOURCE_ROOT; };
+		BE522A3584FD2CA47B86687C /* DiskScannerProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DiskScannerProvider.swift"; path = "Sources/MacPulseCore/DiskScanner/DiskScannerProvider.swift"; sourceTree = SOURCE_ROOT; };
+		4425B534D875640F02944BEB /* DiskScannerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DiskScannerView.swift"; path = "Sources/MacPulseCore/DiskScanner/DiskScannerView.swift"; sourceTree = SOURCE_ROOT; };
+		4BF4F308B050E2F9C6EE8938 /* DiskScannerViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DiskScannerViewModel.swift"; path = "Sources/MacPulseCore/DiskScanner/DiskScannerViewModel.swift"; sourceTree = SOURCE_ROOT; };
+		C55CE952378407CA925D5B39 /* LiveDiskScannerService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "LiveDiskScannerService.swift"; path = "Sources/MacPulseCore/DiskScanner/LiveDiskScannerService.swift"; sourceTree = SOURCE_ROOT; };
+		6EAD770AA332EE3FCBFEEC16 /* QuickLookPreviewController.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "QuickLookPreviewController.swift"; path = "Sources/MacPulseCore/DiskScanner/QuickLookPreviewController.swift"; sourceTree = SOURCE_ROOT; };
+		B836DFE0FDD377E6CE68890D /* MenuBarStatusManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "MenuBarStatusManager.swift"; path = "Sources/MacPulseCore/MenuBar/MenuBarStatusManager.swift"; sourceTree = SOURCE_ROOT; };
+		9C67D9CCA585DD58FAD2B120 /* CPUMetrics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "CPUMetrics.swift"; path = "Sources/MacPulseCore/Models/CPUMetrics.swift"; sourceTree = SOURCE_ROOT; };
+		09F8232382EAF36408BBCB89 /* DiskMetrics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DiskMetrics.swift"; path = "Sources/MacPulseCore/Models/DiskMetrics.swift"; sourceTree = SOURCE_ROOT; };
+		46534F8F108ABBF76872E2DE /* MemoryMetrics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "MemoryMetrics.swift"; path = "Sources/MacPulseCore/Models/MemoryMetrics.swift"; sourceTree = SOURCE_ROOT; };
+		C7CDAB756F692FB55A7A3B9D /* NavigationSection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "NavigationSection.swift"; path = "Sources/MacPulseCore/Models/NavigationSection.swift"; sourceTree = SOURCE_ROOT; };
+		D46BE9DDDFB04D6FBE022C20 /* NetworkMetrics.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "NetworkMetrics.swift"; path = "Sources/MacPulseCore/Models/NetworkMetrics.swift"; sourceTree = SOURCE_ROOT; };
+		D317E2D11C215A77FBB1FBB5 /* ResourceLoadLevel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ResourceLoadLevel.swift"; path = "Sources/MacPulseCore/Models/ResourceLoadLevel.swift"; sourceTree = SOURCE_ROOT; };
+		4A1996B5D1DB03F35B0F3E5C /* SystemSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SystemSnapshot.swift"; path = "Sources/MacPulseCore/Models/SystemSnapshot.swift"; sourceTree = SOURCE_ROOT; };
+		F99F54D8E449113F496FDEBE /* LiveProcessMonitorService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "LiveProcessMonitorService.swift"; path = "Sources/MacPulseCore/Processes/LiveProcessMonitorService.swift"; sourceTree = SOURCE_ROOT; };
+		5AC6CF252DAF392EED6DFDE1 /* NettopOutputParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "NettopOutputParser.swift"; path = "Sources/MacPulseCore/Processes/NettopOutputParser.swift"; sourceTree = SOURCE_ROOT; };
+		46D67663EABE329761C30304 /* ProcessDeltaCalculator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ProcessDeltaCalculator.swift"; path = "Sources/MacPulseCore/Processes/ProcessDeltaCalculator.swift"; sourceTree = SOURCE_ROOT; };
+		DF0F43A2F087D5B5817ED064 /* ProcessDeltaResult.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ProcessDeltaResult.swift"; path = "Sources/MacPulseCore/Processes/ProcessDeltaResult.swift"; sourceTree = SOURCE_ROOT; };
+		1965D69CB14AAE40A6F1B991 /* ProcessEntry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ProcessEntry.swift"; path = "Sources/MacPulseCore/Processes/ProcessEntry.swift"; sourceTree = SOURCE_ROOT; };
+		8752B73126CC2A185A4F6101 /* ProcessFilterMode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ProcessFilterMode.swift"; path = "Sources/MacPulseCore/Processes/ProcessFilterMode.swift"; sourceTree = SOURCE_ROOT; };
+		B71BECE7F6F92BE26281D7C0 /* ProcessIconCache.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ProcessIconCache.swift"; path = "Sources/MacPulseCore/Processes/ProcessIconCache.swift"; sourceTree = SOURCE_ROOT; };
+		87718550836AD7BF143356BF /* ProcessMonitorProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ProcessMonitorProvider.swift"; path = "Sources/MacPulseCore/Processes/ProcessMonitorProvider.swift"; sourceTree = SOURCE_ROOT; };
+		1DCB97A32BFA1F567F9CC441 /* ProcessNetworkTotals.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ProcessNetworkTotals.swift"; path = "Sources/MacPulseCore/Processes/ProcessNetworkTotals.swift"; sourceTree = SOURCE_ROOT; };
+		137C600818F093A01D864203 /* ProcessResourceSample.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ProcessResourceSample.swift"; path = "Sources/MacPulseCore/Processes/ProcessResourceSample.swift"; sourceTree = SOURCE_ROOT; };
+		9289D16F36271E177B6939C7 /* ProcessRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ProcessRowView.swift"; path = "Sources/MacPulseCore/Processes/ProcessRowView.swift"; sourceTree = SOURCE_ROOT; };
+		6480A3ACF0B2BF79D9FD73B0 /* ProcessSortDirection.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ProcessSortDirection.swift"; path = "Sources/MacPulseCore/Processes/ProcessSortDirection.swift"; sourceTree = SOURCE_ROOT; };
+		1F9FD1035E477E98E6B0B6F5 /* ProcessSortField.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ProcessSortField.swift"; path = "Sources/MacPulseCore/Processes/ProcessSortField.swift"; sourceTree = SOURCE_ROOT; };
+		9AC2D030713B2B7A2AC98D3B /* ProcessTerminationMode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ProcessTerminationMode.swift"; path = "Sources/MacPulseCore/Processes/ProcessTerminationMode.swift"; sourceTree = SOURCE_ROOT; };
+		2B64B8D6F2043599CF0621B2 /* ProcessTerminationRequest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ProcessTerminationRequest.swift"; path = "Sources/MacPulseCore/Processes/ProcessTerminationRequest.swift"; sourceTree = SOURCE_ROOT; };
+		70BA8D36A69D6982EF32CE1C /* ProcessesView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ProcessesView.swift"; path = "Sources/MacPulseCore/Processes/ProcessesView.swift"; sourceTree = SOURCE_ROOT; };
+		0F537B58E73EB7494507F810 /* ProcessesViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ProcessesViewModel.swift"; path = "Sources/MacPulseCore/Processes/ProcessesViewModel.swift"; sourceTree = SOURCE_ROOT; };
+		FC776D2E6DEEEEB2E5921063 /* RunningAppMetadata.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "RunningAppMetadata.swift"; path = "Sources/MacPulseCore/Processes/RunningAppMetadata.swift"; sourceTree = SOURCE_ROOT; };
+		BFEFCBB7214FA433B73A9C92 /* ByteFormatter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ByteFormatter.swift"; path = "Sources/MacPulseCore/Services/ByteFormatter.swift"; sourceTree = SOURCE_ROOT; };
+		071E27271718E229B03FE7DC /* CPUSampleCalculator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "CPUSampleCalculator.swift"; path = "Sources/MacPulseCore/Services/CPUSampleCalculator.swift"; sourceTree = SOURCE_ROOT; };
+		B0EC6C32571CA705F93F2B9D /* CPUTickSample.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "CPUTickSample.swift"; path = "Sources/MacPulseCore/Services/CPUTickSample.swift"; sourceTree = SOURCE_ROOT; };
+		8B2E90B77B1A053C220EDC54 /* LiveSystemMetricsService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "LiveSystemMetricsService.swift"; path = "Sources/MacPulseCore/Services/LiveSystemMetricsService.swift"; sourceTree = SOURCE_ROOT; };
+		357BBE51F2194BD5038FF979 /* SystemMetricsProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SystemMetricsProvider.swift"; path = "Sources/MacPulseCore/Services/SystemMetricsProvider.swift"; sourceTree = SOURCE_ROOT; };
+		7F417EA305F19229E4A28BBD /* SettingsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SettingsView.swift"; path = "Sources/MacPulseCore/Settings/SettingsView.swift"; sourceTree = SOURCE_ROOT; };
+		945D0E9FEFE0C4A2D26923F6 /* MainWindowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "MainWindowView.swift"; path = "Sources/MacPulseCore/Shell/MainWindowView.swift"; sourceTree = SOURCE_ROOT; };
+		C72FBFD1B403737C29638BED /* MenuBarMetricFormatter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "MenuBarMetricFormatter.swift"; path = "Sources/MacPulseCore/Widgets/MenuBarMetricFormatter.swift"; sourceTree = SOURCE_ROOT; };
+		4EF53D3840E86272BB42A7DE /* MenuBarTextPosition.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "MenuBarTextPosition.swift"; path = "Sources/MacPulseCore/Widgets/MenuBarTextPosition.swift"; sourceTree = SOURCE_ROOT; };
+		89694917FC8A53E1E64B1603 /* MenuBarValueFormat.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "MenuBarValueFormat.swift"; path = "Sources/MacPulseCore/Widgets/MenuBarValueFormat.swift"; sourceTree = SOURCE_ROOT; };
+		93E3633628FD16692B18F357 /* SharedWidgetSnapshot.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SharedWidgetSnapshot.swift"; path = "Sources/MacPulseCore/Widgets/SharedWidgetSnapshot.swift"; sourceTree = SOURCE_ROOT; };
+		F9C564340B6EB950465F2D74 /* SharedWidgetSnapshotStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SharedWidgetSnapshotStore.swift"; path = "Sources/MacPulseCore/Widgets/SharedWidgetSnapshotStore.swift"; sourceTree = SOURCE_ROOT; };
+		4DF740375EE684F3965E1922 /* WidgetMetricKind.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "WidgetMetricKind.swift"; path = "Sources/MacPulseCore/Widgets/WidgetMetricKind.swift"; sourceTree = SOURCE_ROOT; };
+		217BBA64CE9328EAEB2D176A /* WidgetSettingsStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "WidgetSettingsStore.swift"; path = "Sources/MacPulseCore/Widgets/WidgetSettingsStore.swift"; sourceTree = SOURCE_ROOT; };
+		48A312C2943D7E89CEC74A9F /* MacPulseApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "MacPulseApp.swift"; path = "Sources/MacPulse/MacPulseApp.swift"; sourceTree = SOURCE_ROOT; };
+		A1C0E0000000000000000001 /* MainWindowOpener.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "MainWindowOpener.swift"; path = "Sources/MacPulse/MainWindowOpener.swift"; sourceTree = SOURCE_ROOT; };
+		0AC23456E94C4C4425CFBFF4 /* CircularMetricGauge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "CircularMetricGauge.swift"; path = "Sources/MacPulseWidgets/CircularMetricGauge.swift"; sourceTree = SOURCE_ROOT; };
+		658F890FE996AC6BA2287FA4 /* MacPulseTimelineProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "MacPulseTimelineProvider.swift"; path = "Sources/MacPulseWidgets/MacPulseTimelineProvider.swift"; sourceTree = SOURCE_ROOT; };
+		D8632E55F0ED721A3F8B3D25 /* MacPulseWidgetEntry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "MacPulseWidgetEntry.swift"; path = "Sources/MacPulseWidgets/MacPulseWidgetEntry.swift"; sourceTree = SOURCE_ROOT; };
+		E15727C60CD8EE8C3CD1B146 /* MacPulseWidgetsBundle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "MacPulseWidgetsBundle.swift"; path = "Sources/MacPulseWidgets/MacPulseWidgetsBundle.swift"; sourceTree = SOURCE_ROOT; };
+		EFC271C255F8CEE965C736D9 /* OverviewWidgetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "OverviewWidgetView.swift"; path = "Sources/MacPulseWidgets/OverviewWidgetView.swift"; sourceTree = SOURCE_ROOT; };
+		0BAAC541997611695DB2E4F4 /* SingleMetricWidgetView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SingleMetricWidgetView.swift"; path = "Sources/MacPulseWidgets/SingleMetricWidgetView.swift"; sourceTree = SOURCE_ROOT; };
+		FBCEA77369128C2CF3E5808B /* MacPulse-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = "MacPulse-Info.plist"; path = "AppConfig/MacPulse-Info.plist"; sourceTree = SOURCE_ROOT; };
+		A1C0C0000000000000000001 /* AppIcon.icns */ = {isa = PBXFileReference; lastKnownFileType = image.icns; name = "AppIcon.icns"; path = "AppConfig/AppIcon.icns"; sourceTree = SOURCE_ROOT; };
+		1E030B991E74D14BA32AB7B8 /* MacPulse.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = "MacPulse.entitlements"; path = "AppConfig/MacPulse.entitlements"; sourceTree = SOURCE_ROOT; };
+		895AF98AD5BCB3CA2D934216 /* MacPulseWidgets-Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; name = "MacPulseWidgets-Info.plist"; path = "AppConfig/MacPulseWidgets-Info.plist"; sourceTree = SOURCE_ROOT; };
+		84DFE474EE8492CE7B191591 /* MacPulseWidgets.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; name = "MacPulseWidgets.entitlements"; path = "AppConfig/MacPulseWidgets.entitlements"; sourceTree = SOURCE_ROOT; };
+		674B1A0C6D4749662556F25E /* libMacPulseCore.a */ = {isa = PBXFileReference; explicitFileType = archive.ar; includeInIndex = 0; path = libMacPulseCore.a; sourceTree = BUILT_PRODUCTS_DIR; };
+		DD85FC467D7AA626E7092AB0 /* MacPulse.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = MacPulse.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		CA582E6E5EDB891B1F6310E4 /* MacPulseWidgets.appex */ = {isa = PBXFileReference; explicitFileType = "wrapper.app-extension"; includeInIndex = 0; path = MacPulseWidgets.appex; sourceTree = BUILT_PRODUCTS_DIR; };
+		B3D72A918BE3EBF1E72D6C4E /* WidgetKit.framework */ = {isa = PBXFileReference; lastKnownFileType = wrapper.framework; name = WidgetKit.framework; path = System/Library/Frameworks/WidgetKit.framework; sourceTree = SDKROOT; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		C1BBCB1873485EBDCD6DE94F /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				E96A39335CBF560D6BD0412D /* WidgetKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		F001BC2AF9EB5498B3360756 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				CF09C6FE78FC43EC02DD1B76 /* libMacPulseCore.a in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		C86C06E737A2123D76E2FABB /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D07FC401FF57FA40ABB423A5 /* libMacPulseCore.a in Frameworks */,
+				B4AA77364DA2F06B6EEC21FA /* WidgetKit.framework in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		ADCF10F76EBF2A74473E9DC4 = {
+			isa = PBXGroup;
+			children = (
+				A9012353AFD6A66EB75D4BE2 /* Sources */,
+				25DF3B998E0AF6568902B022 /* AppConfig */,
+				2D17C89EB2C5B87E8B0EC3B6 /* Frameworks */,
+				5151B46607EBC8890D8DFCC2 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		A9012353AFD6A66EB75D4BE2 /* Sources */ = {
+			isa = PBXGroup;
+			children = (
+				B1FEAE2EFC03AD4DBCD6A1B3 /* MacPulseCore */,
+				6509654A28532F12821E2F3C /* MacPulse */,
+				6C77747A88C8F5DEF72C042F /* MacPulseWidgets */,
+			);
+			name = Sources;
+			sourceTree = "<group>";
+		};
+		B1FEAE2EFC03AD4DBCD6A1B3 /* MacPulseCore */ = {
+			isa = PBXGroup;
+			children = (
+				6305A93ADC54773BBC87368F /* DashboardView.swift */,
+				7FC26BCAFAEB5C72B31A4DA1 /* DashboardViewModel.swift */,
+				DA4C17E88D5F4CDAC0A52B9F /* MetricCardView.swift */,
+				33D65DB649A70B8B2A558DF8 /* PlaceholderFeatureView.swift */,
+				99CF8190D3F02723FEFA7045 /* GamingButtonStyle.swift */,
+				A1C0100000000000000000B1 /* AppearanceMode.swift */,
+				A1C0100000000000000000B2 /* TranslucentWindowBackground.swift */,
+				43DEC85F28C56C26C81E213A /* GlassCard.swift */,
+				4EB12A0095604017B0524829 /* GradientProgressBar.swift */,
+				D2E70E03B76CC1D07C7A3522 /* MetricSparklineChart.swift */,
+				5DE7BEACCB1F7B47DC9BC5E0 /* SelectableCardButtonStyle.swift */,
+				0E4FDAEDED8A5F6CF5CDC849 /* ThemeColors.swift */,
+				123B3E50D917B469B2183AF7 /* ThemeSpacing.swift */,
+				C05ED272CF2248F51F777044 /* ThemeTypography.swift */,
+				CA1A245AF926BF9189E39C9F /* DiskFileCategory.swift */,
+				1E51B9EB544C5D1834F85722 /* DiskItemIconCache.swift */,
+				F678D7DD8E2DAAC3D50CBD43 /* DiskScanEntry.swift */,
+				0D61DF3F7DE8EE4572075E31 /* DiskScanItemKind.swift */,
+				DE5A54734F7AB1349788E6E4 /* DiskScanLocationPreset.swift */,
+				A800FB482A8AA035D3CDA396 /* DiskScanProgress.swift */,
+				C1F0D1FB96F53161FE76FCB9 /* DiskScanResult.swift */,
+				EB2E3601A56DD96CF7601139 /* DiskScanRowView.swift */,
+				9871CB3F92633422D6344FBA /* DiskScanSizeThreshold.swift */,
+				A00E4288DA61EF4603BC24F3 /* DiskScanSortField.swift */,
+				BE522A3584FD2CA47B86687C /* DiskScannerProvider.swift */,
+				4425B534D875640F02944BEB /* DiskScannerView.swift */,
+				4BF4F308B050E2F9C6EE8938 /* DiskScannerViewModel.swift */,
+				C55CE952378407CA925D5B39 /* LiveDiskScannerService.swift */,
+				6EAD770AA332EE3FCBFEEC16 /* QuickLookPreviewController.swift */,
+				B836DFE0FDD377E6CE68890D /* MenuBarStatusManager.swift */,
+				9C67D9CCA585DD58FAD2B120 /* CPUMetrics.swift */,
+				09F8232382EAF36408BBCB89 /* DiskMetrics.swift */,
+				46534F8F108ABBF76872E2DE /* MemoryMetrics.swift */,
+				C7CDAB756F692FB55A7A3B9D /* NavigationSection.swift */,
+				D46BE9DDDFB04D6FBE022C20 /* NetworkMetrics.swift */,
+				D317E2D11C215A77FBB1FBB5 /* ResourceLoadLevel.swift */,
+				4A1996B5D1DB03F35B0F3E5C /* SystemSnapshot.swift */,
+				F99F54D8E449113F496FDEBE /* LiveProcessMonitorService.swift */,
+				5AC6CF252DAF392EED6DFDE1 /* NettopOutputParser.swift */,
+				46D67663EABE329761C30304 /* ProcessDeltaCalculator.swift */,
+				DF0F43A2F087D5B5817ED064 /* ProcessDeltaResult.swift */,
+				1965D69CB14AAE40A6F1B991 /* ProcessEntry.swift */,
+				8752B73126CC2A185A4F6101 /* ProcessFilterMode.swift */,
+				B71BECE7F6F92BE26281D7C0 /* ProcessIconCache.swift */,
+				87718550836AD7BF143356BF /* ProcessMonitorProvider.swift */,
+				1DCB97A32BFA1F567F9CC441 /* ProcessNetworkTotals.swift */,
+				137C600818F093A01D864203 /* ProcessResourceSample.swift */,
+				9289D16F36271E177B6939C7 /* ProcessRowView.swift */,
+				6480A3ACF0B2BF79D9FD73B0 /* ProcessSortDirection.swift */,
+				1F9FD1035E477E98E6B0B6F5 /* ProcessSortField.swift */,
+				9AC2D030713B2B7A2AC98D3B /* ProcessTerminationMode.swift */,
+				2B64B8D6F2043599CF0621B2 /* ProcessTerminationRequest.swift */,
+				70BA8D36A69D6982EF32CE1C /* ProcessesView.swift */,
+				0F537B58E73EB7494507F810 /* ProcessesViewModel.swift */,
+				FC776D2E6DEEEEB2E5921063 /* RunningAppMetadata.swift */,
+				BFEFCBB7214FA433B73A9C92 /* ByteFormatter.swift */,
+				071E27271718E229B03FE7DC /* CPUSampleCalculator.swift */,
+				B0EC6C32571CA705F93F2B9D /* CPUTickSample.swift */,
+				8B2E90B77B1A053C220EDC54 /* LiveSystemMetricsService.swift */,
+				357BBE51F2194BD5038FF979 /* SystemMetricsProvider.swift */,
+				7F417EA305F19229E4A28BBD /* SettingsView.swift */,
+				945D0E9FEFE0C4A2D26923F6 /* MainWindowView.swift */,
+				C72FBFD1B403737C29638BED /* MenuBarMetricFormatter.swift */,
+				4EF53D3840E86272BB42A7DE /* MenuBarTextPosition.swift */,
+				89694917FC8A53E1E64B1603 /* MenuBarValueFormat.swift */,
+				93E3633628FD16692B18F357 /* SharedWidgetSnapshot.swift */,
+				F9C564340B6EB950465F2D74 /* SharedWidgetSnapshotStore.swift */,
+				4DF740375EE684F3965E1922 /* WidgetMetricKind.swift */,
+				217BBA64CE9328EAEB2D176A /* WidgetSettingsStore.swift */,
+			);
+			name = MacPulseCore;
+			sourceTree = "<group>";
+		};
+		6509654A28532F12821E2F3C /* MacPulse */ = {
+			isa = PBXGroup;
+			children = (
+				48A312C2943D7E89CEC74A9F /* MacPulseApp.swift */,
+		A1C0E0000000000000000001 /* MainWindowOpener.swift */,
+			);
+			name = MacPulse;
+			sourceTree = "<group>";
+		};
+		6C77747A88C8F5DEF72C042F /* MacPulseWidgets */ = {
+			isa = PBXGroup;
+			children = (
+				0AC23456E94C4C4425CFBFF4 /* CircularMetricGauge.swift */,
+				658F890FE996AC6BA2287FA4 /* MacPulseTimelineProvider.swift */,
+				D8632E55F0ED721A3F8B3D25 /* MacPulseWidgetEntry.swift */,
+				E15727C60CD8EE8C3CD1B146 /* MacPulseWidgetsBundle.swift */,
+				EFC271C255F8CEE965C736D9 /* OverviewWidgetView.swift */,
+				0BAAC541997611695DB2E4F4 /* SingleMetricWidgetView.swift */,
+			);
+			name = MacPulseWidgets;
+			sourceTree = "<group>";
+		};
+		25DF3B998E0AF6568902B022 /* AppConfig */ = {
+			isa = PBXGroup;
+			children = (
+				FBCEA77369128C2CF3E5808B /* MacPulse-Info.plist */,
+				1E030B991E74D14BA32AB7B8 /* MacPulse.entitlements */,
+				A1C0C0000000000000000001 /* AppIcon.icns */,
+				895AF98AD5BCB3CA2D934216 /* MacPulseWidgets-Info.plist */,
+				84DFE474EE8492CE7B191591 /* MacPulseWidgets.entitlements */,
+			);
+			name = AppConfig;
+			sourceTree = "<group>";
+		};
+		2D17C89EB2C5B87E8B0EC3B6 /* Frameworks */ = {
+			isa = PBXGroup;
+			children = (
+				B3D72A918BE3EBF1E72D6C4E /* WidgetKit.framework */,
+			);
+			name = Frameworks;
+			sourceTree = "<group>";
+		};
+		5151B46607EBC8890D8DFCC2 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				674B1A0C6D4749662556F25E /* libMacPulseCore.a */,
+				DD85FC467D7AA626E7092AB0 /* MacPulse.app */,
+				CA582E6E5EDB891B1F6310E4 /* MacPulseWidgets.appex */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		1CAB175758F6FA39536067A1 /* MacPulseCore */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 22BB868A04715E0F852A4793 /* Build configuration list for PBXNativeTarget "MacPulseCore" */;
+			buildPhases = (
+				ECA7BB8E00EDDE641F4625B8 /* Sources */,
+				C1BBCB1873485EBDCD6DE94F /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = MacPulseCore;
+			productName = MacPulseCore;
+			productReference = 674B1A0C6D4749662556F25E /* libMacPulseCore.a */;
+			productType = "com.apple.product-type.library.static";
+		};
+		594FB2586458FCA19BB67BE5 /* MacPulseWidgets */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = E90822832631C2ECAA907F51 /* Build configuration list for PBXNativeTarget "MacPulseWidgets" */;
+			buildPhases = (
+				85B53C7A615CCE39E04693F3 /* Sources */,
+				C86C06E737A2123D76E2FABB /* Frameworks */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				0E3E4B53E135A26182AC4C59 /* PBXTargetDependency */,
+			);
+			name = MacPulseWidgets;
+			productName = MacPulseWidgets;
+			productReference = CA582E6E5EDB891B1F6310E4 /* MacPulseWidgets.appex */;
+			productType = "com.apple.product-type.app-extension";
+		};
+		86E813571802A852C84B1BA4 /* MacPulse */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 19427AB2AFE1F1B59BC59208 /* Build configuration list for PBXNativeTarget "MacPulse" */;
+			buildPhases = (
+				8682261519D15BD64A9E5D31 /* Sources */,
+				F001BC2AF9EB5498B3360756 /* Frameworks */,
+				A1C0B0000000000000000001 /* Resources */,
+				E06C09E76832434992902B1D /* Embed Foundation Extensions */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				267E2602A3DCD9DE83D3496C /* PBXTargetDependency */,
+				AB1A462FDEA6F3D7D0CA7B27 /* PBXTargetDependency */,
+			);
+			name = MacPulse;
+			productName = MacPulse;
+			productReference = DD85FC467D7AA626E7092AB0 /* MacPulse.app */;
+			productType = "com.apple.product-type.application";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		98F54143AB4E86B28C3AFEE0 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					86E813571802A852C84B1BA4 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					594FB2586458FCA19BB67BE5 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					1CAB175758F6FA39536067A1 = {
+						CreatedOnToolsVersion = 16.0;
+					};
+				};
+			};
+			buildConfigurationList = 7198B1A165AEE41CD0DEE38D /* Build configuration list for PBXProject "MacPulse" */;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = pl;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				pl,
+				en,
+				Base,
+			);
+			mainGroup = ADCF10F76EBF2A74473E9DC4;
+			productRefGroup = 5151B46607EBC8890D8DFCC2 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				86E813571802A852C84B1BA4 /* MacPulse */,
+				594FB2586458FCA19BB67BE5 /* MacPulseWidgets */,
+				1CAB175758F6FA39536067A1 /* MacPulseCore */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		A1C0B0000000000000000001 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				A1C0A0000000000000000001 /* AppIcon.icns in Resources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		ECA7BB8E00EDDE641F4625B8 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				5AD94EDF685539C52E316F76 /* DashboardView.swift in Sources */,
+				47405D0CB14412F921A43B7E /* DashboardViewModel.swift in Sources */,
+				76E2DF38A06698B4BE7543F0 /* MetricCardView.swift in Sources */,
+				B0E2D66500ECF0E7197243A3 /* PlaceholderFeatureView.swift in Sources */,
+				4F35511C7E7E8DAE766454E7 /* GamingButtonStyle.swift in Sources */,
+				A1C0100000000000000000A1 /* AppearanceMode.swift in Sources */,
+				A1C0100000000000000000A2 /* TranslucentWindowBackground.swift in Sources */,
+				213D3736F0FE6B492D608D1C /* GlassCard.swift in Sources */,
+				D9858BC488793CCB5980CC68 /* GradientProgressBar.swift in Sources */,
+				49A999A2EA24CBDDA8A6D6D7 /* MetricSparklineChart.swift in Sources */,
+				8F16E2902170EA4E3C918FA1 /* SelectableCardButtonStyle.swift in Sources */,
+				13D7ECBB853771EAD2F2B716 /* ThemeColors.swift in Sources */,
+				D45478733D7CED8D8E9E6A84 /* ThemeSpacing.swift in Sources */,
+				4F6A841843A3D696C7061597 /* ThemeTypography.swift in Sources */,
+				B8CDAD44D0333F6BE8EF2B09 /* DiskFileCategory.swift in Sources */,
+				6FA48AA98E3D25AD889138CA /* DiskItemIconCache.swift in Sources */,
+				A936E7AB2507F6CBCC7295F1 /* DiskScanEntry.swift in Sources */,
+				2BA9481AD6331B8BF3EF34FE /* DiskScanItemKind.swift in Sources */,
+				5FB0CE069A230EA16D78DE53 /* DiskScanLocationPreset.swift in Sources */,
+				69BC13B79C2D78DF4A2240F0 /* DiskScanProgress.swift in Sources */,
+				C4CC292AA00601C31DE7F82B /* DiskScanResult.swift in Sources */,
+				986BAFE8D6EAD35CFCF2B81A /* DiskScanRowView.swift in Sources */,
+				E182A0D089C437794344810E /* DiskScanSizeThreshold.swift in Sources */,
+				03A608B25B23822EEB7B82E6 /* DiskScanSortField.swift in Sources */,
+				C6E2E40B3509270F49EE00FA /* DiskScannerProvider.swift in Sources */,
+				CFFD73910F59C03D88A9E9C0 /* DiskScannerView.swift in Sources */,
+				23B3D058F1B3DCEB278EFD6D /* DiskScannerViewModel.swift in Sources */,
+				EFA4F60514AAA8CC48C1BD89 /* LiveDiskScannerService.swift in Sources */,
+				13527253976764292A373248 /* QuickLookPreviewController.swift in Sources */,
+				241ED9D75BC91E728AFC8E92 /* MenuBarStatusManager.swift in Sources */,
+				A85EF70AA56EBCF79F4F6CCD /* CPUMetrics.swift in Sources */,
+				F852DDEBCE9D1A62791CB032 /* DiskMetrics.swift in Sources */,
+				74A78A80A15549AB04AB83E2 /* MemoryMetrics.swift in Sources */,
+				E2381BC86C18D65DC4778903 /* NavigationSection.swift in Sources */,
+				7B16C54715D846A036B189A2 /* NetworkMetrics.swift in Sources */,
+				07E71F6AC6DBFA804FD55CF8 /* ResourceLoadLevel.swift in Sources */,
+				681AC7334FD6EA29AD8DA8F9 /* SystemSnapshot.swift in Sources */,
+				1152F86C82554ED9145FBFDE /* LiveProcessMonitorService.swift in Sources */,
+				8966286FBBFE91273F88D754 /* NettopOutputParser.swift in Sources */,
+				99E19C87501C18FACD7F746F /* ProcessDeltaCalculator.swift in Sources */,
+				3C46799AE1757447B48D95CB /* ProcessDeltaResult.swift in Sources */,
+				2CBDD8C28D278BE0A8C8F30C /* ProcessEntry.swift in Sources */,
+				8E1B9A6274C9040299FEA23D /* ProcessFilterMode.swift in Sources */,
+				84EEFF7FEA9F37306DEEC360 /* ProcessIconCache.swift in Sources */,
+				96FA73DBCF17258DF26C8845 /* ProcessMonitorProvider.swift in Sources */,
+				445EF2A388B91DE45B5D1337 /* ProcessNetworkTotals.swift in Sources */,
+				4D884CE8BEA0C019177BC358 /* ProcessResourceSample.swift in Sources */,
+				ADBD75AD728EFD8CCA51DD77 /* ProcessRowView.swift in Sources */,
+				EF874729CC90246FF07CB11C /* ProcessSortDirection.swift in Sources */,
+				F09626551C3652B0CBA74BA7 /* ProcessSortField.swift in Sources */,
+				F7E82D340B8005C12B8C315C /* ProcessTerminationMode.swift in Sources */,
+				552B6BE9F039418E0C94E3C5 /* ProcessTerminationRequest.swift in Sources */,
+				C1DB2E80FC6DBC977CCEA0FB /* ProcessesView.swift in Sources */,
+				527FD36085718AC5F2B08215 /* ProcessesViewModel.swift in Sources */,
+				AB19260E68A51651A4AB8487 /* RunningAppMetadata.swift in Sources */,
+				9B1339E383E71AFEC2E21A5C /* ByteFormatter.swift in Sources */,
+				029A6BDB0B1157EA50E36653 /* CPUSampleCalculator.swift in Sources */,
+				4194781E139EB70E876233FC /* CPUTickSample.swift in Sources */,
+				3207CC71F6DCA35F5CD5FED4 /* LiveSystemMetricsService.swift in Sources */,
+				5B99174F7D92881ECD140045 /* SystemMetricsProvider.swift in Sources */,
+				B630F380BC4A9BA211F16EC3 /* SettingsView.swift in Sources */,
+				CEB48DB9A046B8C896ADB48E /* MainWindowView.swift in Sources */,
+				C48B7AA4CB06D39DB8365E9C /* MenuBarMetricFormatter.swift in Sources */,
+				77483BD8B7806AAB8DE4E29A /* MenuBarTextPosition.swift in Sources */,
+				5AD9C712EB0FD39564730FB5 /* MenuBarValueFormat.swift in Sources */,
+				42CE60DD8F89F4807F5BCC31 /* SharedWidgetSnapshot.swift in Sources */,
+				1E51C05D00E8AC7EA857CAF3 /* SharedWidgetSnapshotStore.swift in Sources */,
+				E9D088FAC4296B08B501EB2B /* WidgetMetricKind.swift in Sources */,
+				64A4A5245259C9944B0F1F57 /* WidgetSettingsStore.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		8682261519D15BD64A9E5D31 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				330E8A48693A61570DFDA12B /* MacPulseApp.swift in Sources */,
+				A1C0D0000000000000000001 /* MainWindowOpener.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		85B53C7A615CCE39E04693F3 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				D890EA817CF20DD7A7CC72D5 /* CircularMetricGauge.swift in Sources */,
+				E07796E17BF3527A0927ECA5 /* MacPulseTimelineProvider.swift in Sources */,
+				2B848B007E260B0AB558AEAA /* MacPulseWidgetEntry.swift in Sources */,
+				E98A91BE4884D294721F35E2 /* MacPulseWidgetsBundle.swift in Sources */,
+				32DE53AE55D38C091BC64EB7 /* OverviewWidgetView.swift in Sources */,
+				34D9DD435524CE3C6A5D0C63 /* SingleMetricWidgetView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		267E2602A3DCD9DE83D3496C /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 1CAB175758F6FA39536067A1 /* MacPulseCore */;
+			targetProxy = 0E0E5008D0399E78DE8DA5DA /* PBXContainerItemProxy */;
+		};
+		AB1A462FDEA6F3D7D0CA7B27 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 594FB2586458FCA19BB67BE5 /* MacPulseWidgets */;
+			targetProxy = E4E12A57622824EF09A3BD10 /* PBXContainerItemProxy */;
+		};
+		0E3E4B53E135A26182AC4C59 /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 1CAB175758F6FA39536067A1 /* MacPulseCore */;
+			targetProxy = A552A1DD9CDF7B267DF2F539 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		A828B175DB041ECF57096C60 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = macosx;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		CCADD202455C42E4C8E9BCAF /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CODE_SIGN_IDENTITY = "-";
+				CODE_SIGN_STYLE = Manual;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				MACOSX_DEPLOYMENT_TARGET = 15.0;
+				SDKROOT = macosx;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 6.0;
+			};
+			name = Release;
+		};
+		8A8BCDC84BDE2F0F0FFCC849 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				EXECUTABLE_PREFIX = lib;
+				PRODUCT_NAME = MacPulseCore;
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+		6FB1EBEC5672786FA2B7C615 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				EXECUTABLE_PREFIX = lib;
+				PRODUCT_NAME = MacPulseCore;
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
+		F06F699F4A1F22E5EB56FC7C /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = AppConfig/MacPulse.entitlements;
+				CODE_SIGN_IDENTITY = "-";
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = AppConfig/MacPulse-Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.macpulse.app;
+				PRODUCT_NAME = MacPulse;
+			};
+			name = Debug;
+		};
+		9F0CD73567BBAA81B81FD22B /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGN_ENTITLEMENTS = AppConfig/MacPulse.entitlements;
+				CODE_SIGN_IDENTITY = "-";
+				COMBINE_HIDPI_IMAGES = YES;
+				INFOPLIST_FILE = AppConfig/MacPulse-Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.macpulse.app;
+				PRODUCT_NAME = MacPulse;
+			};
+			name = Release;
+		};
+		B41E9B36BF7E34BB70426D15 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = AppConfig/MacPulseWidgets.entitlements;
+				CODE_SIGN_IDENTITY = "-";
+				INFOPLIST_FILE = AppConfig/MacPulseWidgets-Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.macpulse.app.widgets;
+				PRODUCT_NAME = MacPulseWidgets;
+				SKIP_INSTALL = YES;
+			};
+			name = Debug;
+		};
+		1FF53DBFFC8B9D5168BBE097 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				APPLICATION_EXTENSION_API_ONLY = YES;
+				CODE_SIGN_ENTITLEMENTS = AppConfig/MacPulseWidgets.entitlements;
+				CODE_SIGN_IDENTITY = "-";
+				INFOPLIST_FILE = AppConfig/MacPulseWidgets-Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/../Frameworks",
+					"@executable_path/../../../../Frameworks",
+				);
+				PRODUCT_BUNDLE_IDENTIFIER = com.macpulse.app.widgets;
+				PRODUCT_NAME = MacPulseWidgets;
+				SKIP_INSTALL = YES;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		7198B1A165AEE41CD0DEE38D /* Build configuration list for PBXProject "MacPulse" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				A828B175DB041ECF57096C60 /* Debug */,
+				CCADD202455C42E4C8E9BCAF /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		22BB868A04715E0F852A4793 /* Build configuration list for PBXNativeTarget "MacPulseCore" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				8A8BCDC84BDE2F0F0FFCC849 /* Debug */,
+				6FB1EBEC5672786FA2B7C615 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		19427AB2AFE1F1B59BC59208 /* Build configuration list for PBXNativeTarget "MacPulse" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				F06F699F4A1F22E5EB56FC7C /* Debug */,
+				9F0CD73567BBAA81B81FD22B /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+		E90822832631C2ECAA907F51 /* Build configuration list for PBXNativeTarget "MacPulseWidgets" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				B41E9B36BF7E34BB70426D15 /* Debug */,
+				1FF53DBFFC8B9D5168BBE097 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Debug;
+		};
+/* End XCConfigurationList section */
+	};
+	rootObject = 98F54143AB4E86B28C3AFEE0 /* Project object */;
+}

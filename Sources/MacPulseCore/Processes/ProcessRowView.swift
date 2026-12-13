@@ -7,16 +7,36 @@ struct ProcessRowView: View {
 
     let process: ProcessEntry
     let isSelected: Bool
+    let isSubprocess: Bool
+    let customBadgeText: String?
     let onSelect: () -> Void
     let onRevealInFinder: () -> Void
     let onTerminate: (ProcessTerminationMode) -> Void
+
+    init(
+        process: ProcessEntry,
+        isSelected: Bool,
+        isSubprocess: Bool = false,
+        customBadgeText: String? = nil,
+        onSelect: @escaping () -> Void,
+        onRevealInFinder: @escaping () -> Void,
+        onTerminate: @escaping (ProcessTerminationMode) -> Void
+    ) {
+        self.process = process
+        self.isSelected = isSelected
+        self.isSubprocess = isSubprocess
+        self.customBadgeText = customBadgeText
+        self.onSelect = onSelect
+        self.onRevealInFinder = onRevealInFinder
+        self.onTerminate = onTerminate
+    }
 
     var body: some View {
         let shape = RoundedRectangle(cornerRadius: ThemeSpacing.rowCornerRadius, style: .continuous)
 
         HStack(spacing: ThemeSpacing.sm) {
             processIdentity
-                .frame(minWidth: 220, maxWidth: .infinity, alignment: .leading)
+                .frame(minWidth: isSubprocess ? 196 : 220, maxWidth: .infinity, alignment: .leading)
 
             cpuColumn
                 .frame(width: 80, alignment: .trailing)
@@ -46,8 +66,18 @@ struct ProcessRowView: View {
         }
         .contentShape(Rectangle())
         .onTapGesture(perform: onSelect)
+        .accessibilityElement(children: .combine)
+        .accessibilityLabel("\(process.name), PID \(process.pid), CPU \(ByteFormatter.formatUnclampedPercent(process.cpuPercent)), RAM \(ByteFormatter.formatBytes(process.memoryBytes))")
         .accessibilityAddTraits(isSelected ? [.isButton, .isSelected] : .isButton)
         .accessibilityAction(.default, onSelect)
+        .accessibilityAction(named: "Pokaż w Finderze") {
+            if process.executablePath != nil {
+                onRevealInFinder()
+            }
+        }
+        .accessibilityAction(named: "Zakończ proces") {
+            onTerminate(.graceful)
+        }
         .onHover { hovering in
             if reduceMotion {
                 isHovered = hovering
@@ -92,7 +122,17 @@ struct ProcessRowView: View {
                         .foregroundStyle(ThemeColors.textPrimary)
                         .lineLimit(1)
 
-                    if process.isApplication {
+                    if let badge = customBadgeText {
+                        Text(badge)
+                            .font(ThemeTypography.micro)
+                            .foregroundStyle(ThemeColors.textPrimary)
+                            .padding(.horizontal, ThemeSpacing.xs)
+                            .padding(.vertical, ThemeSpacing.xxs)
+                            .background(
+                                Capsule()
+                                    .fill(ThemeColors.accentPurple.opacity(0.28))
+                            )
+                    } else if process.isApplication && !isSubprocess {
                         Text("App")
                             .font(ThemeTypography.micro)
                             .foregroundStyle(ThemeColors.accentCyan)
@@ -129,12 +169,13 @@ struct ProcessRowView: View {
 
     @ViewBuilder
     private var processIcon: some View {
+        let iconSize: CGFloat = isSubprocess ? 20 : 24
         if let nsImage = ProcessIconCache.shared.icon(for: process.executablePath) {
             Image(nsImage: nsImage)
                 .resizable()
                 .interpolation(.high)
                 .aspectRatio(contentMode: .fit)
-                .frame(width: 24, height: 24)
+                .frame(width: iconSize, height: iconSize)
         } else {
             ZStack {
                 RoundedRectangle(cornerRadius: ThemeSpacing.rowCornerRadius, style: .continuous)
@@ -144,10 +185,10 @@ struct ProcessRowView: View {
                             .strokeBorder(ThemeColors.borderSubtle, lineWidth: 1)
                     )
                 Image(systemName: process.isApplication ? "app.fill" : "terminal.fill")
-                    .font(.system(size: 12, weight: .semibold))
+                    .font(.system(size: isSubprocess ? 10 : 12, weight: .semibold))
                     .foregroundStyle(ThemeColors.textSecondary)
             }
-            .frame(width: 24, height: 24)
+            .frame(width: iconSize, height: iconSize)
         }
     }
 
@@ -186,7 +227,7 @@ struct ProcessRowView: View {
                     Text("↓ \(ByteFormatter.formatRate(process.networkDownloadBytesPerSecond))")
                         .foregroundStyle(ThemeColors.accentCyan)
                     Text("↑ \(ByteFormatter.formatRate(process.networkUploadBytesPerSecond))")
-                        .foregroundStyle(ThemeColors.accentPurple)
+                        .foregroundStyle(ThemeColors.textPrimary)
                 }
                 .font(ThemeTypography.micro)
             } else {
@@ -208,7 +249,7 @@ struct ProcessRowView: View {
                     .foregroundStyle(ThemeColors.textSecondary)
                     .frame(width: 24, height: 24)
             }
-            .buttonStyle(.plain)
+            .buttonStyle(CompactInteractiveButtonStyle())
             .disabled(process.executablePath == nil)
             .accessibilityLabel("Pokaż w Finderze")
             .help("Pokaż w Finderze")
@@ -221,12 +262,13 @@ struct ProcessRowView: View {
                     .foregroundStyle(ThemeColors.statusCritical)
                     .frame(width: 24, height: 24)
             }
-            .buttonStyle(.plain)
+            .buttonStyle(CompactInteractiveButtonStyle())
             .accessibilityLabel("Zakończ proces")
             .help("Zakończ proces")
         }
         .opacity(isHovered || isSelected ? 1 : 0)
         .allowsHitTesting(isHovered || isSelected)
+        .accessibilityHidden(!(isHovered || isSelected))
     }
 
     private var cpuColor: Color {

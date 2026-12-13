@@ -4,6 +4,9 @@ public struct SettingsView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Bindable private var settings: WidgetSettingsStore
     private let dashboardViewModel: DashboardViewModel
+    private let sharedWidgetStore = SharedWidgetSnapshotStore()
+
+    @State private var widgetsRefreshedFeedback = false
 
     public init(
         settings: WidgetSettingsStore,
@@ -18,16 +21,18 @@ public struct SettingsView: View {
             VStack(alignment: .leading, spacing: ThemeSpacing.lg) {
                 headerSection
 
-                desktopWidgetsCard
+                appearanceCard
 
-                desktopBehaviorCard
+                menuBarItemsCard
 
-                menuBarWidgetsCard
+                menuBarAppearanceCard
+
+                desktopWidgetKitCard
             }
             .padding(ThemeSpacing.xl)
         }
         .background(ThemeColors.bgCanvas)
-        .preferredColorScheme(.dark)
+        .preferredColorScheme(AppearanceMode.current.preferredColorScheme)
     }
 
     private var headerSection: some View {
@@ -37,7 +42,7 @@ public struct SettingsView: View {
                     .font(ThemeTypography.sectionTitle)
                     .foregroundStyle(ThemeColors.textPrimary)
 
-                Text("Konfiguracja widgetów pulpitu oraz osobnych wskaźników w pasku Menu Bar")
+                Text("Konfiguracja wskaźników w górnym pasku Menu Bar oraz natywnych widgetów pulpitu macOS")
                     .font(ThemeTypography.caption)
                     .foregroundStyle(ThemeColors.textSecondary)
             }
@@ -46,85 +51,34 @@ public struct SettingsView: View {
 
             HStack(spacing: ThemeSpacing.xs) {
                 Button {
-                    settings.enableAllDesktopWidgets()
+                    settings.enableAllMenuBarWidgets()
                 } label: {
-                    Label("Pokaż wszystkie", systemImage: "square.grid.2x2.fill")
+                    Label("Włącz wszystkie w pasku", systemImage: "menubar.rectangle")
                 }
                 .buttonStyle(GamingButtonStyle(variant: .primary))
+                .disabled(settings.enabledMenuBarWidgets.count == WidgetMetricKind.allCases.count)
 
                 Button {
-                    settings.disableAllDesktopWidgets()
+                    settings.disableAllMenuBarWidgets()
                 } label: {
-                    Text("Ukryj pulpit")
+                    Text("Wyłącz wszystkie")
                 }
                 .buttonStyle(GamingButtonStyle(variant: .secondary))
-                .disabled(settings.enabledDesktopWidgets.isEmpty)
+                .disabled(settings.enabledMenuBarWidgets.isEmpty)
             }
         }
     }
 
-    private var desktopWidgetsCard: some View {
-        GlassCard(isHighlighted: !settings.enabledDesktopWidgets.isEmpty) {
-            VStack(alignment: .leading, spacing: ThemeSpacing.md) {
-                HStack {
-                    VStack(alignment: .leading, spacing: ThemeSpacing.xxs) {
-                        Text("WIDGETY NA PULPICIE")
-                            .font(ThemeTypography.cardHeader)
-                            .tracking(0.5)
-                            .foregroundStyle(ThemeColors.textSecondary)
-
-                        Text("Wybierz osobne kafelki wyświetlane bezpośrednio na pulpicie z odświeżaniem co 1s")
-                            .font(ThemeTypography.caption)
-                            .foregroundStyle(ThemeColors.textTertiary)
-                    }
-
-                    Spacer()
-
-                    Text("\(settings.enabledDesktopWidgets.count) / \(WidgetMetricKind.allCases.count) aktywne")
-                        .font(ThemeTypography.micro)
-                        .monospacedDigit()
-                        .foregroundStyle(
-                            settings.enabledDesktopWidgets.isEmpty
-                                ? ThemeColors.textTertiary
-                                : ThemeColors.statusOptimal
-                        )
-                        .padding(.horizontal, ThemeSpacing.xs)
-                        .padding(.vertical, ThemeSpacing.xxs)
-                        .background(
-                            Capsule()
-                                .fill(ThemeColors.bgSurfaceHover)
-                        )
-                }
-
-                Divider()
-                    .overlay(ThemeColors.borderSubtle)
-
-                VStack(spacing: ThemeSpacing.xs) {
-                    ForEach(WidgetMetricKind.allCases) { kind in
-                        metricToggleRow(
-                            kind: kind,
-                            previewText: livePreviewText(for: kind),
-                            isOn: Binding(
-                                get: { settings.isDesktopWidgetEnabled(kind) },
-                                set: { settings.setDesktopWidget(kind, enabled: $0) }
-                            )
-                        )
-                    }
-                }
-            }
-        }
-    }
-
-    private var desktopBehaviorCard: some View {
+    private var appearanceCard: some View {
         GlassCard {
             VStack(alignment: .leading, spacing: ThemeSpacing.md) {
                 VStack(alignment: .leading, spacing: ThemeSpacing.xxs) {
-                    Text("ZACHOWANIE I WYGLĄD WIDGETÓW PULPITU")
+                    Text("WYGLĄD APLIKACJI")
                         .font(ThemeTypography.cardHeader)
                         .tracking(0.5)
                         .foregroundStyle(ThemeColors.textSecondary)
 
-                    Text("Dostosuj poziom okien, styl kafelków, przezroczystość oraz blokadę pozycji")
+                    Text("Przełącz między gamingowym stylem a przezroczystym, minimalistycznym oknem w duchu macOS")
                         .font(ThemeTypography.caption)
                         .foregroundStyle(ThemeColors.textTertiary)
                 }
@@ -132,115 +86,24 @@ public struct SettingsView: View {
                 Divider()
                     .overlay(ThemeColors.borderSubtle)
 
-                VStack(alignment: .leading, spacing: ThemeSpacing.sm) {
-                    Text("Poziom wyświetlania")
-                        .font(ThemeTypography.rowPrimary)
-                        .foregroundStyle(ThemeColors.textPrimary)
-
-                    HStack(spacing: ThemeSpacing.sm) {
-                        ForEach(DesktopWidgetPlacementMode.allCases) { mode in
-                            selectableOptionCard(
-                                title: mode.title,
-                                subtitle: mode.description,
-                                systemImage: mode == .desktop ? "macwindow.on.rectangle" : "square.stack.3d.up.fill",
-                                isSelected: settings.placementMode == mode
-                            ) {
-                                selectWithMotion {
-                                    settings.placementMode = mode
-                                }
-                            }
+                HStack(spacing: ThemeSpacing.sm) {
+                    ForEach(AppearanceMode.allCases) { mode in
+                        selectableOptionCard(
+                            title: mode.title,
+                            subtitle: mode.description,
+                            systemImage: mode.systemImage,
+                            isSelected: settings.appearanceMode == mode
+                        ) {
+                            settings.appearanceMode = mode
                         }
                     }
-                }
-
-                VStack(alignment: .leading, spacing: ThemeSpacing.sm) {
-                    Text("Styl i rozmiar kafelków")
-                        .font(ThemeTypography.rowPrimary)
-                        .foregroundStyle(ThemeColors.textPrimary)
-
-                    HStack(spacing: ThemeSpacing.sm) {
-                        ForEach(DesktopWidgetStyle.allCases) { style in
-                            selectableOptionCard(
-                                title: style.title,
-                                subtitle: style.description,
-                                systemImage: style == .compact ? "rectangle.compress.vertical" : "chart.xyaxis.line",
-                                isSelected: settings.widgetStyle == style
-                            ) {
-                                selectWithMotion {
-                                    settings.widgetStyle = style
-                                }
-                            }
-                        }
-                    }
-                }
-
-                Divider()
-                    .overlay(ThemeColors.borderSubtle)
-
-                HStack(spacing: ThemeSpacing.md) {
-                    VStack(alignment: .leading, spacing: ThemeSpacing.xxs) {
-                        Text("Przezroczystość tła")
-                            .font(ThemeTypography.rowPrimary)
-                            .foregroundStyle(ThemeColors.textPrimary)
-                        Text("Kontroluje nasycenie ciemnego szkła pod widgetami")
-                            .font(ThemeTypography.caption)
-                            .foregroundStyle(ThemeColors.textTertiary)
-                    }
-
-                    Spacer()
-
-                    Slider(
-                        value: $settings.widgetOpacity,
-                        in: WidgetSettingsStore.minOpacity...WidgetSettingsStore.maxOpacity,
-                        step: 0.05
-                    )
-                    .tint(ThemeColors.accentPurple)
-                    .frame(width: 180)
-
-                    Text("\(Int((settings.widgetOpacity * 100).rounded()))%")
-                        .font(ThemeTypography.rowPrimary)
-                        .monospacedDigit()
-                        .foregroundStyle(ThemeColors.textPrimary)
-                        .frame(width: 44, alignment: .trailing)
-                }
-
-                Divider()
-                    .overlay(ThemeColors.borderSubtle)
-
-                HStack(spacing: ThemeSpacing.md) {
-                    VStack(alignment: .leading, spacing: ThemeSpacing.xxs) {
-                        Text("Zablokuj pozycję na pulpicie")
-                            .font(ThemeTypography.rowPrimary)
-                            .foregroundStyle(ThemeColors.textPrimary)
-                        Text("Wyłącza przeciąganie kafelków myszką, aby uniknąć przypadkowego przesunięcia")
-                            .font(ThemeTypography.caption)
-                            .foregroundStyle(ThemeColors.textTertiary)
-                    }
-
-                    Spacer()
-
-                    Toggle("Zablokuj pozycję", isOn: $settings.isPositionLocked)
-                        .labelsHidden()
-                        .toggleStyle(.switch)
-                        .tint(ThemeColors.accentPurple)
-                }
-
-                HStack {
-                    Spacer()
-
-                    Button {
-                        settings.resetPositions()
-                    } label: {
-                        Label("Resetuj pozycje widgetów", systemImage: "arrow.counterclockwise")
-                    }
-                    .buttonStyle(GamingButtonStyle(variant: .secondary))
                 }
             }
         }
     }
 
-    private var menuBarWidgetsCard: some View {
-        GlassCard {
+    private var menuBarItemsCard: some View {
+        GlassCard(isHighlighted: settings.hasAnyMenuBarWidget) {
             VStack(alignment: .leading, spacing: ThemeSpacing.md) {
                 HStack {
                     VStack(alignment: .leading, spacing: ThemeSpacing.xxs) {
@@ -249,17 +112,21 @@ public struct SettingsView: View {
                             .tracking(0.5)
                             .foregroundStyle(ThemeColors.textSecondary)
 
-                        Text("Osobne wskaźniki w górnym pasku macOS. Gdy wszystkie są wyłączone, pozostaje główna ikona MacPulse.")
+                        Text("Osobne wskaźniki widoczne bezpośrednio w pasku. Lewy klik otwiera MacPulse, prawy otwiera szybkie menu.")
                             .font(ThemeTypography.caption)
                             .foregroundStyle(ThemeColors.textTertiary)
                     }
 
                     Spacer()
 
-                    Text("\(settings.enabledMenuBarWidgets.count) / \(WidgetMetricKind.allCases.count) w pasku")
+                    Text("\(settings.enabledMenuBarWidgets.count) / \(WidgetMetricKind.allCases.count) aktywne")
                         .font(ThemeTypography.micro)
                         .monospacedDigit()
-                        .foregroundStyle(ThemeColors.textSecondary)
+                        .foregroundStyle(
+                            settings.hasAnyMenuBarWidget
+                                ? ThemeColors.statusOptimal
+                                : ThemeColors.textTertiary
+                        )
                         .padding(.horizontal, ThemeSpacing.xs)
                         .padding(.vertical, ThemeSpacing.xxs)
                         .background(
@@ -273,29 +140,145 @@ public struct SettingsView: View {
 
                 VStack(spacing: ThemeSpacing.xs) {
                     ForEach(WidgetMetricKind.allCases) { kind in
-                        metricToggleRow(
-                            kind: kind,
-                            previewText: MenuBarMetricFormatter.label(
-                                for: kind,
-                                snapshot: dashboardViewModel.latestSnapshot
-                            ),
-                            isOn: Binding(
-                                get: { settings.isMenuBarWidgetEnabled(kind) },
-                                set: { settings.setMenuBarWidget(kind, enabled: $0) }
-                            )
-                        )
+                        menuBarToggleRow(for: kind)
                     }
                 }
             }
         }
     }
 
-    private func metricToggleRow(
-        kind: WidgetMetricKind,
-        previewText: String,
-        isOn: Binding<Bool>
-    ) -> some View {
+    private var menuBarAppearanceCard: some View {
+        GlassCard {
+            VStack(alignment: .leading, spacing: ThemeSpacing.md) {
+                VStack(alignment: .leading, spacing: ThemeSpacing.xxs) {
+                    Text("FORMAT I POZYCJA W MENU BAR")
+                        .font(ThemeTypography.cardHeader)
+                        .tracking(0.5)
+                        .foregroundStyle(ThemeColors.textSecondary)
+
+                    Text("Wybierz, czy wyświetlać procenty czy zużyte GB oraz po której stronie ikony umieścić wartość")
+                        .font(ThemeTypography.caption)
+                        .foregroundStyle(ThemeColors.textTertiary)
+                }
+
+                Divider()
+                    .overlay(ThemeColors.borderSubtle)
+
+                VStack(alignment: .leading, spacing: ThemeSpacing.sm) {
+                    Text("Jednostka dla RAM i Dysku")
+                        .font(ThemeTypography.rowPrimary)
+                        .foregroundStyle(ThemeColors.textPrimary)
+
+                    HStack(spacing: ThemeSpacing.sm) {
+                        ForEach(MenuBarValueFormat.allCases) { format in
+                            selectableOptionCard(
+                                title: format.title,
+                                subtitle: format.description,
+                                systemImage: format == .percentage ? "percent" : "externaldrive.fill",
+                                isSelected: settings.menuBarValueFormat == format
+                            ) {
+                                selectWithMotion {
+                                    settings.menuBarValueFormat = format
+                                }
+                            }
+                        }
+                    }
+                }
+
+                VStack(alignment: .leading, spacing: ThemeSpacing.sm) {
+                    Text("Pozycja wartości względem ikony")
+                        .font(ThemeTypography.rowPrimary)
+                        .foregroundStyle(ThemeColors.textPrimary)
+
+                    HStack(spacing: ThemeSpacing.sm) {
+                        ForEach(MenuBarTextPosition.allCases) { position in
+                            selectableOptionCard(
+                                title: position.title,
+                                subtitle: position.description,
+                                systemImage: position == .leading ? "text.alignleft" : "text.alignright",
+                                isSelected: settings.menuBarTextPosition == position
+                            ) {
+                                selectWithMotion {
+                                    settings.menuBarTextPosition = position
+                                }
+                            }
+                        }
+                    }
+                }
+            }
+        }
+    }
+
+    private var desktopWidgetKitCard: some View {
+        GlassCard {
+            VStack(alignment: .leading, spacing: ThemeSpacing.md) {
+                HStack(alignment: .center, spacing: ThemeSpacing.md) {
+                    VStack(alignment: .leading, spacing: ThemeSpacing.xxs) {
+                        Text("NATYWNE WIDGETY PULPITU MACOS (WIDGETKIT)")
+                            .font(ThemeTypography.cardHeader)
+                            .tracking(0.5)
+                            .foregroundStyle(ThemeColors.textSecondary)
+
+                        Text("Osobne widgety CPU, RAM, Dysk, Sieć oraz widget zbiorczy integrują się bezpośrednio z pulpitem macOS")
+                            .font(ThemeTypography.caption)
+                            .foregroundStyle(ThemeColors.textTertiary)
+                    }
+
+                    Spacer()
+
+                    Button {
+                        refreshDesktopWidgetsNow()
+                    } label: {
+                        Label(
+                            widgetsRefreshedFeedback ? "Odświeżono" : "Odśwież widgety",
+                            systemImage: widgetsRefreshedFeedback ? "checkmark.circle.fill" : "arrow.clockwise"
+                        )
+                    }
+                    .buttonStyle(GamingButtonStyle(variant: .primary))
+                }
+
+                Divider()
+                    .overlay(ThemeColors.borderSubtle)
+
+                HStack(spacing: ThemeSpacing.sm) {
+                    ForEach(WidgetMetricKind.allCases) { kind in
+                        widgetPreviewTile(for: kind)
+                    }
+                }
+
+                VStack(alignment: .leading, spacing: ThemeSpacing.xs) {
+                    Text("Jak dodać widgety na pulpit?")
+                        .font(ThemeTypography.rowPrimary)
+                        .foregroundStyle(ThemeColors.textPrimary)
+
+                    instructionRow(step: "1", text: "Uruchom aplikację MacPulse.app (zbudowaną z projektu Xcode MacPulse.xcodeproj), aby macOS zarejestrował rozszerzenie widgetów.")
+                    instructionRow(step: "2", text: "Kliknij prawym przyciskiem myszy na pulpicie macOS i wybierz „Edytuj widżety…”.")
+                    instructionRow(step: "3", text: "Wyszukaj „MacPulse” i przeciągnij wybrane osobne widgety (CPU, RAM, Dysk, Sieć lub Wszystkie zasoby) na pulpit.")
+                }
+                .padding(ThemeSpacing.sm)
+                .background(
+                    RoundedRectangle(cornerRadius: ThemeSpacing.controlCornerRadius, style: .continuous)
+                        .fill(ThemeColors.bgCanvas.opacity(0.45))
+                )
+                .overlay(
+                    RoundedRectangle(cornerRadius: ThemeSpacing.controlCornerRadius, style: .continuous)
+                        .strokeBorder(ThemeColors.borderSubtle, lineWidth: 1)
+                )
+            }
+        }
+    }
+
+    private func menuBarToggleRow(for kind: WidgetMetricKind) -> some View {
+        let isOn = Binding(
+            get: { settings.isMenuBarWidgetEnabled(kind) },
+            set: { settings.setMenuBarWidget(kind, enabled: $0) }
+        )
         let shape = RoundedRectangle(cornerRadius: ThemeSpacing.rowCornerRadius, style: .continuous)
+        let formattedValue = MenuBarMetricFormatter.label(
+            for: kind,
+            snapshot: dashboardViewModel.latestSnapshot,
+            format: settings.menuBarValueFormat
+        )
 
         return HStack(spacing: ThemeSpacing.sm) {
             ZStack {
@@ -328,17 +311,33 @@ public struct SettingsView: View {
 
             Spacer()
 
-            Text(previewText)
-                .font(ThemeTypography.micro)
-                .monospacedDigit()
-                .foregroundStyle(ThemeColors.textSecondary)
-                .padding(.horizontal, ThemeSpacing.xs)
-                .padding(.vertical, ThemeSpacing.xxs)
-                .background(
-                    Capsule()
-                        .fill(ThemeColors.bgCanvas.opacity(0.7))
-                        .overlay(Capsule().strokeBorder(ThemeColors.borderSubtle, lineWidth: 1))
-                )
+            // Live Menu Bar pill preview matching selected text position and format
+            HStack(spacing: ThemeSpacing.xxs) {
+                if settings.menuBarTextPosition == .leading {
+                    Text(formattedValue)
+                        .font(ThemeTypography.micro)
+                        .monospacedDigit()
+                        .foregroundStyle(ThemeColors.textPrimary)
+                    Image(systemName: kind.systemImage)
+                        .font(.system(size: 11, weight: .medium))
+                        .foregroundStyle(ThemeColors.textSecondary)
+                } else {
+                    Image(systemName: kind.systemImage)
+                        .font(.system(size: 11, weight: .medium))
+                        .foregroundStyle(ThemeColors.textSecondary)
+                    Text(formattedValue)
+                        .font(ThemeTypography.micro)
+                        .monospacedDigit()
+                        .foregroundStyle(ThemeColors.textPrimary)
+                }
+            }
+            .padding(.horizontal, ThemeSpacing.xs)
+            .padding(.vertical, ThemeSpacing.xxs)
+            .background(
+                Capsule()
+                    .fill(ThemeColors.bgCanvas.opacity(0.75))
+                    .overlay(Capsule().strokeBorder(ThemeColors.borderSubtle, lineWidth: 1))
+            )
 
             Toggle(kind.title, isOn: isOn)
                 .labelsHidden()
@@ -356,6 +355,61 @@ public struct SettingsView: View {
                 lineWidth: 1
             )
         )
+    }
+
+    private func widgetPreviewTile(for kind: WidgetMetricKind) -> some View {
+        let shape = RoundedRectangle(cornerRadius: ThemeSpacing.controlCornerRadius, style: .continuous)
+        let formattedValue = MenuBarMetricFormatter.label(
+            for: kind,
+            snapshot: dashboardViewModel.latestSnapshot,
+            format: settings.menuBarValueFormat
+        )
+
+        return VStack(alignment: .leading, spacing: ThemeSpacing.xs) {
+            HStack(spacing: ThemeSpacing.xs) {
+                Image(systemName: kind.systemImage)
+                    .font(.system(size: 12, weight: .semibold))
+                    .foregroundStyle(ThemeColors.brandGradient)
+                Text(kind.title.uppercased())
+                    .font(ThemeTypography.micro)
+                    .tracking(0.5)
+                    .foregroundStyle(ThemeColors.textSecondary)
+                Spacer(minLength: 0)
+            }
+
+            Text(formattedValue)
+                .font(.system(size: 18, weight: .bold))
+                .monospacedDigit()
+                .foregroundStyle(ThemeColors.textPrimary)
+                .lineLimit(1)
+                .minimumScaleFactor(0.75)
+
+            Text("Mały i średni")
+                .font(ThemeTypography.micro)
+                .foregroundStyle(ThemeColors.textTertiary)
+        }
+        .padding(ThemeSpacing.sm)
+        .frame(maxWidth: .infinity, alignment: .leading)
+        .background(shape.fill(ThemeColors.bgCanvas.opacity(0.45)))
+        .overlay(shape.strokeBorder(ThemeColors.borderSubtle, lineWidth: 1))
+    }
+
+    private func instructionRow(step: String, text: String) -> some View {
+        HStack(alignment: .top, spacing: ThemeSpacing.xs) {
+            Text(step)
+                .font(ThemeTypography.micro)
+                .monospacedDigit()
+                .foregroundStyle(ThemeColors.textPrimary)
+                .frame(width: 20, height: 20)
+                .background(
+                    Circle()
+                        .fill(ThemeColors.brandGradient.opacity(0.35))
+                )
+
+            Text(text)
+                .font(ThemeTypography.caption)
+                .foregroundStyle(ThemeColors.textSecondary)
+        }
     }
 
     private func selectableOptionCard(
@@ -401,20 +455,20 @@ public struct SettingsView: View {
         )
     }
 
-    private func livePreviewText(for kind: WidgetMetricKind) -> String {
-        guard let snapshot = dashboardViewModel.latestSnapshot else {
-            return "--"
+    private func refreshDesktopWidgetsNow() {
+        if let snapshot = dashboardViewModel.latestSnapshot {
+            sharedWidgetStore.save(snapshot)
         }
+        sharedWidgetStore.reloadWidgets()
 
-        switch kind {
-        case .cpu:
-            return ByteFormatter.formatPercent(snapshot.cpu.totalUsagePercent, decimals: 1)
-        case .memory:
-            return "\(ByteFormatter.formatBytes(snapshot.memory.usedBytes)) (\(ByteFormatter.formatPercent(snapshot.memory.usagePercent, decimals: 0)))"
-        case .disk:
-            return "\(ByteFormatter.formatPercent(snapshot.disk.usagePercent, decimals: 0)) • \(ByteFormatter.formatRate(snapshot.disk.totalThroughputBytesPerSecond))"
-        case .network:
-            return "↓ \(ByteFormatter.formatRate(snapshot.network.downloadBytesPerSecond)) ↑ \(ByteFormatter.formatRate(snapshot.network.uploadBytesPerSecond))"
+        selectWithMotion {
+            widgetsRefreshedFeedback = true
+        }
+        Task {
+            try? await Task.sleep(for: .seconds(2))
+            selectWithMotion {
+                widgetsRefreshedFeedback = false
+            }
         }
     }
 

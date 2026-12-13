@@ -13,6 +13,7 @@ public final class ProcessesViewModel {
     public var sortField: ProcessSortField = .cpu
     public var sortDirection: ProcessSortDirection = .descending
     public var selectedProcessID: pid_t?
+    public var expandedApplicationIDs: Set<pid_t> = []
     public var pendingTermination: ProcessTerminationRequest?
     public private(set) var statusBannerMessage: String?
 
@@ -96,6 +97,7 @@ public final class ProcessesViewModel {
         if succeeded {
             statusBannerMessage = "Wysłano polecenie zakończenia dla „\(request.process.name)” (PID \(request.process.pid))."
             processes.removeAll { $0.pid == request.process.pid }
+            expandedApplicationIDs.remove(request.process.pid)
             if selectedProcessID == request.process.pid {
                 selectedProcessID = nil
             }
@@ -115,6 +117,57 @@ public final class ProcessesViewModel {
         }
         let url = URL(fileURLWithPath: path)
         NSWorkspace.shared.activateFileViewerSelecting([url])
+    }
+
+    // MARK: - Running Applications Grouping
+
+    public func toggleRunningApplicationsMode() {
+        filterMode = (filterMode == .applications) ? .all : .applications
+    }
+
+    public func toggleApplicationExpansion(for pid: pid_t) {
+        if expandedApplicationIDs.contains(pid) {
+            expandedApplicationIDs.remove(pid)
+        } else {
+            expandedApplicationIDs.insert(pid)
+        }
+    }
+
+    public func isApplicationExpanded(_ pid: pid_t) -> Bool {
+        if !searchText.trimmingCharacters(in: .whitespacesAndNewlines).isEmpty {
+            return true
+        }
+        return expandedApplicationIDs.contains(pid)
+    }
+
+    public func expandAllApplications() {
+        expandedApplicationIDs = Set(applicationGroups.filter(\.hasSubprocesses).map(\.id))
+    }
+
+    public func collapseAllApplications() {
+        expandedApplicationIDs.removeAll()
+    }
+
+    public var hasExpandableApplications: Bool {
+        applicationGroups.contains(where: \.hasSubprocesses)
+    }
+
+    public var areAllApplicationsExpanded: Bool {
+        let expandableIDs = Set(applicationGroups.filter(\.hasSubprocesses).map(\.id))
+        return !expandableIDs.isEmpty && expandableIDs.isSubset(of: expandedApplicationIDs)
+    }
+
+    public var applicationGroups: [ProcessApplicationGroup] {
+        ProcessGroupBuilder.buildRunningApplicationGroups(
+            from: processes,
+            searchQuery: searchText,
+            sortField: sortField,
+            sortDirection: sortDirection
+        )
+    }
+
+    public var displayedResultCount: Int {
+        filterMode == .applications ? applicationGroups.count : filteredProcesses.count
     }
 
     // MARK: - Filtered & Sorted Data
@@ -155,6 +208,10 @@ public final class ProcessesViewModel {
 
     public var applicationCount: Int {
         processes.filter(\.isApplication).count
+    }
+
+    public var runningApplicationCount: Int {
+        processes.filter(\.isRegularApplication).count
     }
 
     public var topCPUProcess: ProcessEntry? {

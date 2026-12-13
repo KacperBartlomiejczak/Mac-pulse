@@ -52,6 +52,17 @@ struct LiveDiskScannerServiceTests {
         #expect(largestFolder.kind == .folder)
         #expect(largestFolder.itemCount == 2)
         #expect(largestFolder.sizeBytes >= (64 + 24) * 1024)
+
+        // Hierarchical treemap root node mirrors scanned directory structure
+        let rootNode = try #require(result.rootNode)
+        #expect(rootNode.itemCount == 3)
+        #expect(rootNode.children.map(\.name) == ["Media", "Docs"])
+
+        let mediaNode = try #require(rootNode.children.first { $0.name == "Media" })
+        #expect(mediaNode.children.map(\.name) == ["Clips", "assets.zip"])
+
+        let clipsNode = try #require(mediaNode.children.first { $0.name == "Clips" })
+        #expect(clipsNode.children.map(\.name) == ["capture.mp4"])
     }
 
     @Test("Respects maxResults limit and skips symlinks")

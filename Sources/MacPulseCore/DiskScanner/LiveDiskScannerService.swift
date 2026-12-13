@@ -1,6 +1,34 @@
 import Foundation
 
 public struct LiveDiskScannerService: DiskScannerProvider {
+    private struct FolderAccumulator {
+        var sizeBytes: UInt64 = 0
+        var fileCount: Int = 0
+        var modifiedDate: Date?
+        var childDirectories: Set<String> = []
+        var directFiles: [DiskScanEntry] = []
+        var overflowFilesBytes: UInt64 = 0
+        var overflowFilesCount: Int = 0
+
+        mutating func appendDirectFile(_ entry: DiskScanEntry, maxRetained: Int = 40) {
+            directFiles.append(entry)
+            if directFiles.count >= maxRetained * 2 {
+                directFiles.sort { lhs, rhs in
+                    if lhs.sizeBytes != rhs.sizeBytes {
+                        return lhs.sizeBytes > rhs.sizeBytes
+                    }
+                    return lhs.path < rhs.path
+                }
+                let evicted = directFiles[maxRetained...]
+                for item in evicted {
+                    overflowFilesBytes &+= item.sizeBytes
+                    overflowFilesCount += 1
+                }
+                directFiles.removeSubrange(maxRetained...)
+            }
+        }
+    }
+
     public init() {}
 
     public func scan(
@@ -85,13 +113,9 @@ public struct LiveDiskScannerService: DiskScannerProvider {
         var totalScannedBytes: UInt64 = 0
         var matchedFiles: [DiskScanEntry] = []
 
-        struct FolderAccumulator {
-            var sizeBytes: UInt64 = 0
-            var fileCount: Int = 0
-            var modifiedDate: Date?
-        }
-
-        var folderStats: [String: FolderAccumulator] = [:]
+        var folderStats: [String: FolderAccumulator] = [
+            rootPath: FolderAccumulator()
+        ]
         var lastProgressEmit = ContinuousClock.now
         var visitedSinceEmit = 0
         var wasCancelled = false
@@ -120,35 +144,59 @@ public struct LiveDiskScannerService: DiskScannerProvider {
             if values.isDirectory == true {
                 scannedDirectoriesCount += 1
                 let dirPath = standardizedURL.path
-                if dirPath != rootPath {
+                if dirPath != rootPath && Self.isPath(dirPath, insideRoot: rootPath) {
                     var acc = folderStats[dirPath] ?? FolderAccumulator()
                     acc.modifiedDate = values.contentModificationDate
                     folderStats[dirPath] = acc
+
+                    let parentPath = standardizedURL.deletingLastPathComponent().standardizedFileURL.path
+                    if Self.isPath(parentPath, insideRoot: rootPath) {
+                        var parentAcc = folderStats[parentPath] ?? FolderAccumulator()
+                        parentAcc.childDirectories.insert(dirPath)
+                        folderStats[parentPath] = parentAcc
+                    }
                 }
             } else if values.isRegularFile == true {
                 scannedFilesCount += 1
                 let fileSize = Self.resolvedSizeBytes(from: values)
                 totalScannedBytes &+= fileSize
 
+                let fileEntry = DiskScanEntry(
+                    url: standardizedURL,
+                    sizeBytes: fileSize,
+                    kind: .file,
+                    modifiedDate: values.contentModificationDate
+                )
+
                 if fileSize >= minimumFileSizeBytes {
-                    matchedFiles.append(
-                        DiskScanEntry(
-                            url: standardizedURL,
-                            sizeBytes: fileSize,
-                            kind: .file,
-                            modifiedDate: values.contentModificationDate
-                        )
-                    )
+                    matchedFiles.append(fileEntry)
                 }
 
-                // Accumulate size into ancestor directories inside rootURL
-                var currentDir = standardizedURL.deletingLastPathComponent().standardizedFileURL
-                while currentDir.path != rootPath && currentDir.path.hasPrefix(rootPath) {
+                // Register direct file in its immediate parent directory for treemap view
+                let immediateParent = standardizedURL.deletingLastPathComponent().standardizedFileURL
+                if fileSize > 0 && Self.isPath(immediateParent.path, insideRoot: rootPath) {
+                    var parentAcc = folderStats[immediateParent.path] ?? FolderAccumulator()
+                    parentAcc.appendDirectFile(fileEntry)
+                    folderStats[immediateParent.path] = parentAcc
+                }
+
+                // Accumulate size into ancestor directories up to and including rootURL
+                var currentDir = immediateParent
+                var previousChildDirPath: String?
+                while Self.isPath(currentDir.path, insideRoot: rootPath) {
                     var acc = folderStats[currentDir.path] ?? FolderAccumulator()
                     acc.sizeBytes &+= fileSize
                     acc.fileCount += 1
+                    if let childPath = previousChildDirPath {
+                        acc.childDirectories.insert(childPath)
+                    }
                     folderStats[currentDir.path] = acc
 
+                    if currentDir.path == rootPath {
+                        break
+                    }
+
+                    previousChildDirPath = currentDir.path
                     let parent = currentDir.deletingLastPathComponent().standardizedFileURL
                     if parent.path == currentDir.path {
                         break
@@ -187,7 +235,7 @@ public struct LiveDiskScannerService: DiskScannerProvider {
 
         let sortedFolders = folderStats
             .compactMap { path, acc -> DiskScanEntry? in
-                guard acc.sizeBytes >= minimumFileSizeBytes else { return nil }
+                guard path != rootPath, acc.sizeBytes >= minimumFileSizeBytes else { return nil }
                 return DiskScanEntry(
                     url: URL(fileURLWithPath: path, isDirectory: true),
                     sizeBytes: acc.sizeBytes,
@@ -205,6 +253,13 @@ public struct LiveDiskScannerService: DiskScannerProvider {
             }
             .prefix(maxResults)
 
+        let rootNode = Self.buildTreemapNode(
+            forPath: rootPath,
+            folderStats: folderStats,
+            depth: 0,
+            maxDepth: 24
+        )
+
         let finalProgress = DiskScanProgress(
             scannedFilesCount: scannedFilesCount,
             scannedDirectoriesCount: scannedDirectoriesCount,
@@ -218,9 +273,106 @@ public struct LiveDiskScannerService: DiskScannerProvider {
             rootURL: rootURL,
             files: Array(sortedFiles),
             folders: Array(sortedFolders),
+            rootNode: rootNode,
             progress: finalProgress,
             completedAt: Date(),
             wasCancelled: wasCancelled
+        )
+    }
+
+    private static func isPath(_ path: String, insideRoot rootPath: String) -> Bool {
+        if rootPath == "/" {
+            return path.hasPrefix("/")
+        }
+        return path == rootPath || path.hasPrefix(rootPath + "/")
+    }
+
+    private static func buildTreemapNode(
+        forPath path: String,
+        folderStats: [String: FolderAccumulator],
+        depth: Int,
+        maxDepth: Int
+    ) -> DiskTreemapNode? {
+        guard let acc = folderStats[path] else { return nil }
+        guard depth == 0 || acc.sizeBytes > 0 else { return nil }
+
+        var children: [DiskTreemapNode] = []
+
+        if depth < maxDepth {
+            for childDirPath in acc.childDirectories {
+                if let childNode = buildTreemapNode(
+                    forPath: childDirPath,
+                    folderStats: folderStats,
+                    depth: depth + 1,
+                    maxDepth: maxDepth
+                ) {
+                    children.append(childNode)
+                }
+            }
+
+            let sortedDirectFiles = acc.directFiles.sorted { lhs, rhs in
+                if lhs.sizeBytes != rhs.sizeBytes {
+                    return lhs.sizeBytes > rhs.sizeBytes
+                }
+                return lhs.path < rhs.path
+            }
+
+            let retainedLimit = 40
+            var extraBytes = acc.overflowFilesBytes
+            var extraCount = acc.overflowFilesCount
+
+            for (idx, file) in sortedDirectFiles.enumerated() where file.sizeBytes > 0 {
+                if idx < retainedLimit {
+                    children.append(
+                        DiskTreemapNode(
+                            url: file.url,
+                            name: file.name,
+                            sizeBytes: file.sizeBytes,
+                            kind: .file,
+                            category: file.category,
+                            itemCount: 1,
+                            modifiedDate: file.modifiedDate
+                        )
+                    )
+                } else {
+                    extraBytes &+= file.sizeBytes
+                    extraCount += 1
+                }
+            }
+
+            if extraBytes > 0 && extraCount > 0 {
+                let parentURL = URL(fileURLWithPath: path, isDirectory: true)
+                children.append(
+                    DiskTreemapNode(
+                        id: "\(path)::__other_files__",
+                        url: parentURL,
+                        name: "Pozostałe pliki (\(extraCount))",
+                        sizeBytes: extraBytes,
+                        kind: .file,
+                        category: .other,
+                        itemCount: extraCount,
+                        children: [],
+                        isAggregatedOther: true
+                    )
+                )
+            }
+
+            children.sort { lhs, rhs in
+                if lhs.sizeBytes != rhs.sizeBytes {
+                    return lhs.sizeBytes > rhs.sizeBytes
+                }
+                return lhs.name.localizedCaseInsensitiveCompare(rhs.name) == .orderedAscending
+            }
+        }
+
+        return DiskTreemapNode(
+            url: URL(fileURLWithPath: path, isDirectory: true),
+            sizeBytes: acc.sizeBytes,
+            kind: .folder,
+            category: .other,
+            itemCount: acc.fileCount,
+            modifiedDate: acc.modifiedDate,
+            children: children
         )
     }
 

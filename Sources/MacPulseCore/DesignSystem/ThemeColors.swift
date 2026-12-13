@@ -1,53 +1,111 @@
+import AppKit
 import SwiftUI
 
 public enum ThemeColors {
-    // MARK: - Backgrounds & Surfaces
-    public static let bgCanvas = Color(hex: 0x0B0D14)
-    public static let bgElevated = Color(hex: 0x121624)
-    public static let bgSurfaceHover = Color(hex: 0x1A2035)
-    public static let borderSubtle = Color.white.opacity(0.08)
-    public static let borderAccent = Color(hex: 0x8B5CF6).opacity(0.35)
+    private static var isTranslucent: Bool { AppearanceMode.current == .translucent }
 
-    // MARK: - Brand Gaming Accents (Purple -> Blue)
-    public static let accentPurple = Color(hex: 0x8B5CF6)
-    public static let accentIndigo = Color(hex: 0x6366F1)
-    public static let accentBlue = Color(hex: 0x3B82F6)
-    public static let accentCyan = Color(hex: 0x22D3EE)
-    public static let brandGlowColor = Color(hex: 0x7C3AED)
+    // MARK: - Backgrounds & Surfaces
+    public static var bgCanvas: Color {
+        isTranslucent ? .clear : Color(hex: 0x0B0D14)
+    }
+    public static var bgElevated: Color {
+        isTranslucent ? Color.primary.opacity(0.05) : Color(hex: 0x121624)
+    }
+    public static var bgSurfaceHover: Color {
+        isTranslucent ? Color.primary.opacity(0.08) : Color(hex: 0x1A2035)
+    }
+    public static var borderSubtle: Color {
+        isTranslucent ? Color.primary.opacity(0.10) : Color.white.opacity(0.08)
+    }
+    public static var borderAccent: Color {
+        isTranslucent ? Color.accentColor.opacity(0.35) : Color(hex: 0x8B5CF6).opacity(0.35)
+    }
+
+    // MARK: - Brand Accents (gaming: Purple -> Blue, translucent: system accent)
+    public static var accentPurple: Color {
+        isTranslucent ? Color.accentColor : Color(hex: 0x8B5CF6)
+    }
+    public static var accentIndigo: Color {
+        isTranslucent ? Color.accentColor : Color(hex: 0x6366F1)
+    }
+    public static var accentBlue: Color {
+        isTranslucent ? Color.accentColor : Color(hex: 0x3B82F6)
+    }
+    public static var accentCyan: Color {
+        isTranslucent ? Color.accentColor : Color(hex: 0x22D3EE)
+    }
+    /// W trybie przezroczystym brak poświaty.
+    public static var brandGlowColor: Color {
+        isTranslucent ? .clear : Color(hex: 0x7C3AED)
+    }
 
     // MARK: - Semantic Status
-    public static let statusOptimal = Color(hex: 0x34D399)
-    public static let statusOptimalCyan = Color(hex: 0x22D3EE)
-    public static let statusElevated = Color(hex: 0xF59E0B)
-    public static let statusCritical = Color(hex: 0xF43F5E)
+    public static var statusOptimal: Color {
+        isTranslucent ? Color(nsColor: .systemGreen) : Color(hex: 0x34D399)
+    }
+    public static var statusOptimalCyan: Color {
+        isTranslucent ? Color(nsColor: .systemTeal) : Color(hex: 0x22D3EE)
+    }
+    public static var statusElevated: Color {
+        isTranslucent ? Color(nsColor: .systemOrange) : Color(hex: 0xF59E0B)
+    }
+    public static var statusCritical: Color {
+        isTranslucent ? Color(nsColor: .systemRed) : Color(hex: 0xF43F5E)
+    }
 
     // MARK: - Typography
-    public static let textPrimary = Color(hex: 0xF8FAFC)
-    public static let textSecondary = Color(hex: 0x94A3B8)
-    public static let textTertiary = Color(hex: 0x64748B)
+    public static var textPrimary: Color {
+        isTranslucent ? Color(nsColor: .labelColor) : Color(hex: 0xF8FAFC)
+    }
+    public static var textSecondary: Color {
+        isTranslucent ? Color(nsColor: .secondaryLabelColor) : Color(hex: 0x94A3B8)
+    }
+    public static var textTertiary: Color {
+        isTranslucent ? Color(nsColor: .tertiaryLabelColor) : Color(hex: 0x64748B)
+    }
 
     // MARK: - Gradients
-    public static let brandGradient = LinearGradient(
-        colors: [accentPurple, accentIndigo, accentBlue],
-        startPoint: .topLeading,
-        endPoint: .bottomTrailing
-    )
+    public static var brandGradient: LinearGradient {
+        if isTranslucent {
+            return LinearGradient(
+                colors: [Color.accentColor, Color.accentColor.opacity(0.8)],
+                startPoint: .topLeading,
+                endPoint: .bottomTrailing
+            )
+        }
+        return LinearGradient(
+            colors: [accentPurple, accentIndigo, accentBlue],
+            startPoint: .topLeading,
+            endPoint: .bottomTrailing
+        )
+    }
 
-    public static let brandHorizontalGradient = LinearGradient(
-        colors: [accentPurple, accentIndigo, accentBlue],
-        startPoint: .leading,
-        endPoint: .trailing
-    )
+    public static var brandHorizontalGradient: LinearGradient {
+        if isTranslucent {
+            return LinearGradient(
+                colors: [Color.accentColor, Color.accentColor.opacity(0.8)],
+                startPoint: .leading,
+                endPoint: .trailing
+            )
+        }
+        return LinearGradient(
+            colors: [accentPurple, accentIndigo, accentBlue],
+            startPoint: .leading,
+            endPoint: .trailing
+        )
+    }
 
-    public static let chartAreaGradient = LinearGradient(
-        colors: [
-            accentPurple.opacity(0.28),
-            accentBlue.opacity(0.10),
-            .clear
-        ],
-        startPoint: .top,
-        endPoint: .bottom
-    )
+    public static var chartAreaGradient: LinearGradient {
+        LinearGradient(
+            colors: [
+                accentPurple.opacity(isTranslucent ? 0.22 : 0.28),
+                accentBlue.opacity(0.10),
+                .clear
+            ],
+            startPoint: .top,
+            endPoint: .bottom
+        )
+    }
 }
 
 public extension Color {

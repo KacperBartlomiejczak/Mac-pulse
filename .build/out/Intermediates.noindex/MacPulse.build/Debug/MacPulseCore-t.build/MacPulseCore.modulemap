@@ -1,4 +1,0 @@
-module MacPulseCore {
-header "MacPulseCore-Swift.h"
-export *
-}

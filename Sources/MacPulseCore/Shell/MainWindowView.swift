@@ -25,6 +25,8 @@ public struct MainWindowView: View {
     }
 
     public var body: some View {
+        let mode = widgetSettings.appearanceMode
+
         HStack(spacing: 0) {
             sidebar
 
@@ -35,8 +37,18 @@ public struct MainWindowView: View {
             detailContent
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
-        .background(ThemeColors.bgCanvas)
-        .preferredColorScheme(.dark)
+        // Przebudowa drzewa widoków po zmianie trybu, aby odświeżyć kolory motywu.
+        .id(mode)
+        .background {
+            if mode == .translucent {
+                TranslucentWindowBackground()
+                    .ignoresSafeArea()
+            } else {
+                ThemeColors.bgCanvas
+            }
+        }
+        .background(WindowTransparencyConfigurator(isTranslucent: mode == .translucent))
+        .preferredColorScheme(mode.preferredColorScheme)
         .task {
             dashboardViewModel.startMonitoring()
         }
@@ -59,9 +71,13 @@ public struct MainWindowView: View {
         .padding(ThemeSpacing.md)
         .frame(width: 224)
         .background {
-            ZStack {
-                Rectangle().fill(.ultraThinMaterial)
-                ThemeColors.bgElevated.opacity(0.75)
+            if widgetSettings.appearanceMode == .translucent {
+                ThemeColors.bgElevated
+            } else {
+                ZStack {
+                    Rectangle().fill(.ultraThinMaterial)
+                    ThemeColors.bgElevated.opacity(0.75)
+                }
             }
         }
     }

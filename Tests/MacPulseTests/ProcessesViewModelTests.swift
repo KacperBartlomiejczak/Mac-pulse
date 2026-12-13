@@ -163,4 +163,73 @@ struct ProcessesViewModelTests {
         #expect(viewModel.processes.contains(where: { $0.pid == target.pid }) == true)
         #expect(viewModel.statusBannerMessage?.contains("Nie udało się") == true)
     }
+
+    @Test("Toggles running applications mode and manages expandable subprocess groups")
+    func togglesRunningAppsAndExpansion() async throws {
+        let entries = [
+            ProcessEntry(
+                pid: 101,
+                parentPID: 1,
+                name: "Xcode",
+                bundleIdentifier: "com.apple.dt.Xcode",
+                executablePath: "/Applications/Xcode.app",
+                isApplication: true,
+                isRegularApplication: true,
+                cpuPercent: 20.0,
+                memoryBytes: 1_000 * 1_048_576
+            ),
+            ProcessEntry(
+                pid: 102,
+                parentPID: 101,
+                name: "swift-frontend",
+                executablePath: "/Applications/Xcode.app/Contents/Developer/Toolchains/swift-frontend",
+                isApplication: false,
+                isRegularApplication: false,
+                cpuPercent: 55.0,
+                memoryBytes: 800 * 1_048_576
+            ),
+            ProcessEntry(
+                pid: 201,
+                parentPID: 1,
+                name: "BackgroundAgent",
+                executablePath: "/System/Library/CoreServices/BackgroundAgent.app",
+                isApplication: true,
+                isRegularApplication: false,
+                cpuPercent: 0.5,
+                memoryBytes: 20 * 1_048_576
+            )
+        ]
+
+        let provider = MockProcessMonitorProvider(entries: entries)
+        let viewModel = ProcessesViewModel(processProvider: provider)
+        await viewModel.refreshOnce()
+
+        #expect(viewModel.runningApplicationCount == 1)
+        #expect(viewModel.filterMode == .all)
+
+        viewModel.toggleRunningApplicationsMode()
+        #expect(viewModel.filterMode == .applications)
+        #expect(viewModel.displayedResultCount == 1)
+        #expect(viewModel.hasExpandableApplications == true)
+
+        let xcodeGroup = try #require(viewModel.applicationGroups.first)
+        #expect(xcodeGroup.mainProcess.pid == 101)
+        #expect(xcodeGroup.subprocesses.map(\.pid) == [102])
+        #expect(viewModel.isApplicationExpanded(101) == false)
+
+        viewModel.toggleApplicationExpansion(for: 101)
+        #expect(viewModel.isApplicationExpanded(101) == true)
+        #expect(viewModel.areAllApplicationsExpanded == true)
+
+        viewModel.collapseAllApplications()
+        #expect(viewModel.isApplicationExpanded(101) == false)
+
+        // Search auto-expands matching groups
+        viewModel.searchText = "swift-frontend"
+        #expect(viewModel.isApplicationExpanded(101) == true)
+        viewModel.searchText = ""
+
+        viewModel.toggleRunningApplicationsMode()
+        #expect(viewModel.filterMode == .all)
+    }
 }

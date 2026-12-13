@@ -23,7 +23,7 @@ public struct ProcessesView: View {
         .padding(ThemeSpacing.xl)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .background(ThemeColors.bgCanvas)
-        .preferredColorScheme(.dark)
+        .preferredColorScheme(AppearanceMode.current.preferredColorScheme)
         .task {
             viewModel.startMonitoring()
         }
@@ -108,12 +108,7 @@ public struct ProcessesView: View {
 
     private var summaryStrip: some View {
         HStack(spacing: ThemeSpacing.md) {
-            summaryCard(
-                title: "AKTYWNE PROCESY",
-                value: "\(viewModel.processCount)",
-                detail: "\(viewModel.applicationCount) aplikacji",
-                accent: ThemeColors.accentBlue
-            )
+            runningAppsStatusCard
 
             summaryCard(
                 title: "NAJWYŻSZE CPU",
@@ -129,6 +124,71 @@ public struct ProcessesView: View {
                 accent: ThemeColors.accentCyan
             )
         }
+    }
+
+    private var runningAppsStatusCard: some View {
+        let isAppsMode = viewModel.filterMode == .applications
+
+        return Button {
+            if reduceMotion {
+                viewModel.toggleRunningApplicationsMode()
+            } else {
+                withAnimation(.easeOut(duration: 0.14)) {
+                    viewModel.toggleRunningApplicationsMode()
+                }
+            }
+        } label: {
+            VStack(alignment: .leading, spacing: ThemeSpacing.xs) {
+                HStack(spacing: ThemeSpacing.xs) {
+                    Circle()
+                        .fill(isAppsMode ? ThemeColors.accentPurple : ThemeColors.accentBlue)
+                        .frame(width: 8, height: 8)
+                    Text("OTWARTE APLIKACJE")
+                        .font(ThemeTypography.cardHeader)
+                        .tracking(0.5)
+                        .foregroundStyle(isAppsMode ? ThemeColors.textPrimary : ThemeColors.textSecondary)
+
+                    Spacer(minLength: ThemeSpacing.xs)
+
+                    Image(systemName: isAppsMode ? "checkmark.circle.fill" : "chevron.right")
+                        .font(.system(size: 11, weight: .semibold))
+                        .foregroundStyle(isAppsMode ? ThemeColors.accentCyan : ThemeColors.textTertiary)
+                }
+
+                Text("\(viewModel.runningApplicationCount)")
+                    .font(ThemeTypography.kpiValue)
+                    .monospacedDigit()
+                    .foregroundStyle(ThemeColors.textPrimary)
+                    .lineLimit(1)
+
+                Text(
+                    isAppsMode
+                        ? "\(viewModel.processCount) procesów • kliknij, aby pokazać wszystkie"
+                        : "\(viewModel.processCount) procesów • kliknij, aby rozwinąć aplikacje"
+                )
+                    .font(ThemeTypography.caption)
+                    .monospacedDigit()
+                    .foregroundStyle(ThemeColors.textSecondary)
+                    .lineLimit(1)
+                    .truncationMode(.tail)
+            }
+            .padding(ThemeSpacing.md)
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .buttonStyle(
+            SelectableCardButtonStyle(
+                isSelected: isAppsMode,
+                cornerRadius: ThemeSpacing.cardCornerRadius,
+                unselectedBackground: ThemeColors.bgElevated
+            )
+        )
+        .shadow(
+            color: isAppsMode ? ThemeColors.brandGlowColor.opacity(0.28) : .clear,
+            radius: isAppsMode ? 14 : 0,
+            y: isAppsMode ? 6 : 0
+        )
+        .accessibilityLabel("Otwarte aplikacje: \(viewModel.runningApplicationCount), łącznie \(viewModel.processCount) procesów")
+        .accessibilityHint(isAppsMode ? "Kliknij, aby wyświetlić wszystkie procesy" : "Kliknij, aby wyświetlić otwarte aplikacje i ich podprocesy")
     }
 
     private func summaryCard(title: String, value: String, detail: String, accent: Color) -> some View {
@@ -182,8 +242,9 @@ public struct ProcessesView: View {
                         Image(systemName: "xmark.circle.fill")
                             .font(.system(size: 13))
                             .foregroundStyle(ThemeColors.textTertiary)
+                            .frame(width: 20, height: 20)
                     }
-                    .buttonStyle(.plain)
+                    .buttonStyle(CompactInteractiveButtonStyle())
                     .accessibilityLabel("Wyczyść wyszukiwanie")
                     .help("Wyczyść wyszukiwanie")
                 }
@@ -213,7 +274,41 @@ public struct ProcessesView: View {
 
             Spacer()
 
-            Text("\(viewModel.filteredProcesses.count) wyników")
+            if viewModel.filterMode == .applications && viewModel.hasExpandableApplications {
+                Button {
+                    let toggleAction = {
+                        if viewModel.areAllApplicationsExpanded {
+                            viewModel.collapseAllApplications()
+                        } else {
+                            viewModel.expandAllApplications()
+                        }
+                    }
+                    if reduceMotion {
+                        toggleAction()
+                    } else {
+                        withAnimation(.spring(duration: 0.3, bounce: 0.15)) {
+                            toggleAction()
+                        }
+                    }
+                } label: {
+                    HStack(spacing: ThemeSpacing.xxs) {
+                        Image(
+                            systemName: viewModel.areAllApplicationsExpanded
+                                ? "rectangle.compress.vertical"
+                                : "rectangle.expand.vertical"
+                        )
+                        .font(.system(size: 11, weight: .semibold))
+                        Text(viewModel.areAllApplicationsExpanded ? "Zwiń wszystkie" : "Rozwiń wszystkie")
+                            .font(ThemeTypography.caption)
+                    }
+                    .foregroundStyle(ThemeColors.textSecondary)
+                    .padding(.horizontal, ThemeSpacing.sm)
+                    .padding(.vertical, ThemeSpacing.xxs)
+                }
+                .buttonStyle(CompactInteractiveButtonStyle(showsIdleBackground: true))
+            }
+
+            Text("\(viewModel.displayedResultCount) wyników")
                 .font(ThemeTypography.micro)
                 .monospacedDigit()
                 .foregroundStyle(ThemeColors.textSecondary)
@@ -222,7 +317,6 @@ public struct ProcessesView: View {
 
     private func filterPill(for mode: ProcessFilterMode) -> some View {
         let isSelected = viewModel.filterMode == mode
-        let shape = RoundedRectangle(cornerRadius: ThemeSpacing.rowCornerRadius, style: .continuous)
 
         return Button {
             if reduceMotion {
@@ -239,15 +333,8 @@ public struct ProcessesView: View {
                 .foregroundStyle(isSelected ? ThemeColors.textPrimary : ThemeColors.textSecondary)
                 .padding(.horizontal, ThemeSpacing.sm)
                 .padding(.vertical, ThemeSpacing.xxs)
-                .background {
-                    if isSelected {
-                        shape
-                            .fill(ThemeColors.brandGradient.opacity(0.28))
-                            .overlay(shape.strokeBorder(ThemeColors.borderAccent, lineWidth: 1))
-                    }
-                }
         }
-        .buttonStyle(.plain)
+        .buttonStyle(CompactInteractiveButtonStyle(isSelected: isSelected))
     }
 
     private func statusBanner(_ message: String) -> some View {
@@ -267,8 +354,9 @@ public struct ProcessesView: View {
                 Image(systemName: "xmark")
                     .font(.system(size: 11, weight: .semibold))
                     .foregroundStyle(ThemeColors.textSecondary)
+                    .frame(width: 24, height: 24)
             }
-            .buttonStyle(.plain)
+            .buttonStyle(CompactInteractiveButtonStyle())
             .accessibilityLabel("Zamknij komunikat")
             .help("Zamknij")
         }
@@ -293,7 +381,36 @@ public struct ProcessesView: View {
                 Divider()
                     .overlay(ThemeColors.borderSubtle)
 
-                if viewModel.filteredProcesses.isEmpty {
+                if viewModel.filterMode == .applications {
+                    if viewModel.applicationGroups.isEmpty {
+                        emptyState
+                    } else {
+                        ScrollView {
+                            LazyVStack(spacing: ThemeSpacing.xxs) {
+                                ForEach(viewModel.applicationGroups) { group in
+                                    ProcessApplicationGroupRowView(
+                                        group: group,
+                                        isExpanded: viewModel.isApplicationExpanded(group.id),
+                                        selectedProcessID: viewModel.selectedProcessID,
+                                        onToggleExpand: {
+                                            viewModel.toggleApplicationExpansion(for: group.id)
+                                        },
+                                        onSelectProcess: { pid in
+                                            viewModel.selectedProcessID = pid
+                                        },
+                                        onRevealInFinder: { entry in
+                                            viewModel.revealInFinder(process: entry)
+                                        },
+                                        onTerminate: { entry, mode in
+                                            viewModel.requestTermination(for: entry, mode: mode)
+                                        }
+                                    )
+                                }
+                            }
+                            .padding(.top, ThemeSpacing.xs)
+                        }
+                    }
+                } else if viewModel.filteredProcesses.isEmpty {
                     emptyState
                 } else {
                     ScrollView {
@@ -366,10 +483,14 @@ public struct ProcessesView: View {
                         .foregroundStyle(ThemeColors.accentPurple)
                 }
             }
+            .padding(.horizontal, ThemeSpacing.xxs)
+            .padding(.vertical, ThemeSpacing.xxs)
             .frame(maxWidth: .infinity, alignment: alignment)
             .contentShape(Rectangle())
         }
-        .buttonStyle(.plain)
+        .buttonStyle(CompactInteractiveButtonStyle())
+        .accessibilityValue(isActive ? (viewModel.sortDirection == .ascending ? "Rosnąco" : "Malejąco") : "")
+        .accessibilityHint("Kliknij, aby zmienić sortowanie")
     }
 
     private var emptyState: some View {

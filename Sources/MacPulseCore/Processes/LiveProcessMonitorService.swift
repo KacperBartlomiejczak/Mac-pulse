@@ -41,6 +41,7 @@ public actor LiveProcessMonitorService: ProcessMonitorProvider {
             guard let name = rawName, !name.isEmpty else { continue }
 
             let stats = readProcessStats(pid: pid)
+            let parentPID = readParentPID(pid: pid)
             let net = networkTotals[pid]
 
             let sample = ProcessResourceSample(
@@ -59,15 +60,20 @@ public actor LiveProcessMonitorService: ProcessMonitorProvider {
             )
             currentSamples[pid] = sample
 
-            let isApp = (metadata?.isRegularApp ?? false)
+            let isRegularApp = metadata?.isRegularApp ?? false
+            let isApp = isRegularApp
                 || (metadata?.bundleIdentifier != nil && (metadata?.bundlePath?.hasSuffix(".app") ?? false))
+            let resolvedPath = metadata?.bundlePath ?? executablePath
 
             let entry = ProcessEntry(
                 pid: pid,
+                parentPID: parentPID,
                 name: name,
                 bundleIdentifier: metadata?.bundleIdentifier,
-                executablePath: metadata?.bundlePath ?? executablePath,
+                executablePath: resolvedPath,
+                appBundlePath: metadata?.bundlePath ?? ProcessEntry.extractAppBundlePath(from: executablePath),
                 isApplication: isApp,
+                isRegularApplication: isRegularApp,
                 cpuPercent: delta.cpuPercent,
                 memoryBytes: stats.memoryBytes,
                 diskReadBytesPerSecond: delta.diskReadBytesPerSecond,
@@ -171,6 +177,14 @@ public actor LiveProcessMonitorService: ProcessMonitorProvider {
             return low / timebaseDenom
         }
         return (ticks / timebaseDenom) &* timebaseNumer
+    }
+
+    private func readParentPID(pid: pid_t) -> pid_t {
+        var bsdInfo = proc_bsdinfo()
+        let bsdInfoSize = Int32(MemoryLayout<proc_bsdinfo>.stride)
+        let result = proc_pidinfo(pid, PROC_PIDTBSDINFO, 0, &bsdInfo, bsdInfoSize)
+        guard result == bsdInfoSize else { return 0 }
+        return pid_t(bsdInfo.pbi_ppid)
     }
 
     private func readProcessName(pid: pid_t) -> String? {

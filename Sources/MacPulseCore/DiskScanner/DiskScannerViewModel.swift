@@ -7,17 +7,21 @@ import Observation
 public final class DiskScannerViewModel {
     public var selectedDirectoryURL: URL
     public var sizeThreshold: DiskScanSizeThreshold = .fiftyMB
+    public var viewMode: DiskScanViewMode = .list
     public var itemKind: DiskScanItemKind = .file
     public var selectedCategory: DiskFileCategory = .all
     public var searchText = ""
     public var sortField: DiskScanSortField = .size
     public var sortDirection: ProcessSortDirection = .descending
     public var selectedEntryID: String?
+    public var selectedTreemapNodeID: String?
 
     public private(set) var isScanning = false
     public private(set) var progress = DiskScanProgress()
     public private(set) var files: [DiskScanEntry] = []
     public private(set) var folders: [DiskScanEntry] = []
+    public private(set) var rootNode: DiskTreemapNode?
+    public private(set) var treemapNavigationPath: [String] = []
     public private(set) var lastScanCompletedAt: Date?
     public private(set) var reclaimedBytesSession: UInt64 = 0
     public private(set) var statusBannerMessage: String?
@@ -87,6 +91,9 @@ public final class DiskScannerViewModel {
         progress = result.progress
         files = result.files
         folders = result.folders
+        rootNode = result.rootNode
+        treemapNavigationPath = result.rootNode.map { [$0.id] } ?? []
+        selectedTreemapNodeID = nil
         lastScanCompletedAt = result.completedAt
         isScanning = false
         scanTask = nil
@@ -134,8 +141,16 @@ public final class DiskScannerViewModel {
             _ = try await scannerProvider.moveToTrash(url: entry.url)
             files.removeAll { $0.id == entry.id || $0.path.hasPrefix(entry.path + "/") }
             folders.removeAll { $0.id == entry.id || $0.path.hasPrefix(entry.path + "/") }
+            if let existingRoot = rootNode {
+                rootNode = existingRoot.removing(path: entry.path)
+                syncTreemapNavigationWithRoot()
+            }
             if selectedEntryID == entry.id {
                 selectedEntryID = nil
+            }
+            if let selectedID = selectedTreemapNodeID,
+               selectedID == entry.path || selectedID.hasPrefix(entry.path + "/") {
+                selectedTreemapNodeID = nil
             }
             reclaimedBytesSession &+= entry.sizeBytes
             statusBannerMessage = "Przeniesiono „\(entry.name)” (\(ByteFormatter.formatBytes(entry.sizeBytes))) do Kosza."
@@ -152,6 +167,107 @@ public final class DiskScannerViewModel {
         if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_AllFiles") {
             NSWorkspace.shared.open(url)
         }
+    }
+
+    // MARK: - Treemap Navigation & Actions
+
+    public func drillIntoTreemap(node: DiskTreemapNode) {
+        guard node.canDrillDown else { return }
+        if treemapNavigationPath.last != node.id {
+            treemapNavigationPath.append(node.id)
+        }
+        selectedTreemapNodeID = nil
+    }
+
+    public func navigateTreemap(to nodeID: String) {
+        guard let index = treemapNavigationPath.firstIndex(of: nodeID) else { return }
+        treemapNavigationPath = Array(treemapNavigationPath.prefix(index + 1))
+        selectedTreemapNodeID = nil
+    }
+
+    public func navigateTreemapUp() {
+        guard treemapNavigationPath.count > 1 else { return }
+        treemapNavigationPath.removeLast()
+        selectedTreemapNodeID = nil
+    }
+
+    public func resetTreemapNavigation() {
+        treemapNavigationPath = rootNode.map { [$0.id] } ?? []
+        selectedTreemapNodeID = nil
+    }
+
+    public func revealInFinder(node: DiskTreemapNode) {
+        guard !node.isAggregatedOther else { return }
+        revealInFinder(entry: node.toDiskScanEntry())
+    }
+
+    public func quickLook(node: DiskTreemapNode) {
+        guard !node.isAggregatedOther else { return }
+        quickLook(entry: node.toDiskScanEntry())
+    }
+
+    public func requestMoveToTrash(node: DiskTreemapNode) {
+        guard !node.isAggregatedOther else { return }
+        requestMoveToTrash(entry: node.toDiskScanEntry())
+    }
+
+    public var treemapBreadcrumbs: [DiskTreemapNode] {
+        guard let root = rootNode else { return [] }
+        var crumbs: [DiskTreemapNode] = [root]
+        var current = root
+
+        for nodeID in treemapNavigationPath.dropFirst() {
+            if let next = current.children.first(where: { $0.id == nodeID }) {
+                crumbs.append(next)
+                current = next
+            } else {
+                break
+            }
+        }
+        return crumbs
+    }
+
+    public var currentTreemapNode: DiskTreemapNode? {
+        treemapBreadcrumbs.last
+    }
+
+    public var canNavigateTreemapUp: Bool {
+        treemapBreadcrumbs.count > 1
+    }
+
+    public var treemapDisplayChildren: [DiskTreemapNode] {
+        guard let current = currentTreemapNode else { return [] }
+        let query = searchText.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        guard !query.isEmpty else { return current.children }
+
+        return current.children.filter { node in
+            node.name.lowercased().contains(query) || node.path.lowercased().contains(query)
+        }
+    }
+
+    public var selectedTreemapNode: DiskTreemapNode? {
+        guard let selectedID = selectedTreemapNodeID else { return nil }
+        return treemapDisplayChildren.first { $0.id == selectedID }
+    }
+
+    private func syncTreemapNavigationWithRoot() {
+        guard let root = rootNode else {
+            treemapNavigationPath = []
+            selectedTreemapNodeID = nil
+            return
+        }
+
+        var validPath: [String] = [root.id]
+        var current = root
+        for nodeID in treemapNavigationPath.dropFirst() {
+            if let next = current.children.first(where: { $0.id == nodeID }) {
+                validPath.append(next.id)
+                current = next
+            } else {
+                break
+            }
+        }
+        treemapNavigationPath = validPath
     }
 
     // MARK: - Derived Data

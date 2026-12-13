@@ -28,12 +28,16 @@ public struct DiskScannerView: View {
             }
 
             toolbarSection
-            resultsTableCard
+            if viewModel.viewMode == .treemap {
+                DiskTreemapView(viewModel: viewModel)
+            } else {
+                resultsTableCard
+            }
         }
         .padding(ThemeSpacing.xl)
         .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .topLeading)
         .background(ThemeColors.bgCanvas)
-        .preferredColorScheme(.dark)
+        .preferredColorScheme(AppearanceMode.current.preferredColorScheme)
         .onDisappear {
             viewModel.cancelScan()
         }
@@ -180,7 +184,6 @@ public struct DiskScannerView: View {
 
     private func presetPill(for preset: DiskScanLocationPreset) -> some View {
         let isSelected = viewModel.selectedDirectoryURL.path == preset.url.standardizedFileURL.path
-        let shape = RoundedRectangle(cornerRadius: ThemeSpacing.rowCornerRadius, style: .continuous)
 
         return Button {
             if reduceMotion {
@@ -201,25 +204,13 @@ public struct DiskScannerView: View {
             .foregroundStyle(isSelected ? ThemeColors.textPrimary : ThemeColors.textSecondary)
             .padding(.horizontal, ThemeSpacing.sm)
             .padding(.vertical, ThemeSpacing.xs)
-            .background {
-                if isSelected {
-                    shape
-                        .fill(ThemeColors.brandGradient.opacity(0.28))
-                        .overlay(shape.strokeBorder(ThemeColors.borderAccent, lineWidth: 1))
-                } else {
-                    shape
-                        .fill(ThemeColors.bgCanvas.opacity(0.45))
-                        .overlay(shape.strokeBorder(ThemeColors.borderSubtle, lineWidth: 1))
-                }
-            }
         }
-        .buttonStyle(.plain)
+        .buttonStyle(CompactInteractiveButtonStyle(isSelected: isSelected, showsIdleBackground: true))
         .disabled(viewModel.isScanning)
     }
 
     private func thresholdPill(for threshold: DiskScanSizeThreshold) -> some View {
         let isSelected = viewModel.sizeThreshold == threshold
-        let shape = RoundedRectangle(cornerRadius: ThemeSpacing.rowCornerRadius, style: .continuous)
 
         return Button {
             if reduceMotion {
@@ -237,15 +228,8 @@ public struct DiskScannerView: View {
                 .foregroundStyle(isSelected ? ThemeColors.textPrimary : ThemeColors.textSecondary)
                 .padding(.horizontal, ThemeSpacing.xs)
                 .padding(.vertical, ThemeSpacing.xxs)
-                .background {
-                    if isSelected {
-                        shape
-                            .fill(ThemeColors.brandGradient.opacity(0.28))
-                            .overlay(shape.strokeBorder(ThemeColors.borderAccent, lineWidth: 1))
-                    }
-                }
         }
-        .buttonStyle(.plain)
+        .buttonStyle(CompactInteractiveButtonStyle(isSelected: isSelected))
         .disabled(viewModel.isScanning)
     }
 
@@ -452,8 +436,8 @@ public struct DiskScannerView: View {
                 .frame(maxWidth: 320)
 
                 HStack(spacing: ThemeSpacing.xxs) {
-                    ForEach(DiskScanItemKind.allCases) { kind in
-                        kindPill(for: kind)
+                    ForEach(DiskScanViewMode.allCases) { mode in
+                        viewModePill(for: mode)
                     }
                 }
                 .padding(ThemeSpacing.xxs)
@@ -464,15 +448,33 @@ public struct DiskScannerView: View {
                         .overlay(shape.strokeBorder(ThemeColors.borderSubtle, lineWidth: 1))
                 }
 
+                if viewModel.viewMode == .list {
+                    HStack(spacing: ThemeSpacing.xxs) {
+                        ForEach(DiskScanItemKind.allCases) { kind in
+                            kindPill(for: kind)
+                        }
+                    }
+                    .padding(ThemeSpacing.xxs)
+                    .background {
+                        let shape = RoundedRectangle(cornerRadius: ThemeSpacing.controlCornerRadius, style: .continuous)
+                        shape
+                            .fill(ThemeColors.bgElevated)
+                            .overlay(shape.strokeBorder(ThemeColors.borderSubtle, lineWidth: 1))
+                    }
+                }
+
                 Spacer()
 
-                Text("\(viewModel.filteredItems.count) wyników")
+                let resultCount = viewModel.viewMode == .treemap
+                    ? viewModel.treemapDisplayChildren.count
+                    : viewModel.filteredItems.count
+                Text("\(resultCount) wyników")
                     .font(ThemeTypography.micro)
                     .monospacedDigit()
                     .foregroundStyle(ThemeColors.textSecondary)
             }
 
-            if viewModel.itemKind == .file {
+            if viewModel.viewMode == .list && viewModel.itemKind == .file {
                 ScrollView(.horizontal, showsIndicators: false) {
                     HStack(spacing: ThemeSpacing.xxs) {
                         ForEach(DiskFileCategory.allCases) { category in
@@ -484,9 +486,34 @@ public struct DiskScannerView: View {
         }
     }
 
+    private func viewModePill(for mode: DiskScanViewMode) -> some View {
+        let isSelected = viewModel.viewMode == mode
+
+        return Button {
+            if reduceMotion {
+                viewModel.viewMode = mode
+            } else {
+                withAnimation(.easeOut(duration: 0.14)) {
+                    viewModel.viewMode = mode
+                }
+            }
+        } label: {
+            HStack(spacing: ThemeSpacing.xxs) {
+                Image(systemName: mode.systemImage)
+                    .font(.system(size: 11, weight: .semibold))
+                Text(mode.title)
+                    .font(ThemeTypography.caption)
+                    .fontWeight(isSelected ? .semibold : .regular)
+            }
+            .foregroundStyle(isSelected ? ThemeColors.textPrimary : ThemeColors.textSecondary)
+            .padding(.horizontal, ThemeSpacing.sm)
+            .padding(.vertical, ThemeSpacing.xxs)
+        }
+        .buttonStyle(CompactInteractiveButtonStyle(isSelected: isSelected))
+    }
+
     private func kindPill(for kind: DiskScanItemKind) -> some View {
         let isSelected = viewModel.itemKind == kind
-        let shape = RoundedRectangle(cornerRadius: ThemeSpacing.rowCornerRadius, style: .continuous)
 
         return Button {
             if reduceMotion {
@@ -507,20 +534,12 @@ public struct DiskScannerView: View {
             .foregroundStyle(isSelected ? ThemeColors.textPrimary : ThemeColors.textSecondary)
             .padding(.horizontal, ThemeSpacing.sm)
             .padding(.vertical, ThemeSpacing.xxs)
-            .background {
-                if isSelected {
-                    shape
-                        .fill(ThemeColors.brandGradient.opacity(0.28))
-                        .overlay(shape.strokeBorder(ThemeColors.borderAccent, lineWidth: 1))
-                }
-            }
         }
-        .buttonStyle(.plain)
+        .buttonStyle(CompactInteractiveButtonStyle(isSelected: isSelected))
     }
 
     private func categoryPill(for category: DiskFileCategory) -> some View {
         let isSelected = viewModel.selectedCategory == category
-        let shape = RoundedRectangle(cornerRadius: ThemeSpacing.rowCornerRadius, style: .continuous)
 
         return Button {
             if reduceMotion {
@@ -541,19 +560,8 @@ public struct DiskScannerView: View {
             .foregroundStyle(isSelected ? ThemeColors.textPrimary : ThemeColors.textSecondary)
             .padding(.horizontal, ThemeSpacing.sm)
             .padding(.vertical, ThemeSpacing.xxs)
-            .background {
-                if isSelected {
-                    shape
-                        .fill(ThemeColors.brandGradient.opacity(0.24))
-                        .overlay(shape.strokeBorder(ThemeColors.borderAccent, lineWidth: 1))
-                } else {
-                    shape
-                        .fill(ThemeColors.bgElevated)
-                        .overlay(shape.strokeBorder(ThemeColors.borderSubtle, lineWidth: 1))
-                }
-            }
         }
-        .buttonStyle(.plain)
+        .buttonStyle(CompactInteractiveButtonStyle(isSelected: isSelected, showsIdleBackground: true))
     }
 
     // MARK: - Results Table Card
