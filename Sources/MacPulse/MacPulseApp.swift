@@ -19,6 +19,7 @@ struct MacPulseApp: App {
     )
     @State private var widgetSettings = WidgetSettingsStore()
     @State private var menuBarManager = MenuBarStatusManager()
+    @State private var notchManager = NotchOverlayManager()
 
     private let sharedWidgetStore = SharedWidgetSnapshotStore()
     private let windowOpener = MainWindowOpener()
@@ -46,6 +47,11 @@ struct MacPulseApp: App {
                     dashboardViewModel: dashboardViewModel,
                     onOpenMainWindow: { openMainWindow() },
                     onOpenSettings: { openSettings() }
+                )
+                notchManager.start(
+                    settings: widgetSettings,
+                    dashboardViewModel: dashboardViewModel,
+                    onOpenMainWindow: { openMainWindow() }
                 )
             }
             .task {

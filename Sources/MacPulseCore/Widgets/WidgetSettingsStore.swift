@@ -36,6 +36,13 @@ public final class WidgetSettingsStore {
         }
     }
 
+    public var isNotchEnabled: Bool {
+        didSet {
+            guard oldValue != isNotchEnabled else { return }
+            userDefaults.set(isNotchEnabled, forKey: Keys.isNotchEnabled)
+        }
+    }
+
     private let userDefaults: UserDefaults
 
     public init(userDefaults: UserDefaults = .standard) {
@@ -73,6 +80,12 @@ public final class WidgetSettingsStore {
             self.menuBarTextPosition = position
         } else {
             self.menuBarTextPosition = .leading
+        }
+
+        if userDefaults.object(forKey: Keys.isNotchEnabled) != nil {
+            self.isNotchEnabled = userDefaults.bool(forKey: Keys.isNotchEnabled)
+        } else {
+            self.isNotchEnabled = true
         }
     }
 
@@ -117,5 +130,6 @@ public final class WidgetSettingsStore {
         static let enabledMenuBarWidgets = "MacPulse.widgets.menuBar.enabled"
         static let menuBarValueFormat = "MacPulse.widgets.menuBar.valueFormat"
         static let menuBarTextPosition = "MacPulse.widgets.menuBar.textPosition"
+        static let isNotchEnabled = "MacPulse.notch.enabled"
     }
 }

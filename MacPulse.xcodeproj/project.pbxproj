@@ -118,6 +118,17 @@
 		4177C631914D20BA3D2E8C6A /* ThermalStateLevel.swift in Sources */ = {isa = PBXBuildFile; fileRef = A22EE767753B75EBD3CCC295 /* ThermalStateLevel.swift */; };
 		D0C366B274819EE8CB06574C /* BatteryMetricsParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = E27498FA284B84B88AABC135 /* BatteryMetricsParser.swift */; };
 		C3A5A1927DD802F850EBF7D2 /* GPUMetricsParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1E2FE1F59E728DB3671ABE8C /* GPUMetricsParser.swift */; };
+		D5A15EDA0F9050DE6CC0F2B8 /* NotchDisplayMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF22CD8D2425A10CEB9B3C3C /* NotchDisplayMode.swift */; };
+		AE21369E49BBE53956387E98 /* NotchCompactView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F29FA7DF4E263BB02AC6745 /* NotchCompactView.swift */; };
+		979A39652E21F0E17D21BF43 /* NotchExpandedView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F36C84F644E620B8482D538 /* NotchExpandedView.swift */; };
+		049D1D7959D32F05AFA935AB /* NotchGeometry.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6F19948F1FE499B5845FF73A /* NotchGeometry.swift */; };
+		3733677769BF50AB77F245B7 /* NotchIconButtonStyle.swift in Sources */ = {isa = PBXBuildFile; fileRef = B1117E704D5201D0A8D446C0 /* NotchIconButtonStyle.swift */; };
+		5E8FCB6FE14E97F60EC72A88 /* NotchMetricTile.swift in Sources */ = {isa = PBXBuildFile; fileRef = 464E9DC5B2AD1A0532602B04 /* NotchMetricTile.swift */; };
+		D779C50C089FC435EC5B1C3F /* NotchOverlayManager.swift in Sources */ = {isa = PBXBuildFile; fileRef = A5151C9A3C0D33A142A06D02 /* NotchOverlayManager.swift */; };
+		D7727DE920D4CD084F4EB1EB /* NotchRootView.swift in Sources */ = {isa = PBXBuildFile; fileRef = F68E5393D85D8099BF04965F /* NotchRootView.swift */; };
+		558AD2F6087725162FFB2A04 /* NotchShape.swift in Sources */ = {isa = PBXBuildFile; fileRef = 8AD20827127322461D369593 /* NotchShape.swift */; };
+		F4E26B4CDFD295A32343A0A1 /* NotchViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 296B5973B4D11B977D717758 /* NotchViewModel.swift */; };
+		80AC08ED9668361D70ED7FF6 /* NotchWindow.swift in Sources */ = {isa = PBXBuildFile; fileRef = 87742DF79545A31EC2DD6F74 /* NotchWindow.swift */; };
 /* End PBXBuildFile section */
 
 /* Begin PBXContainerItemProxy section */
@@ -273,6 +284,17 @@
 		A22EE767753B75EBD3CCC295 /* ThermalStateLevel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ThermalStateLevel.swift"; path = "Sources/MacPulseCore/Models/ThermalStateLevel.swift"; sourceTree = SOURCE_ROOT; };
 		E27498FA284B84B88AABC135 /* BatteryMetricsParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "BatteryMetricsParser.swift"; path = "Sources/MacPulseCore/Services/BatteryMetricsParser.swift"; sourceTree = SOURCE_ROOT; };
 		1E2FE1F59E728DB3671ABE8C /* GPUMetricsParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "GPUMetricsParser.swift"; path = "Sources/MacPulseCore/Services/GPUMetricsParser.swift"; sourceTree = SOURCE_ROOT; };
+		AF22CD8D2425A10CEB9B3C3C /* NotchDisplayMode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "NotchDisplayMode.swift"; path = "Sources/MacPulseCore/Models/NotchDisplayMode.swift"; sourceTree = SOURCE_ROOT; };
+		0F29FA7DF4E263BB02AC6745 /* NotchCompactView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "NotchCompactView.swift"; path = "Sources/MacPulseCore/Notch/NotchCompactView.swift"; sourceTree = SOURCE_ROOT; };
+		9F36C84F644E620B8482D538 /* NotchExpandedView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "NotchExpandedView.swift"; path = "Sources/MacPulseCore/Notch/NotchExpandedView.swift"; sourceTree = SOURCE_ROOT; };
+		6F19948F1FE499B5845FF73A /* NotchGeometry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "NotchGeometry.swift"; path = "Sources/MacPulseCore/Notch/NotchGeometry.swift"; sourceTree = SOURCE_ROOT; };
+		B1117E704D5201D0A8D446C0 /* NotchIconButtonStyle.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "NotchIconButtonStyle.swift"; path = "Sources/MacPulseCore/Notch/NotchIconButtonStyle.swift"; sourceTree = SOURCE_ROOT; };
+		464E9DC5B2AD1A0532602B04 /* NotchMetricTile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "NotchMetricTile.swift"; path = "Sources/MacPulseCore/Notch/NotchMetricTile.swift"; sourceTree = SOURCE_ROOT; };
+		A5151C9A3C0D33A142A06D02 /* NotchOverlayManager.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "NotchOverlayManager.swift"; path = "Sources/MacPulseCore/Notch/NotchOverlayManager.swift"; sourceTree = SOURCE_ROOT; };
+		F68E5393D85D8099BF04965F /* NotchRootView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "NotchRootView.swift"; path = "Sources/MacPulseCore/Notch/NotchRootView.swift"; sourceTree = SOURCE_ROOT; };
+		8AD20827127322461D369593 /* NotchShape.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "NotchShape.swift"; path = "Sources/MacPulseCore/Notch/NotchShape.swift"; sourceTree = SOURCE_ROOT; };
+		296B5973B4D11B977D717758 /* NotchViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "NotchViewModel.swift"; path = "Sources/MacPulseCore/Notch/NotchViewModel.swift"; sourceTree = SOURCE_ROOT; };
+		87742DF79545A31EC2DD6F74 /* NotchWindow.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "NotchWindow.swift"; path = "Sources/MacPulseCore/Notch/NotchWindow.swift"; sourceTree = SOURCE_ROOT; };
 /* End PBXFileReference section */
 
 /* Begin PBXFrameworksBuildPhase section */
@@ -424,6 +446,17 @@
 				92C0DE805FFE551D528AA497 /* ProcessApplicationGroup.swift */,
 				CC7ECCD9C338B9D9DA74EB8D /* ProcessApplicationGroupRowView.swift */,
 				4B14192A68EDEE14CF626592 /* ProcessGroupBuilder.swift */,
+				AF22CD8D2425A10CEB9B3C3C /* NotchDisplayMode.swift */,
+				0F29FA7DF4E263BB02AC6745 /* NotchCompactView.swift */,
+				9F36C84F644E620B8482D538 /* NotchExpandedView.swift */,
+				6F19948F1FE499B5845FF73A /* NotchGeometry.swift */,
+				B1117E704D5201D0A8D446C0 /* NotchIconButtonStyle.swift */,
+				464E9DC5B2AD1A0532602B04 /* NotchMetricTile.swift */,
+				A5151C9A3C0D33A142A06D02 /* NotchOverlayManager.swift */,
+				F68E5393D85D8099BF04965F /* NotchRootView.swift */,
+				8AD20827127322461D369593 /* NotchShape.swift */,
+				296B5973B4D11B977D717758 /* NotchViewModel.swift */,
+				87742DF79545A31EC2DD6F74 /* NotchWindow.swift */,
 			);
 			name = MacPulseCore;
 			sourceTree = "<group>";
@@ -661,6 +694,17 @@
 				5AD9C712EB0FD39564730FB5 /* MenuBarValueFormat.swift in Sources */,
 				42CE60DD8F89F4807F5BCC31 /* SharedWidgetSnapshot.swift in Sources */,
 				1E51C05D00E8AC7EA857CAF3 /* SharedWidgetSnapshotStore.swift in Sources */,
+				D5A15EDA0F9050DE6CC0F2B8 /* NotchDisplayMode.swift in Sources */,
+				AE21369E49BBE53956387E98 /* NotchCompactView.swift in Sources */,
+				979A39652E21F0E17D21BF43 /* NotchExpandedView.swift in Sources */,
+				049D1D7959D32F05AFA935AB /* NotchGeometry.swift in Sources */,
+				3733677769BF50AB77F245B7 /* NotchIconButtonStyle.swift in Sources */,
+				5E8FCB6FE14E97F60EC72A88 /* NotchMetricTile.swift in Sources */,
+				D779C50C089FC435EC5B1C3F /* NotchOverlayManager.swift in Sources */,
+				D7727DE920D4CD084F4EB1EB /* NotchRootView.swift in Sources */,
+				558AD2F6087725162FFB2A04 /* NotchShape.swift in Sources */,
+				F4E26B4CDFD295A32343A0A1 /* NotchViewModel.swift in Sources */,
+				80AC08ED9668361D70ED7FF6 /* NotchWindow.swift in Sources */,
 				E9D088FAC4296B08B501EB2B /* WidgetMetricKind.swift in Sources */,
 				64A4A5245259C9944B0F1F57 /* WidgetSettingsStore.swift in Sources */,
 				B2516CE38EAFDB9A6F0651AE /* BatteryThermalCardView.swift in Sources */,

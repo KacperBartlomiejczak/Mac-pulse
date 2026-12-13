@@ -25,6 +25,8 @@ public struct SettingsView: View {
 
                 appearanceCard
 
+                notchOverlayCard
+
                 menuBarItemsCard
 
                 menuBarAppearanceCard
@@ -70,6 +72,46 @@ public struct SettingsView: View {
                 }
                 .buttonStyle(GamingButtonStyle(variant: .secondary))
                 .disabled(settings.enabledMenuBarWidgets.isEmpty)
+            }
+        }
+    }
+
+    private var notchOverlayCard: some View {
+        GlassCard {
+            HStack(alignment: .center, spacing: ThemeSpacing.md) {
+                Image(systemName: "menubar.dock.rectangle")
+                    .font(.system(size: 18, weight: .semibold))
+                    .foregroundStyle(ThemeColors.brandGradient)
+                    .frame(width: 36, height: 36)
+                    .background(ThemeColors.bgElevated)
+                    .clipShape(.rect(cornerRadius: ThemeSpacing.controlCornerRadius, style: .continuous))
+                    .overlay {
+                        RoundedRectangle(cornerRadius: ThemeSpacing.controlCornerRadius, style: .continuous)
+                            .strokeBorder(ThemeColors.borderSubtle, lineWidth: 1)
+                    }
+
+                VStack(alignment: .leading, spacing: ThemeSpacing.xxs) {
+                    Text(L10n.text("Nakładka Notch (Dynamic Island)", en: "Notch Overlay (Dynamic Island)"))
+                        .font(ThemeTypography.cardHeader)
+                        .foregroundStyle(ThemeColors.textPrimary)
+
+                    Text(L10n.text(
+                        "Dyskretny pasek CPU/RAM przy notchu, który po najechaniu rozwija się w kartę z CPU, RAM, Dyskiem i Siecią",
+                        en: "Discreet CPU/RAM bar around the notch that expands on hover into a live CPU, RAM, Disk, and Network card"
+                    ))
+                    .font(ThemeTypography.caption)
+                    .foregroundStyle(ThemeColors.textSecondary)
+                }
+
+                Spacer()
+
+                Toggle(
+                    L10n.text("Włącz nakładkę Notch", en: "Enable Notch Overlay"),
+                    isOn: $settings.isNotchEnabled
+                )
+                .labelsHidden()
+                .toggleStyle(.switch)
+                .tint(ThemeColors.accentPurple)
             }
         }
     }
