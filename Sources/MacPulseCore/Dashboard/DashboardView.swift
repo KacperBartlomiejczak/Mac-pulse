@@ -30,6 +30,8 @@ public struct DashboardView: View {
                     perCoreCard
                     memoryBreakdownCard
                 }
+
+                ThermalSensorsCardView(thermal: snapshot.thermal)
             }
             .padding(ThemeSpacing.xl)
         }
@@ -244,12 +246,37 @@ public struct DashboardView: View {
     }
 
     private var memoryBreakdownCard: some View {
-        GlassCard {
+        let pressureColor = semanticColor(for: snapshot.memory.pressureLevel.loadLevel)
+        return GlassCard {
             VStack(alignment: .leading, spacing: ThemeSpacing.sm) {
-                Text(L10n.text("STRUKTURA PAMIĘCI RAM", en: "MEMORY BREAKDOWN"))
-                    .font(ThemeTypography.cardHeader)
-                    .tracking(0.5)
-                    .foregroundStyle(ThemeColors.textSecondary)
+                HStack(spacing: ThemeSpacing.xs) {
+                    Text(L10n.text("STRUKTURA PAMIĘCI RAM", en: "MEMORY BREAKDOWN"))
+                        .font(ThemeTypography.cardHeader)
+                        .tracking(0.5)
+                        .foregroundStyle(ThemeColors.textSecondary)
+
+                    Spacer()
+
+                    HStack(spacing: ThemeSpacing.xxs) {
+                        Circle()
+                            .fill(pressureColor)
+                            .frame(width: 8, height: 8)
+                            .accessibilityHidden(true)
+                        Text(L10n.text(
+                            "Presja: \(snapshot.memory.pressureLevel.title)",
+                            en: "Pressure: \(snapshot.memory.pressureLevel.title)"
+                        ))
+                            .font(ThemeTypography.micro)
+                            .foregroundStyle(pressureColor)
+                    }
+                    .padding(.horizontal, ThemeSpacing.xs)
+                    .padding(.vertical, ThemeSpacing.xxs)
+                    .background(
+                        Capsule()
+                            .fill(pressureColor.opacity(0.14))
+                    )
+                    .accessibilityElement(children: .combine)
+                }
 
                 memoryRow(
                     label: L10n.text("Aktywna (Active)", en: "Active"),
@@ -293,5 +320,16 @@ public struct DashboardView: View {
                 .accessibilityHidden(true)
         }
         .accessibilityElement(children: .combine)
+    }
+
+    private func semanticColor(for level: ResourceLoadLevel) -> Color {
+        switch level {
+        case .optimal:
+            return ThemeColors.statusOptimal
+        case .elevated:
+            return ThemeColors.statusElevated
+        case .critical:
+            return ThemeColors.statusCritical
+        }
     }
 }

@@ -69,8 +69,8 @@ public struct ProcessesView: View {
                     .foregroundStyle(ThemeColors.textPrimary)
 
                 Text(L10n.text(
-                    "Szczegółowe zużycie CPU, RAM, Dysku I/O i Sieci per aplikacja i proces",
-                    en: "Detailed CPU, RAM, Disk I/O, and Network usage per app and process"
+                    "Szczegółowe zużycie CPU, Energii, RAM, Dysku I/O i Sieci per aplikacja i proces",
+                    en: "Detailed CPU, Energy Impact, RAM, Disk I/O, and Network usage per app and process"
                 ))
                     .font(ThemeTypography.caption)
                     .foregroundStyle(ThemeColors.textSecondary)
@@ -131,6 +131,13 @@ public struct ProcessesView: View {
                 value: viewModel.topMemoryProcess.map { ByteFormatter.formatBytes($0.memoryBytes) } ?? "0 B",
                 detail: viewModel.topMemoryProcess?.name ?? L10n.text("Brak danych", en: "No data"),
                 accent: ThemeColors.accentCyan
+            )
+
+            summaryCard(
+                title: L10n.text("NAJWYŻSZA ENERGIA", en: "TOP ENERGY"),
+                value: viewModel.topEnergyProcess.map { String(format: "%.1f", $0.energyImpact) } ?? "0.0",
+                detail: viewModel.topEnergyProcess?.name ?? L10n.text("Brak danych", en: "No data"),
+                accent: ThemeColors.statusElevated
             )
         }
     }
@@ -464,19 +471,22 @@ public struct ProcessesView: View {
     private var tableHeader: some View {
         HStack(spacing: ThemeSpacing.sm) {
             sortHeaderButton(for: .name, alignment: .leading)
-                .frame(minWidth: 220, maxWidth: .infinity, alignment: .leading)
+                .frame(minWidth: 200, maxWidth: .infinity, alignment: .leading)
 
             sortHeaderButton(for: .cpu, alignment: .trailing)
-                .frame(width: 80, alignment: .trailing)
+                .frame(width: 72, alignment: .trailing)
+
+            sortHeaderButton(for: .energy, alignment: .trailing)
+                .frame(width: 90, alignment: .trailing)
 
             sortHeaderButton(for: .memory, alignment: .trailing)
-                .frame(width: 88, alignment: .trailing)
+                .frame(width: 84, alignment: .trailing)
 
             sortHeaderButton(for: .disk, alignment: .trailing)
-                .frame(width: 112, alignment: .trailing)
+                .frame(width: 104, alignment: .trailing)
 
             sortHeaderButton(for: .network, alignment: .trailing)
-                .frame(width: 128, alignment: .trailing)
+                .frame(width: 120, alignment: .trailing)
 
             Text(L10n.text("AKCJE", en: "ACTIONS"))
                 .font(ThemeTypography.cardHeader)
@@ -497,6 +507,7 @@ public struct ProcessesView: View {
                 Text(field.title.uppercased())
                     .font(ThemeTypography.cardHeader)
                     .tracking(0.5)
+                    .lineLimit(1)
                     .foregroundStyle(isActive ? ThemeColors.textPrimary : ThemeColors.textSecondary)
 
                 if isActive {

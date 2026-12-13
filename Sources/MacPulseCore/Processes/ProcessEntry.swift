@@ -17,6 +17,7 @@ public struct ProcessEntry: Identifiable, Sendable, Equatable {
     public let diskWriteBytesPerSecond: Double
     public let networkDownloadBytesPerSecond: Double
     public let networkUploadBytesPerSecond: Double
+    public let energyImpact: Double
 
     public init(
         pid: pid_t,
@@ -32,7 +33,8 @@ public struct ProcessEntry: Identifiable, Sendable, Equatable {
         diskReadBytesPerSecond: Double = 0,
         diskWriteBytesPerSecond: Double = 0,
         networkDownloadBytesPerSecond: Double = 0,
-        networkUploadBytesPerSecond: Double = 0
+        networkUploadBytesPerSecond: Double = 0,
+        energyImpact: Double = 0
     ) {
         self.pid = pid
         self.parentPID = parentPID
@@ -48,6 +50,7 @@ public struct ProcessEntry: Identifiable, Sendable, Equatable {
         self.diskWriteBytesPerSecond = max(diskWriteBytesPerSecond, 0)
         self.networkDownloadBytesPerSecond = max(networkDownloadBytesPerSecond, 0)
         self.networkUploadBytesPerSecond = max(networkUploadBytesPerSecond, 0)
+        self.energyImpact = max(energyImpact, 0)
     }
 
     public static func extractAppBundlePath(from path: String?) -> String? {

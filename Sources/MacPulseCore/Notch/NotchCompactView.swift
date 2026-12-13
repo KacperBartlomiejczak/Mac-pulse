@@ -39,7 +39,7 @@ public struct NotchCompactView: View {
                     .fixedSize()
             }
             .frame(maxWidth: .infinity, alignment: .trailing)
-            .padding(.leading, ThemeSpacing.md)
+            .padding(.leading, ThemeSpacing.sm)
             .accessibilityElement(children: .combine)
             .accessibilityLabel("CPU \(ByteFormatter.formatPercent(snapshot.cpu.totalUsagePercent, decimals: 0))")
 
@@ -66,7 +66,7 @@ public struct NotchCompactView: View {
                     .accessibilityHidden(true)
             }
             .frame(maxWidth: .infinity, alignment: .leading)
-            .padding(.trailing, ThemeSpacing.md)
+            .padding(.trailing, ThemeSpacing.sm)
             .accessibilityElement(children: .combine)
             .accessibilityLabel("RAM \(ByteFormatter.formatPercent(snapshot.memory.usagePercent, decimals: 0))")
         }

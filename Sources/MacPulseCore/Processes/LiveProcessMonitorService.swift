@@ -51,6 +51,7 @@ public actor LiveProcessMonitorService: ProcessMonitorProvider {
                 diskWriteBytes: stats.diskWriteBytes,
                 networkInBytes: net?.bytesIn ?? 0,
                 networkOutBytes: net?.bytesOut ?? 0,
+                idleWakeups: stats.idleWakeups,
                 timestamp: now
             )
 
@@ -79,7 +80,8 @@ public actor LiveProcessMonitorService: ProcessMonitorProvider {
                 diskReadBytesPerSecond: delta.diskReadBytesPerSecond,
                 diskWriteBytesPerSecond: delta.diskWriteBytesPerSecond,
                 networkDownloadBytesPerSecond: delta.networkDownloadBytesPerSecond,
-                networkUploadBytesPerSecond: delta.networkUploadBytesPerSecond
+                networkUploadBytesPerSecond: delta.networkUploadBytesPerSecond,
+                energyImpact: delta.energyImpact
             )
             entries.append(entry)
         }
@@ -133,7 +135,8 @@ public actor LiveProcessMonitorService: ProcessMonitorProvider {
         cpuTimeNanoseconds: UInt64,
         memoryBytes: UInt64,
         diskReadBytes: UInt64,
-        diskWriteBytes: UInt64
+        diskWriteBytes: UInt64,
+        idleWakeups: UInt64
     ) {
         var rusage = rusage_info_v4()
         let rusageStatus = withUnsafeMutableBytes(of: &rusage) { rawBuffer -> Int32 in
@@ -145,11 +148,13 @@ public actor LiveProcessMonitorService: ProcessMonitorProvider {
         if rusageStatus == 0 {
             let totalTicks = rusage.ri_user_time &+ rusage.ri_system_time
             let cpuNs = ticksToNanoseconds(totalTicks)
+            let wakeups = rusage.ri_pkg_idle_wkups &+ rusage.ri_interrupt_wkups
             return (
                 cpuTimeNanoseconds: cpuNs,
                 memoryBytes: rusage.ri_phys_footprint,
                 diskReadBytes: rusage.ri_diskio_bytesread,
-                diskWriteBytes: rusage.ri_diskio_byteswritten
+                diskWriteBytes: rusage.ri_diskio_byteswritten,
+                idleWakeups: wakeups
             )
         }
 
@@ -164,11 +169,12 @@ public actor LiveProcessMonitorService: ProcessMonitorProvider {
                 cpuTimeNanoseconds: cpuNs,
                 memoryBytes: taskInfo.pti_resident_size,
                 diskReadBytes: 0,
-                diskWriteBytes: 0
+                diskWriteBytes: 0,
+                idleWakeups: 0
             )
         }
 
-        return (0, 0, 0, 0)
+        return (0, 0, 0, 0, 0)
     }
 
     private func ticksToNanoseconds(_ ticks: UInt64) -> UInt64 {

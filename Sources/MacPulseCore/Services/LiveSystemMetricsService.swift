@@ -119,6 +119,7 @@ public actor LiveSystemMetricsService: SystemMetricsProvider {
         let compressed = UInt64(vmStats.compressor_page_count) * pageSize
         let used = min(active + wired + compressed, totalMemory)
         let free = totalMemory >= used ? totalMemory - used : 0
+        let pressure = readMemoryPressureLevel(usedBytes: used, totalBytes: totalMemory)
 
         return MemoryMetrics(
             totalBytes: totalMemory,
@@ -126,8 +127,20 @@ public actor LiveSystemMetricsService: SystemMetricsProvider {
             activeBytes: active,
             wiredBytes: wired,
             compressedBytes: compressed,
-            freeBytes: free
+            freeBytes: free,
+            pressureLevel: pressure
         )
+    }
+
+    private func readMemoryPressureLevel(usedBytes: UInt64, totalBytes: UInt64) -> MemoryPressureLevel {
+        var kernelLevel: Int32 = 0
+        var size = MemoryLayout<Int32>.stride
+        let status = sysctlbyname("kern.memorystatus_vm_pressure_level", &kernelLevel, &size, nil, 0)
+        if status == 0, kernelLevel > 0 {
+            return MemoryPressureLevel(kernelLevel: kernelLevel)
+        }
+        let usagePercent = totalBytes > 0 ? (Double(usedBytes) / Double(totalBytes)) * 100.0 : 0
+        return MemoryPressureLevel.from(usagePercent: usagePercent)
     }
 
     // MARK: - Disk (Volume Capacity + IOKit IOBlockStorageDriver)
@@ -388,15 +401,18 @@ public actor LiveSystemMetricsService: SystemMetricsProvider {
         return BatteryMetricsParser.parse(properties: properties)
     }
 
-    // MARK: - Thermal & Uptime (ProcessInfo)
+    // MARK: - Thermal, SMC Sensors & Uptime
 
     private func readThermalMetrics(temperatureCelsius: Double?) -> ThermalMetrics {
         let info = ProcessInfo.processInfo
+        let smcSnapshot = SMCHardwareSensorReader.readSnapshot(fallbackBatteryTemperature: temperatureCelsius)
         return ThermalMetrics(
             state: ThermalStateLevel(processThermalState: info.thermalState),
             temperatureCelsius: temperatureCelsius,
             isLowPowerModeEnabled: info.isLowPowerModeEnabled,
-            uptimeSeconds: info.systemUptime
+            uptimeSeconds: info.systemUptime,
+            sensors: smcSnapshot.sensors,
+            fans: smcSnapshot.fans
         )
     }
 }

@@ -42,6 +42,33 @@ struct NotchViewModelTests {
         #expect(viewModel.hasCriticalAlert)
     }
 
+    @Test("Triggers smart alerts, notifies layout change, and supports dismiss & disable")
+    func smartAlertsLifecycle() throws {
+        let viewModel = NotchViewModel()
+        var layoutUpdateCount = 0
+        viewModel.onLayoutNeedsUpdate = { layoutUpdateCount += 1 }
+
+        let now = Date(timeIntervalSince1970: 10_000)
+        viewModel.updateUnresponsiveApps(["Safari"], at: now)
+
+        #expect(viewModel.hasActiveAlert)
+        #expect(viewModel.primaryAlert?.kind == .unresponsiveApp)
+        #expect(layoutUpdateCount == 1)
+
+        let alert = try #require(viewModel.primaryAlert)
+        viewModel.dismissAlert(alert, at: now)
+        #expect(!viewModel.hasActiveAlert)
+        #expect(layoutUpdateCount == 2)
+
+        // Disabling alerts suppresses active alerts immediately.
+        viewModel.updateUnresponsiveApps([], at: now.addingTimeInterval(1))
+        viewModel.updateUnresponsiveApps(["Finder"], at: now.addingTimeInterval(2))
+        #expect(viewModel.hasActiveAlert)
+
+        viewModel.setAlertsEnabled(false, at: now.addingTimeInterval(3))
+        #expect(!viewModel.hasActiveAlert)
+    }
+
     @Test("Expands on hover and collapses after unhover debounce")
     func expandsOnHoverAndCollapses() async {
         let viewModel = NotchViewModel(collapseDebounce: .milliseconds(20))
@@ -79,17 +106,20 @@ struct NotchViewModelTests {
         #expect(viewModel.displayMode == .compact)
     }
 
-    @Test("Persists isNotchEnabled setting in WidgetSettingsStore")
-    func persistsNotchSetting() throws {
+    @Test("Persists isNotchEnabled and areNotchAlertsEnabled settings in WidgetSettingsStore")
+    func persistsNotchSettings() throws {
         let suiteName = "MacPulse.NotchTests.\(UUID().uuidString)"
         let defaults = try #require(UserDefaults(suiteName: suiteName))
         defer { defaults.removePersistentDomain(forName: suiteName) }
 
         let store = WidgetSettingsStore(userDefaults: defaults)
         #expect(store.isNotchEnabled)
+        #expect(store.areNotchAlertsEnabled)
 
         store.isNotchEnabled = false
+        store.areNotchAlertsEnabled = false
         let reloaded = WidgetSettingsStore(userDefaults: defaults)
         #expect(!reloaded.isNotchEnabled)
+        #expect(!reloaded.areNotchAlertsEnabled)
     }
 }

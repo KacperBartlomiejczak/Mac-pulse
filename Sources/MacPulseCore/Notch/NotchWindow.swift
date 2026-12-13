@@ -75,6 +75,10 @@ public final class NotchWindow: NSPanel {
             guard let self else { return }
             self.handleDisplayModeChange(mode)
         }
+        viewModel.onLayoutNeedsUpdate = { [weak self] in
+            guard let self else { return }
+            self.handleLayoutNeedsUpdate()
+        }
     }
 
     private func handleDisplayModeChange(_ mode: NotchDisplayMode) {
@@ -93,6 +97,27 @@ public final class NotchWindow: NSPanel {
                     try? await Task.sleep(for: .milliseconds(320))
                     guard !Task.isCancelled, let self, self.viewModel.displayMode == .compact else { return }
                     self.updateFrame(for: .compact)
+                }
+            }
+        }
+    }
+
+    private func handleLayoutNeedsUpdate() {
+        shrinkTask?.cancel()
+        shrinkTask = nil
+
+        if viewModel.hasActiveAlert {
+            updateFrame(for: viewModel.displayMode)
+        } else {
+            let reduceMotion = NSWorkspace.shared.accessibilityDisplayShouldReduceMotion
+            if reduceMotion {
+                updateFrame(for: viewModel.displayMode)
+            } else {
+                let targetMode = viewModel.displayMode
+                shrinkTask = Task { [weak self] in
+                    try? await Task.sleep(for: .milliseconds(320))
+                    guard !Task.isCancelled, let self, self.viewModel.displayMode == targetMode else { return }
+                    self.updateFrame(for: targetMode)
                 }
             }
         }
@@ -132,16 +157,25 @@ public final class NotchWindow: NSPanel {
             measuredNotchWidth = nil
         }
 
-        viewModel.geometry = NotchGeometry(
+        let geometry = NotchGeometry(
             hasHardwareNotch: safeTop > 0,
             safeAreaTop: safeTop,
             hardwareNotchWidth: measuredNotchWidth
         )
+        viewModel.geometry = geometry
+        level = geometry.isFloatingCapsule
+            ? .floating
+            : NSWindow.Level(rawValue: Int(CGShieldingWindowLevel()))
     }
 
     private func updateFrame(for mode: NotchDisplayMode) {
         guard let screen = targetScreen() else { return }
-        let frame = viewModel.geometry.panelFrame(on: screen.frame, for: mode)
+        let frame = viewModel.geometry.panelFrame(
+            on: screen.frame,
+            visibleFrame: screen.visibleFrame,
+            for: mode,
+            hasActiveAlert: viewModel.hasActiveAlert
+        )
         setFrame(frame, display: true)
     }
 }

@@ -183,6 +183,7 @@ public final class ProcessesViewModel {
                 if !entry.isApplication { return false }
             case .heavy:
                 let isHeavy = entry.cpuPercent >= 10.0
+                    || entry.energyImpact >= 25.0
                     || entry.memoryBytes >= 300 * 1_048_576
                     || entry.totalDiskBytesPerSecond >= 1_048_576
                     || entry.totalNetworkBytesPerSecond >= 256 * 1024
@@ -232,6 +233,15 @@ public final class ProcessesViewModel {
         }
     }
 
+    public var topEnergyProcess: ProcessEntry? {
+        processes.max { lhs, rhs in
+            if lhs.energyImpact == rhs.energyImpact {
+                return lhs.pid > rhs.pid
+            }
+            return lhs.energyImpact < rhs.energyImpact
+        }
+    }
+
     private func compare(_ lhs: ProcessEntry, _ rhs: ProcessEntry) -> Bool {
         let ascending = sortDirection == .ascending
 
@@ -246,6 +256,12 @@ public final class ProcessesViewModel {
         case .cpu:
             if lhs.cpuPercent != rhs.cpuPercent {
                 return ascending ? lhs.cpuPercent < rhs.cpuPercent : lhs.cpuPercent > rhs.cpuPercent
+            }
+            return lhs.pid < rhs.pid
+
+        case .energy:
+            if lhs.energyImpact != rhs.energyImpact {
+                return ascending ? lhs.energyImpact < rhs.energyImpact : lhs.energyImpact > rhs.energyImpact
             }
             return lhs.pid < rhs.pid
 

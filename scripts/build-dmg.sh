@@ -26,6 +26,11 @@ xcodebuild build \
 APP="${DERIVED}/Build/Products/Release/${APP_NAME}.app"
 [ -d "$APP" ] || { echo "Brak ${APP}" >&2; exit 1; }
 
+# Zapisz wersję wydania w Info.plist aplikacji (dla wbudowanego updatera GitHub)
+if [[ "$VERSION" =~ ^[0-9]+(\.[0-9]+){1,2}$ ]]; then
+  /usr/libexec/PlistBuddy -c "Set :CFBundleShortVersionString ${VERSION}" "${APP}/Contents/Info.plist"
+fi
+
 # Podpis ad-hoc całego pakietu (bez płatnego konta Apple Developer)
 codesign --force --deep --sign - "$APP"
 

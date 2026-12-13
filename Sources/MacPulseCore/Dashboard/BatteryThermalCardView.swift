@@ -148,6 +148,8 @@ struct BatteryThermalCardView: View {
                     .monospacedDigit()
                     .foregroundStyle(ThemeColors.textPrimary)
 
+                Spacer(minLength: ThemeSpacing.xs)
+
                 Text(primarySubtitle)
                     .font(ThemeTypography.caption)
                     .monospacedDigit()
@@ -157,6 +159,8 @@ struct BatteryThermalCardView: View {
                 Text(thermal.state.title)
                     .font(ThemeTypography.kpiValue)
                     .foregroundStyle(ThemeColors.textPrimary)
+
+                Spacer(minLength: ThemeSpacing.xs)
 
                 Text(L10n.text("Zasilanie sieciowe", en: "AC Power"))
                     .font(ThemeTypography.caption)
@@ -194,20 +198,48 @@ struct BatteryThermalCardView: View {
                 .accessibilityLabel(L10n.text("Moc: \(formatWatts(watts))", en: "Power: \(formatWatts(watts))"))
             }
 
-            if let temp = thermal.temperatureCelsius {
+            if let temp = thermal.cpuTemperatureCelsius ?? thermal.peakTemperatureCelsius {
+                let isCPU = thermal.cpuTemperatureCelsius != nil
+                let tempColor: Color = if temp >= (isCPU ? 85 : 45) {
+                    ThemeColors.statusCritical
+                } else if temp >= (isCPU ? 65 : 38) {
+                    ThemeColors.statusElevated
+                } else {
+                    ThemeColors.textSecondary
+                }
                 HStack(spacing: ThemeSpacing.xxs) {
                     Image(systemName: "thermometer.medium")
                         .font(.system(size: 11, weight: .semibold))
-                        .foregroundStyle(temp >= 40 ? ThemeColors.statusElevated : ThemeColors.textSecondary)
+                        .foregroundStyle(tempColor)
                         .accessibilityHidden(true)
-                    Text(String(format: "%.1f °C", temp))
+                    Text(isCPU ? String(format: "CPU %.0f °C", temp) : String(format: "%.1f °C", temp))
                         .font(ThemeTypography.caption)
                         .fontWeight(.medium)
                         .monospacedDigit()
                         .foregroundStyle(ThemeColors.textPrimary)
                 }
                 .accessibilityElement(children: .combine)
-                .accessibilityLabel(L10n.text("Temperatura baterii: \(String(format: "%.1f", temp)) stopni Celsjusza", en: "Battery temperature: \(String(format: "%.1f", temp)) degrees Celsius"))
+                .accessibilityLabel(
+                    isCPU
+                        ? L10n.text("Temperatura CPU: \(String(format: "%.1f", temp)) stopni Celsjusza", en: "CPU temperature: \(String(format: "%.1f", temp)) degrees Celsius")
+                        : L10n.text("Temperatura: \(String(format: "%.1f", temp)) stopni Celsjusza", en: "Temperature: \(String(format: "%.1f", temp)) degrees Celsius")
+                )
+            }
+
+            if let fanRPM = thermal.maxFanRPM {
+                HStack(spacing: ThemeSpacing.xxs) {
+                    Image(systemName: "fan.fill")
+                        .font(.system(size: 11, weight: .semibold))
+                        .foregroundStyle(fanRPM > 0 ? ThemeColors.accentCyan : ThemeColors.textTertiary)
+                        .accessibilityHidden(true)
+                    Text("\(fanRPM) RPM")
+                        .font(ThemeTypography.caption)
+                        .fontWeight(.medium)
+                        .monospacedDigit()
+                        .foregroundStyle(ThemeColors.textPrimary)
+                }
+                .accessibilityElement(children: .combine)
+                .accessibilityLabel(L10n.text("Wentylator: \(fanRPM) obrotów na minutę", en: "Fan speed: \(fanRPM) RPM"))
             }
 
             Spacer()
@@ -217,7 +249,7 @@ struct BatteryThermalCardView: View {
                     .font(.system(size: 11, weight: .medium))
                     .foregroundStyle(ThemeColors.textSecondary)
                     .accessibilityHidden(true)
-                Text("Uptime \(formatUptime(thermal.uptimeSeconds))")
+                Text(L10n.text("Czas pracy \(formatUptime(thermal.uptimeSeconds))", en: "Uptime \(formatUptime(thermal.uptimeSeconds))"))
                     .font(ThemeTypography.micro)
                     .monospacedDigit()
                     .foregroundStyle(ThemeColors.textSecondary)
@@ -256,7 +288,7 @@ struct BatteryThermalCardView: View {
                         : L10n.text("Normalny", en: "Normal")
                 )
                 detailItem(
-                    label: "Uptime",
+                    label: L10n.text("Czas pracy", en: "Uptime"),
                     value: formatUptime(thermal.uptimeSeconds)
                 )
             }

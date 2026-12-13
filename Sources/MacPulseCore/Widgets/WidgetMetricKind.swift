@@ -15,22 +15,22 @@ public enum WidgetMetricKind: String, CaseIterable, Identifiable, Codable, Hasha
         case .memory:
             return "RAM"
         case .disk:
-            return "Dysk"
+            return L10n.text("Dysk", en: "Disk")
         case .network:
-            return "Sieć"
+            return L10n.text("Sieć", en: "Network")
         }
     }
 
     public var subtitle: String {
         switch self {
         case .cpu:
-            return "Obciążenie procesora i rdzeni"
+            return L10n.text("Obciążenie procesora i rdzeni", en: "Processor and core utilization")
         case .memory:
-            return "Zużycie pamięci fizycznej i presja"
+            return L10n.text("Zużycie pamięci fizycznej i presja", en: "Physical memory usage and pressure")
         case .disk:
-            return "Zajętość dysku i transfer odczyt/zapis"
+            return L10n.text("Zajętość dysku i transfer odczyt/zapis", en: "Disk space and read/write throughput")
         case .network:
-            return "Bieżący transfer pobierania i wysyłania"
+            return L10n.text("Bieżący transfer pobierania i wysyłania", en: "Live download and upload throughput")
         }
     }
 

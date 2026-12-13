@@ -4,22 +4,27 @@ public struct SettingsView: View {
     @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Bindable private var settings: WidgetSettingsStore
     private let dashboardViewModel: DashboardViewModel
+    private let updateViewModel: AppUpdateViewModel
     private let sharedWidgetStore = SharedWidgetSnapshotStore()
 
     @State private var widgetsRefreshedFeedback = false
 
     public init(
         settings: WidgetSettingsStore,
-        dashboardViewModel: DashboardViewModel
+        dashboardViewModel: DashboardViewModel,
+        updateViewModel: AppUpdateViewModel = AppUpdateViewModel()
     ) {
         self.settings = settings
         self.dashboardViewModel = dashboardViewModel
+        self.updateViewModel = updateViewModel
     }
 
     public var body: some View {
         ScrollView {
             VStack(alignment: .leading, spacing: ThemeSpacing.lg) {
                 headerSection
+
+                AppUpdateCardView(viewModel: updateViewModel)
 
                 languageCard
 
@@ -78,40 +83,78 @@ public struct SettingsView: View {
 
     private var notchOverlayCard: some View {
         GlassCard {
-            HStack(alignment: .center, spacing: ThemeSpacing.md) {
-                Image(systemName: "menubar.dock.rectangle")
-                    .font(.system(size: 18, weight: .semibold))
-                    .foregroundStyle(ThemeColors.brandGradient)
-                    .frame(width: 36, height: 36)
-                    .background(ThemeColors.bgElevated)
-                    .clipShape(.rect(cornerRadius: ThemeSpacing.controlCornerRadius, style: .continuous))
-                    .overlay {
-                        RoundedRectangle(cornerRadius: ThemeSpacing.controlCornerRadius, style: .continuous)
-                            .strokeBorder(ThemeColors.borderSubtle, lineWidth: 1)
+            VStack(alignment: .leading, spacing: ThemeSpacing.md) {
+                HStack(alignment: .center, spacing: ThemeSpacing.md) {
+                    Image(systemName: "menubar.dock.rectangle")
+                        .font(.system(size: 18, weight: .semibold))
+                        .foregroundStyle(ThemeColors.brandGradient)
+                        .frame(width: 36, height: 36)
+                        .background(ThemeColors.bgElevated)
+                        .clipShape(.rect(cornerRadius: ThemeSpacing.controlCornerRadius, style: .continuous))
+                        .overlay {
+                            RoundedRectangle(cornerRadius: ThemeSpacing.controlCornerRadius, style: .continuous)
+                                .strokeBorder(ThemeColors.borderSubtle, lineWidth: 1)
+                        }
+
+                    VStack(alignment: .leading, spacing: ThemeSpacing.xxs) {
+                        Text(L10n.text("Nakładka Notch (Dynamic Island)", en: "Notch Overlay (Dynamic Island)"))
+                            .font(ThemeTypography.cardHeader)
+                            .foregroundStyle(ThemeColors.textPrimary)
+
+                        Text(L10n.text(
+                            "Dyskretny pasek CPU/RAM przy notchu (lub pływająca kapsuła na monitorze bez notcha), który po najechaniu rozwija się w kartę z metrykami",
+                            en: "Discreet CPU/RAM bar around the notch (or floating capsule on non-notch displays) that expands on hover into a live metrics card"
+                        ))
+                        .font(ThemeTypography.caption)
+                        .foregroundStyle(ThemeColors.textSecondary)
                     }
 
-                VStack(alignment: .leading, spacing: ThemeSpacing.xxs) {
-                    Text(L10n.text("Nakładka Notch (Dynamic Island)", en: "Notch Overlay (Dynamic Island)"))
-                        .font(ThemeTypography.cardHeader)
-                        .foregroundStyle(ThemeColors.textPrimary)
+                    Spacer()
 
-                    Text(L10n.text(
-                        "Dyskretny pasek CPU/RAM przy notchu, który po najechaniu rozwija się w kartę z CPU, RAM, Dyskiem i Siecią",
-                        en: "Discreet CPU/RAM bar around the notch that expands on hover into a live CPU, RAM, Disk, and Network card"
-                    ))
-                    .font(ThemeTypography.caption)
-                    .foregroundStyle(ThemeColors.textSecondary)
+                    Toggle(
+                        L10n.text("Włącz nakładkę Notch", en: "Enable Notch Overlay"),
+                        isOn: $settings.isNotchEnabled
+                    )
+                    .labelsHidden()
+                    .toggleStyle(.switch)
+                    .tint(ThemeColors.accentPurple)
                 }
 
-                Spacer()
+                Divider()
+                    .overlay(ThemeColors.borderSubtle)
 
-                Toggle(
-                    L10n.text("Włącz nakładkę Notch", en: "Enable Notch Overlay"),
-                    isOn: $settings.isNotchEnabled
-                )
-                .labelsHidden()
-                .toggleStyle(.switch)
-                .tint(ThemeColors.accentPurple)
+                HStack(alignment: .center, spacing: ThemeSpacing.md) {
+                    Image(systemName: "bell.badge.fill")
+                        .font(.system(size: 14, weight: .semibold))
+                        .foregroundStyle(settings.isNotchEnabled ? AnyShapeStyle(ThemeColors.statusCritical) : AnyShapeStyle(ThemeColors.textTertiary))
+                        .frame(width: 32, height: 32)
+                        .background(ThemeColors.bgCanvas.opacity(0.45))
+                        .clipShape(.rect(cornerRadius: ThemeSpacing.rowCornerRadius, style: .continuous))
+
+                    VStack(alignment: .leading, spacing: ThemeSpacing.xxs) {
+                        Text(L10n.text("Samoczynne alerty krytyczne", en: "Smart Critical Alerts"))
+                            .font(ThemeTypography.rowPrimary)
+                            .foregroundStyle(settings.isNotchEnabled ? ThemeColors.textPrimary : ThemeColors.textTertiary)
+
+                        Text(L10n.text(
+                            "Automatyczne powiadomienia w notchu: CPU > 90% przez 15 s, mało miejsca na dysku, bateria ≤ 15% lub aplikacja nie odpowiada",
+                            en: "Automatic notch alerts for CPU > 90% for 15s, low disk space, battery ≤ 15%, or unresponsive apps"
+                        ))
+                        .font(ThemeTypography.caption)
+                        .foregroundStyle(ThemeColors.textSecondary)
+                    }
+
+                    Spacer()
+
+                    Toggle(
+                        L10n.text("Włącz samoczynne alerty w Notchu", en: "Enable Smart Notch Alerts"),
+                        isOn: $settings.areNotchAlertsEnabled
+                    )
+                    .labelsHidden()
+                    .toggleStyle(.switch)
+                    .tint(ThemeColors.accentPurple)
+                    .disabled(!settings.isNotchEnabled)
+                }
             }
         }
     }
@@ -199,8 +242,8 @@ public struct SettingsView: View {
                             .foregroundStyle(ThemeColors.textSecondary)
 
                         Text(L10n.text(
-                            "Osobne wskaźniki widoczne bezpośrednio w pasku. Lewy klik otwiera MacPulse, prawy otwiera szybkie menu.",
-                            en: "Individual live indicators in the top Menu Bar. Left-click opens MacPulse, right-click opens quick actions."
+                            "Osobne wskaźniki widoczne bezpośrednio w pasku. Lewy klik otwiera szybki popover z metrykami, prawy otwiera menu.",
+                            en: "Individual live indicators in the top Menu Bar. Left-click opens the quick metrics popover, right-click opens actions."
                         ))
                             .font(ThemeTypography.caption)
                             .foregroundStyle(ThemeColors.textSecondary)
@@ -217,7 +260,7 @@ public struct SettingsView: View {
                         .foregroundStyle(
                             settings.hasAnyMenuBarWidget
                                 ? ThemeColors.statusOptimal
-                                : ThemeColors.textTertiary
+                                : ThemeColors.textSecondary
                         )
                         .padding(.horizontal, ThemeSpacing.xs)
                         .padding(.vertical, ThemeSpacing.xxs)
@@ -258,6 +301,27 @@ public struct SettingsView: View {
 
                 Divider()
                     .overlay(ThemeColors.borderSubtle)
+
+                VStack(alignment: .leading, spacing: ThemeSpacing.sm) {
+                    Text(L10n.text("Styl wskaźników w pasku", en: "Menu Bar Indicator Style"))
+                        .font(ThemeTypography.rowPrimary)
+                        .foregroundStyle(ThemeColors.textPrimary)
+
+                    HStack(spacing: ThemeSpacing.sm) {
+                        ForEach(MenuBarDisplayStyle.allCases) { style in
+                            selectableOptionCard(
+                                title: style.title,
+                                subtitle: style.description,
+                                systemImage: style.systemImage,
+                                isSelected: settings.menuBarDisplayStyle == style
+                            ) {
+                                selectWithMotion {
+                                    settings.menuBarDisplayStyle = style
+                                }
+                            }
+                        }
+                    }
+                }
 
                 VStack(alignment: .leading, spacing: ThemeSpacing.sm) {
                     Text(L10n.text("Jednostka dla RAM i Dysku", en: "Unit for RAM and Disk"))
@@ -424,25 +488,36 @@ public struct SettingsView: View {
 
                 Text(kind.subtitle)
                     .font(ThemeTypography.caption)
-                    .foregroundStyle(ThemeColors.textTertiary)
+                    .foregroundStyle(ThemeColors.textSecondary)
             }
 
             Spacer()
 
-            // Live Menu Bar pill preview matching selected text position and format
+            // Live Menu Bar pill preview matching selected display style, text position and format
             HStack(spacing: ThemeSpacing.xxs) {
+                let previewSymbol = settings.menuBarDisplayStyle == .sparkline
+                    ? "chart.xyaxis.line"
+                    : kind.systemImage
                 if settings.menuBarTextPosition == .leading {
                     Text(formattedValue)
                         .font(ThemeTypography.micro)
                         .monospacedDigit()
                         .foregroundStyle(ThemeColors.textPrimary)
-                    Image(systemName: kind.systemImage)
+                    Image(systemName: previewSymbol)
                         .font(.system(size: 11, weight: .medium))
-                        .foregroundStyle(ThemeColors.textSecondary)
+                        .foregroundStyle(
+                            settings.menuBarDisplayStyle == .sparkline
+                                ? AnyShapeStyle(ThemeColors.brandGradient)
+                                : AnyShapeStyle(ThemeColors.textSecondary)
+                        )
                 } else {
-                    Image(systemName: kind.systemImage)
+                    Image(systemName: previewSymbol)
                         .font(.system(size: 11, weight: .medium))
-                        .foregroundStyle(ThemeColors.textSecondary)
+                        .foregroundStyle(
+                            settings.menuBarDisplayStyle == .sparkline
+                                ? AnyShapeStyle(ThemeColors.brandGradient)
+                                : AnyShapeStyle(ThemeColors.textSecondary)
+                        )
                     Text(formattedValue)
                         .font(ThemeTypography.micro)
                         .monospacedDigit()

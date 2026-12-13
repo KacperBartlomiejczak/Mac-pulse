@@ -34,12 +34,50 @@ public enum ProcessDeltaCalculator {
             ? current.networkOutBytes - previous.networkOutBytes
             : 0
 
+        let wakeupsDelta = current.idleWakeups >= previous.idleWakeups
+            ? current.idleWakeups - previous.idleWakeups
+            : 0
+
+        let diskReadRate = Double(diskReadDelta) / elapsed
+        let diskWriteRate = Double(diskWriteDelta) / elapsed
+        let netInRate = Double(netInDelta) / elapsed
+        let netOutRate = Double(netOutDelta) / elapsed
+        let wakeupsPerSecond = Double(wakeupsDelta) / elapsed
+
+        let energyImpact = calculateEnergyImpact(
+            cpuPercent: cpuPercent,
+            wakeupsPerSecond: wakeupsPerSecond,
+            diskBytesPerSecond: diskReadRate + diskWriteRate,
+            networkBytesPerSecond: netInRate + netOutRate
+        )
+
         return ProcessDeltaResult(
             cpuPercent: cpuPercent,
-            diskReadBytesPerSecond: Double(diskReadDelta) / elapsed,
-            diskWriteBytesPerSecond: Double(diskWriteDelta) / elapsed,
-            networkDownloadBytesPerSecond: Double(netInDelta) / elapsed,
-            networkUploadBytesPerSecond: Double(netOutDelta) / elapsed
+            diskReadBytesPerSecond: diskReadRate,
+            diskWriteBytesPerSecond: diskWriteRate,
+            networkDownloadBytesPerSecond: netInRate,
+            networkUploadBytesPerSecond: netOutRate,
+            wakeupsPerSecond: wakeupsPerSecond,
+            energyImpact: energyImpact
         )
+    }
+
+    /// Composite per-process Energy Impact score modeled after macOS Activity Monitor
+    /// (combining CPU load, package idle wakeups, storage I/O, and network activity).
+    public static func calculateEnergyImpact(
+        cpuPercent: Double,
+        wakeupsPerSecond: Double,
+        diskBytesPerSecond: Double,
+        networkBytesPerSecond: Double
+    ) -> Double {
+        let clampedCPU = max(cpuPercent, 0)
+        let clampedWakeups = max(wakeupsPerSecond, 0)
+        let diskMBPerSecond = max(diskBytesPerSecond, 0) / 1_048_576.0
+        let networkMBPerSecond = max(networkBytesPerSecond, 0) / 1_048_576.0
+
+        return clampedCPU
+            + (clampedWakeups * 0.05)
+            + (diskMBPerSecond * 0.4)
+            + (networkMBPerSecond * 0.3)
     }
 }

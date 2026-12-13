@@ -34,19 +34,22 @@ struct ProcessApplicationGroupRowView: View {
 
         return HStack(spacing: ThemeSpacing.sm) {
             applicationIdentity
-                .frame(minWidth: 220, maxWidth: .infinity, alignment: .leading)
+                .frame(minWidth: 200, maxWidth: .infinity, alignment: .leading)
 
             cpuColumn
-                .frame(width: 80, alignment: .trailing)
+                .frame(width: 72, alignment: .trailing)
+
+            energyColumn
+                .frame(width: 90, alignment: .trailing)
 
             memoryColumn
-                .frame(width: 88, alignment: .trailing)
+                .frame(width: 84, alignment: .trailing)
 
             diskColumn
-                .frame(width: 112, alignment: .trailing)
+                .frame(width: 104, alignment: .trailing)
 
             networkColumn
-                .frame(width: 128, alignment: .trailing)
+                .frame(width: 120, alignment: .trailing)
 
             actionsColumn
                 .frame(width: 64, alignment: .trailing)
@@ -287,6 +290,13 @@ struct ProcessApplicationGroupRowView: View {
             .foregroundStyle(cpuColor)
     }
 
+    private var energyColumn: some View {
+        Text(String(format: "%.1f", group.totalEnergyImpact))
+            .font(ThemeTypography.rowValue)
+            .monospacedDigit()
+            .foregroundStyle(energyColor)
+    }
+
     private var memoryColumn: some View {
         Text(ByteFormatter.formatBytes(group.totalMemoryBytes))
             .font(ThemeTypography.rowValue)
@@ -378,6 +388,20 @@ struct ProcessApplicationGroupRowView: View {
             return ThemeColors.statusElevated
         } else {
             return ThemeColors.textPrimary
+        }
+    }
+
+    private var energyColor: Color {
+        if group.totalEnergyImpact >= 50 {
+            return ThemeColors.statusCritical
+        } else if group.totalEnergyImpact >= 20 {
+            return ThemeColors.statusElevated
+        } else if group.totalEnergyImpact >= 1 {
+            return ThemeColors.textPrimary
+        } else if group.totalEnergyImpact >= 0.05 {
+            return ThemeColors.textSecondary
+        } else {
+            return ThemeColors.textTertiary
         }
     }
 

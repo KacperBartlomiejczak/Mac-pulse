@@ -7,23 +7,32 @@ public struct MainWindowView: View {
 
     private let dashboardViewModel: DashboardViewModel
     private let processesViewModel: ProcessesViewModel
+    private let timelineViewModel: TimelineViewModel
+    private let networkMonitorViewModel: NetworkMonitorViewModel
     private let diskScannerViewModel: DiskScannerViewModel
     private let junkCleanerViewModel: JunkCleanerViewModel
+    private let updateViewModel: AppUpdateViewModel
     private let widgetSettings: WidgetSettingsStore
 
     public init(
         selectedSection: Binding<NavigationSection>,
         dashboardViewModel: DashboardViewModel,
         processesViewModel: ProcessesViewModel,
+        timelineViewModel: TimelineViewModel = TimelineViewModel(),
+        networkMonitorViewModel: NetworkMonitorViewModel = NetworkMonitorViewModel(),
         diskScannerViewModel: DiskScannerViewModel,
         junkCleanerViewModel: JunkCleanerViewModel = JunkCleanerViewModel(cleanerProvider: LiveJunkCleanerService()),
+        updateViewModel: AppUpdateViewModel = AppUpdateViewModel(),
         widgetSettings: WidgetSettingsStore
     ) {
         self._selectedSection = selectedSection
         self.dashboardViewModel = dashboardViewModel
         self.processesViewModel = processesViewModel
+        self.timelineViewModel = timelineViewModel
+        self.networkMonitorViewModel = networkMonitorViewModel
         self.diskScannerViewModel = diskScannerViewModel
         self.junkCleanerViewModel = junkCleanerViewModel
+        self.updateViewModel = updateViewModel
         self.widgetSettings = widgetSettings
     }
 
@@ -54,6 +63,7 @@ public struct MainWindowView: View {
         .preferredColorScheme(mode.preferredColorScheme)
         .task {
             dashboardViewModel.startMonitoring()
+            await updateViewModel.checkOnLaunchIfNeeded()
         }
     }
 
@@ -102,7 +112,7 @@ public struct MainWindowView: View {
                 Text("MacPulse")
                     .font(.system(size: 16, weight: .bold))
                     .foregroundStyle(ThemeColors.textPrimary)
-                Text("System Monitor")
+                Text(L10n.text("Monitor systemu", en: "System Monitor"))
                     .font(ThemeTypography.micro)
                     .foregroundStyle(ThemeColors.textSecondary)
             }
@@ -163,10 +173,11 @@ public struct MainWindowView: View {
     }
 
     private var sidebarFooter: some View {
-        VStack(alignment: .leading, spacing: ThemeSpacing.xxs) {
+        VStack(alignment: .leading, spacing: ThemeSpacing.xs) {
+            sidebarUpdateButton
+
             Divider()
                 .overlay(ThemeColors.borderSubtle)
-                .padding(.bottom, ThemeSpacing.xs)
 
             if let snapshot = dashboardViewModel.latestSnapshot {
                 HStack {
@@ -193,6 +204,51 @@ public struct MainWindowView: View {
         }
     }
 
+    private var sidebarUpdateButton: some View {
+        let release = updateViewModel.state.availableRelease
+        let isHighlighted = release != nil
+
+        return Button {
+            if reduceMotion {
+                selectedSection = .settings
+            } else {
+                withAnimation(.easeOut(duration: 0.15)) {
+                    selectedSection = .settings
+                }
+            }
+            if release == nil && !updateViewModel.state.isBusy {
+                Task { await updateViewModel.checkForUpdates() }
+            }
+        } label: {
+            HStack(spacing: ThemeSpacing.xs) {
+                Image(systemName: isHighlighted ? "arrow.down.circle.fill" : "arrow.triangle.2.circlepath")
+                    .font(.system(size: 12, weight: .semibold))
+                    .foregroundStyle(isHighlighted ? AnyShapeStyle(ThemeColors.brandGradient) : AnyShapeStyle(ThemeColors.textSecondary))
+
+                Text(
+                    release.map { L10n.text("Aktualizacja \($0.tagName)", en: "Update \($0.tagName)") }
+                        ?? L10n.text("Sprawdź aktualizacje", en: "Check Updates")
+                )
+                .font(ThemeTypography.micro)
+                .monospacedDigit()
+                .foregroundStyle(isHighlighted ? ThemeColors.textPrimary : ThemeColors.textSecondary)
+                .lineLimit(1)
+
+                Spacer(minLength: 0)
+            }
+            .padding(.horizontal, ThemeSpacing.sm)
+            .padding(.vertical, ThemeSpacing.xs)
+            .frame(maxWidth: .infinity, alignment: .leading)
+        }
+        .buttonStyle(
+            CompactInteractiveButtonStyle(
+                isSelected: isHighlighted,
+                showsIdleBackground: true,
+                cornerRadius: ThemeSpacing.rowCornerRadius
+            )
+        )
+    }
+
     @ViewBuilder
     private var detailContent: some View {
         switch selectedSection {
@@ -200,6 +256,10 @@ public struct MainWindowView: View {
             DashboardView(viewModel: dashboardViewModel)
         case .processes:
             ProcessesView(viewModel: processesViewModel)
+        case .timeline:
+            TimelineView(viewModel: timelineViewModel)
+        case .network:
+            NetworkMonitorView(viewModel: networkMonitorViewModel)
         case .diskScanner:
             DiskScannerView(viewModel: diskScannerViewModel)
         case .junkCleaner:
@@ -207,7 +267,8 @@ public struct MainWindowView: View {
         case .settings:
             SettingsView(
                 settings: widgetSettings,
-                dashboardViewModel: dashboardViewModel
+                dashboardViewModel: dashboardViewModel,
+                updateViewModel: updateViewModel
             )
         }
     }

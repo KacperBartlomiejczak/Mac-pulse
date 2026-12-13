@@ -5,13 +5,17 @@ import Observation
 public final class NotchOverlayManager {
     public let viewModel = NotchViewModel()
 
+    private let unresponsiveAppMonitor: any UnresponsiveAppProviding
     private var window: NotchWindow?
     private var isObserving = false
+    private var unresponsiveMonitorTask: Task<Void, Never>?
 
     private weak var observedSettings: WidgetSettingsStore?
     private weak var observedDashboard: DashboardViewModel?
 
-    public init() {}
+    public init(unresponsiveAppMonitor: any UnresponsiveAppProviding = LiveUnresponsiveAppMonitor()) {
+        self.unresponsiveAppMonitor = unresponsiveAppMonitor
+    }
 
     public func start(
         settings: WidgetSettingsStore,
@@ -33,6 +37,7 @@ public final class NotchOverlayManager {
 
     public func stop() {
         isObserving = false
+        stopUnresponsiveMonitor()
         window?.dismiss()
         window = nil
     }
@@ -57,6 +62,8 @@ public final class NotchOverlayManager {
         settings: WidgetSettingsStore,
         dashboardViewModel: DashboardViewModel
     ) {
+        viewModel.setAlertsEnabled(settings.areNotchAlertsEnabled)
+
         if let snapshot = dashboardViewModel.latestSnapshot {
             viewModel.updateSnapshot(snapshot)
         }
@@ -68,10 +75,35 @@ public final class NotchOverlayManager {
             if window?.isVisible != true {
                 window?.present()
             }
+            if settings.areNotchAlertsEnabled {
+                startUnresponsiveMonitorIfNeeded()
+            } else {
+                stopUnresponsiveMonitor()
+            }
         } else {
+            stopUnresponsiveMonitor()
             if window?.isVisible == true {
                 window?.dismiss()
             }
         }
+    }
+
+    private func startUnresponsiveMonitorIfNeeded() {
+        guard unresponsiveMonitorTask == nil else { return }
+        let monitor = unresponsiveAppMonitor
+        unresponsiveMonitorTask = Task { [weak self] in
+            while !Task.isCancelled {
+                let unresponsive = await monitor.detectUnresponsiveApps()
+                guard !Task.isCancelled else { break }
+                self?.viewModel.updateUnresponsiveApps(unresponsive)
+                try? await Task.sleep(for: .seconds(5))
+            }
+        }
+    }
+
+    private func stopUnresponsiveMonitor() {
+        unresponsiveMonitorTask?.cancel()
+        unresponsiveMonitorTask = nil
+        viewModel.updateUnresponsiveApps([])
     }
 }

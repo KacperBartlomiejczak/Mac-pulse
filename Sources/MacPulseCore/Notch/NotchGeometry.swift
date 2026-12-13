@@ -2,14 +2,18 @@ import CoreGraphics
 
 public struct NotchGeometry: Sendable, Equatable {
     public static let shadowPadding: CGFloat = 16
+    public static let floatingTopPadding: CGFloat = 8
+    public static let floatingTopMargin: CGFloat = 12
     public static let minExpandedWidth: CGFloat = 460
     public static let expandedHeight: CGFloat = 228
     public static let compactNoNotchWidth: CGFloat = 248
     public static let defaultCompactHeight: CGFloat = 34
     public static let defaultHardwareNotchWidth: CGFloat = 212
-    public static let notchSideBreathingRoom: CGFloat = 16
-    public static let compactEarWidth: CGFloat = 100
+    public static let notchSideBreathingRoom: CGFloat = 12
+    public static let compactEarWidth: CGFloat = 82
     public static let noNotchGapWidth: CGFloat = 16
+    public static let compactAlertExtraHeight: CGFloat = 40
+    public static let expandedAlertExtraHeight: CGFloat = 44
 
     public let hasHardwareNotch: Bool
     public let safeAreaTop: CGFloat
@@ -28,6 +32,14 @@ public struct NotchGeometry: Sendable, Equatable {
         } else {
             self.hardwareNotchWidth = 0
         }
+    }
+
+    public var isFloatingCapsule: Bool {
+        !hasHardwareNotch
+    }
+
+    public var topContentPadding: CGFloat {
+        isFloatingCapsule ? Self.floatingTopPadding : 0
     }
 
     public var compactSize: CGSize {
@@ -58,28 +70,47 @@ public struct NotchGeometry: Sendable, Equatable {
         hasHardwareNotch ? max(34, safeAreaTop) : 32
     }
 
-    public func contentSize(for mode: NotchDisplayMode) -> CGSize {
+    public func contentSize(
+        for mode: NotchDisplayMode,
+        hasActiveAlert: Bool = false
+    ) -> CGSize {
         switch mode {
         case .compact:
-            compactSize
+            let base = compactSize
+            guard hasActiveAlert else { return base }
+            let alertWidth = hasHardwareNotch ? base.width : max(base.width, 312)
+            return CGSize(width: alertWidth, height: base.height + Self.compactAlertExtraHeight)
         case .expanded:
-            expandedSize
+            let base = expandedSize
+            guard hasActiveAlert else { return base }
+            return CGSize(width: base.width, height: base.height + Self.expandedAlertExtraHeight)
         }
     }
 
     public func panelFrame(
         on screenFrame: CGRect,
+        visibleFrame: CGRect? = nil,
         for mode: NotchDisplayMode,
+        hasActiveAlert: Bool = false,
         shadowPadding: CGFloat = NotchGeometry.shadowPadding
     ) -> CGRect {
-        let content = contentSize(for: mode)
+        let content = contentSize(for: mode, hasActiveAlert: hasActiveAlert)
         let totalWidth = content.width + shadowPadding * 2
-        let totalHeight = content.height + shadowPadding
 
-        let x = screenFrame.origin.x + (screenFrame.width - totalWidth) / 2.0
-        let y = screenFrame.origin.y + screenFrame.height - totalHeight
-
-        return CGRect(x: x, y: y, width: totalWidth, height: totalHeight)
+        if hasHardwareNotch {
+            let totalHeight = content.height + shadowPadding
+            let x = screenFrame.origin.x + (screenFrame.width - totalWidth) / 2.0
+            let y = screenFrame.origin.y + screenFrame.height - totalHeight
+            return CGRect(x: x, y: y, width: totalWidth, height: totalHeight)
+        } else {
+            let anchorFrame = visibleFrame ?? screenFrame
+            let totalHeight = content.height + Self.floatingTopPadding + shadowPadding
+            let x = anchorFrame.origin.x + (anchorFrame.width - totalWidth) / 2.0
+            let visualTopY = anchorFrame.maxY - Self.floatingTopMargin
+            let panelMaxY = visualTopY + Self.floatingTopPadding
+            let y = panelMaxY - totalHeight
+            return CGRect(x: x, y: y, width: totalWidth, height: totalHeight)
+        }
     }
 
     private static func roundUpToGrid(_ value: CGFloat) -> CGFloat {

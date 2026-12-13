@@ -126,6 +126,12 @@ public enum ProcessGroupBuilder {
             }
             return lhs.id < rhs.id
 
+        case .energy:
+            if lhs.totalEnergyImpact != rhs.totalEnergyImpact {
+                return ascending ? lhs.totalEnergyImpact < rhs.totalEnergyImpact : lhs.totalEnergyImpact > rhs.totalEnergyImpact
+            }
+            return lhs.id < rhs.id
+
         case .memory:
             if lhs.totalMemoryBytes != rhs.totalMemoryBytes {
                 return ascending ? lhs.totalMemoryBytes < rhs.totalMemoryBytes : lhs.totalMemoryBytes > rhs.totalMemoryBytes
@@ -169,6 +175,12 @@ public enum ProcessGroupBuilder {
         case .cpu:
             if lhs.cpuPercent != rhs.cpuPercent {
                 return ascending ? lhs.cpuPercent < rhs.cpuPercent : lhs.cpuPercent > rhs.cpuPercent
+            }
+            return lhs.pid < rhs.pid
+
+        case .energy:
+            if lhs.energyImpact != rhs.energyImpact {
+                return ascending ? lhs.energyImpact < rhs.energyImpact : lhs.energyImpact > rhs.energyImpact
             }
             return lhs.pid < rhs.pid
 

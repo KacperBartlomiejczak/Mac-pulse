@@ -3,6 +3,8 @@ import Foundation
 public enum NavigationSection: String, CaseIterable, Identifiable, Sendable {
     case dashboard
     case processes
+    case timeline
+    case network
     case diskScanner
     case junkCleaner
     case settings
@@ -15,6 +17,10 @@ public enum NavigationSection: String, CaseIterable, Identifiable, Sendable {
             return L10n.text("Dashboard", en: "Dashboard")
         case .processes:
             return L10n.text("Procesy", en: "Processes")
+        case .timeline:
+            return L10n.text("Oś czasu", en: "Timeline")
+        case .network:
+            return L10n.text("Sieć", en: "Network")
         case .diskScanner:
             return L10n.text("Skaner dysku", en: "Disk Scanner")
         case .junkCleaner:
@@ -30,6 +36,10 @@ public enum NavigationSection: String, CaseIterable, Identifiable, Sendable {
             return "gauge.with.dots.needle.67percent"
         case .processes:
             return "cpu"
+        case .timeline:
+            return "clock.arrow.trianglehead.counterclockwise.rotate.90"
+        case .network:
+            return "network"
         case .diskScanner:
             return "internaldrive"
         case .junkCleaner:
@@ -45,6 +55,10 @@ public enum NavigationSection: String, CaseIterable, Identifiable, Sendable {
             return L10n.text("CPU, RAM, Dysk i Sieć w czasie rzeczywistym", en: "Real-time CPU, RAM, Disk, and Network")
         case .processes:
             return L10n.text("Zużycie zasobów per aplikacja i proces", en: "Resource usage per app and process")
+        case .timeline:
+            return L10n.text("Historia 1h / 24h i winowajcy skoków", en: "1h / 24h history and resource spike culprits")
+        case .network:
+            return L10n.text("Aktywne połączenia procesów i status Wi-Fi", en: "Active per-process connections and Wi-Fi status")
         case .diskScanner:
             return L10n.text("Wyszukiwanie dużych plików i folderów", en: "Find large files and folders")
         case .junkCleaner:

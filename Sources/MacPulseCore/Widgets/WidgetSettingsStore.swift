@@ -22,6 +22,13 @@ public final class WidgetSettingsStore {
         }
     }
 
+    public var menuBarDisplayStyle: MenuBarDisplayStyle {
+        didSet {
+            guard oldValue != menuBarDisplayStyle else { return }
+            userDefaults.set(menuBarDisplayStyle.rawValue, forKey: Keys.menuBarDisplayStyle)
+        }
+    }
+
     public var appearanceMode: AppearanceMode {
         didSet {
             guard oldValue != appearanceMode else { return }
@@ -40,6 +47,13 @@ public final class WidgetSettingsStore {
         didSet {
             guard oldValue != isNotchEnabled else { return }
             userDefaults.set(isNotchEnabled, forKey: Keys.isNotchEnabled)
+        }
+    }
+
+    public var areNotchAlertsEnabled: Bool {
+        didSet {
+            guard oldValue != areNotchAlertsEnabled else { return }
+            userDefaults.set(areNotchAlertsEnabled, forKey: Keys.areNotchAlertsEnabled)
         }
     }
 
@@ -82,10 +96,23 @@ public final class WidgetSettingsStore {
             self.menuBarTextPosition = .leading
         }
 
+        if let rawStyle = userDefaults.string(forKey: Keys.menuBarDisplayStyle),
+           let style = MenuBarDisplayStyle(rawValue: rawStyle) {
+            self.menuBarDisplayStyle = style
+        } else {
+            self.menuBarDisplayStyle = .compactText
+        }
+
         if userDefaults.object(forKey: Keys.isNotchEnabled) != nil {
             self.isNotchEnabled = userDefaults.bool(forKey: Keys.isNotchEnabled)
         } else {
             self.isNotchEnabled = true
+        }
+
+        if userDefaults.object(forKey: Keys.areNotchAlertsEnabled) != nil {
+            self.areNotchAlertsEnabled = userDefaults.bool(forKey: Keys.areNotchAlertsEnabled)
+        } else {
+            self.areNotchAlertsEnabled = true
         }
     }
 
@@ -130,6 +157,8 @@ public final class WidgetSettingsStore {
         static let enabledMenuBarWidgets = "MacPulse.widgets.menuBar.enabled"
         static let menuBarValueFormat = "MacPulse.widgets.menuBar.valueFormat"
         static let menuBarTextPosition = "MacPulse.widgets.menuBar.textPosition"
+        static let menuBarDisplayStyle = "MacPulse.widgets.menuBar.displayStyle"
         static let isNotchEnabled = "MacPulse.notch.enabled"
+        static let areNotchAlertsEnabled = "MacPulse.notch.alertsEnabled"
     }
 }

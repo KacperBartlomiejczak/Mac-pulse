@@ -10,11 +10,11 @@ public enum DiskScanSortField: String, CaseIterable, Identifiable, Sendable {
     public var title: String {
         switch self {
         case .size:
-            return "Rozmiar"
+            return L10n.text("Rozmiar", en: "Size")
         case .name:
-            return "Nazwa"
+            return L10n.text("Nazwa", en: "Name")
         case .modifiedDate:
-            return "Zmodyfikowano"
+            return L10n.text("Zmodyfikowano", en: "Modified")
         }
     }
 

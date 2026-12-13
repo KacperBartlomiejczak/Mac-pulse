@@ -24,6 +24,7 @@ struct WidgetSettingsStoreTests {
         #expect(store.hasAnyMenuBarWidget)
         #expect(store.menuBarValueFormat == .percentage)
         #expect(store.menuBarTextPosition == .leading)
+        #expect(store.menuBarDisplayStyle == .compactText)
     }
 
     @Test("Menu Bar toggles, format, and text position persist across store instances")
@@ -34,6 +35,7 @@ struct WidgetSettingsStoreTests {
         store.setMenuBarWidget(.disk, enabled: false)
         store.menuBarValueFormat = .capacity
         store.menuBarTextPosition = .trailing
+        store.menuBarDisplayStyle = .sparkline
 
         let reloaded = WidgetSettingsStore(userDefaults: defaults)
 
@@ -41,6 +43,7 @@ struct WidgetSettingsStoreTests {
         #expect(reloaded.isMenuBarWidgetEnabled(.cpu))
         #expect(reloaded.menuBarValueFormat == .capacity)
         #expect(reloaded.menuBarTextPosition == .trailing)
+        #expect(reloaded.menuBarDisplayStyle == .sparkline)
     }
 
     @Test("Appearance mode defaults to gaming and persists across store instances")

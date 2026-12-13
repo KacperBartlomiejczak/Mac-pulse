@@ -11,12 +11,15 @@ struct MacPulseApp: App {
     @State private var processesViewModel = ProcessesViewModel(
         processProvider: LiveProcessMonitorService()
     )
+    @State private var timelineViewModel = TimelineViewModel()
+    @State private var networkMonitorViewModel = NetworkMonitorViewModel()
     @State private var diskScannerViewModel = DiskScannerViewModel(
         scannerProvider: LiveDiskScannerService()
     )
     @State private var junkCleanerViewModel = JunkCleanerViewModel(
         cleanerProvider: LiveJunkCleanerService()
     )
+    @State private var updateViewModel = AppUpdateViewModel()
     @State private var widgetSettings = WidgetSettingsStore()
     @State private var menuBarManager = MenuBarStatusManager()
     @State private var notchManager = NotchOverlayManager()
@@ -34,14 +37,18 @@ struct MacPulseApp: App {
                 selectedSection: $selectedSection,
                 dashboardViewModel: dashboardViewModel,
                 processesViewModel: processesViewModel,
+                timelineViewModel: timelineViewModel,
+                networkMonitorViewModel: networkMonitorViewModel,
                 diskScannerViewModel: diskScannerViewModel,
                 junkCleanerViewModel: junkCleanerViewModel,
+                updateViewModel: updateViewModel,
                 widgetSettings: widgetSettings
             )
             .preferredColorScheme(widgetSettings.appearanceMode.preferredColorScheme)
             .background(MainWindowOpenerRegistrar(opener: windowOpener))
             .task {
                 dashboardViewModel.startMonitoring()
+                timelineViewModel.startRecording()
                 menuBarManager.start(
                     settings: widgetSettings,
                     dashboardViewModel: dashboardViewModel,
@@ -61,8 +68,15 @@ struct MacPulseApp: App {
         .windowStyle(.hiddenTitleBar)
         .defaultSize(width: 1080, height: 720)
         .commands {
+            CommandGroup(after: .appInfo) {
+                Button(L10n.text("Sprawdź aktualizacje…", en: "Check for Updates…")) {
+                    selectedSection = .settings
+                    openMainWindow()
+                    Task { await updateViewModel.checkForUpdates() }
+                }
+            }
             CommandGroup(replacing: .appSettings) {
-                Button("Ustawienia…") {
+                Button(L10n.text("Ustawienia…", en: "Settings…")) {
                     openSettings()
                 }
                 .keyboardShortcut(",", modifiers: [.command])

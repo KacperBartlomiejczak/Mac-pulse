@@ -7,6 +7,7 @@ public struct MemoryMetrics: Sendable, Equatable {
     public let wiredBytes: UInt64
     public let compressedBytes: UInt64
     public let freeBytes: UInt64
+    public let pressureLevel: MemoryPressureLevel
 
     public init(
         totalBytes: UInt64,
@@ -14,14 +15,23 @@ public struct MemoryMetrics: Sendable, Equatable {
         activeBytes: UInt64,
         wiredBytes: UInt64,
         compressedBytes: UInt64,
-        freeBytes: UInt64
+        freeBytes: UInt64,
+        pressureLevel: MemoryPressureLevel? = nil
     ) {
         self.totalBytes = totalBytes
-        self.usedBytes = min(usedBytes, totalBytes)
+        let clampedUsed = min(usedBytes, totalBytes)
+        self.usedBytes = clampedUsed
         self.activeBytes = activeBytes
         self.wiredBytes = wiredBytes
         self.compressedBytes = compressedBytes
         self.freeBytes = freeBytes
+
+        if let pressureLevel {
+            self.pressureLevel = pressureLevel
+        } else {
+            let usage = totalBytes > 0 ? (Double(clampedUsed) / Double(totalBytes)) * 100.0 : 0
+            self.pressureLevel = MemoryPressureLevel.from(usagePercent: usage)
+        }
     }
 
     public var usagePercent: Double {

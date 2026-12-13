@@ -36,19 +36,22 @@ struct ProcessRowView: View {
 
         HStack(spacing: ThemeSpacing.sm) {
             processIdentity
-                .frame(minWidth: isSubprocess ? 196 : 220, maxWidth: .infinity, alignment: .leading)
+                .frame(minWidth: isSubprocess ? 176 : 200, maxWidth: .infinity, alignment: .leading)
 
             cpuColumn
-                .frame(width: 80, alignment: .trailing)
+                .frame(width: 72, alignment: .trailing)
+
+            energyColumn
+                .frame(width: 90, alignment: .trailing)
 
             memoryColumn
-                .frame(width: 88, alignment: .trailing)
+                .frame(width: 84, alignment: .trailing)
 
             diskColumn
-                .frame(width: 112, alignment: .trailing)
+                .frame(width: 104, alignment: .trailing)
 
             networkColumn
-                .frame(width: 128, alignment: .trailing)
+                .frame(width: 120, alignment: .trailing)
 
             actionsColumn
                 .frame(width: 64, alignment: .trailing)
@@ -67,7 +70,7 @@ struct ProcessRowView: View {
         .contentShape(Rectangle())
         .onTapGesture(perform: onSelect)
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("\(process.name), PID \(process.pid), CPU \(ByteFormatter.formatUnclampedPercent(process.cpuPercent)), RAM \(ByteFormatter.formatBytes(process.memoryBytes))")
+        .accessibilityLabel("\(process.name), PID \(process.pid), CPU \(ByteFormatter.formatUnclampedPercent(process.cpuPercent)), \(L10n.text("Energia", en: "Energy")) \(String(format: "%.1f", process.energyImpact)), RAM \(ByteFormatter.formatBytes(process.memoryBytes))")
         .accessibilityAddTraits(isSelected ? [.isButton, .isSelected] : .isButton)
         .accessibilityAction(.default, onSelect)
         .accessibilityAction(named: "Pokaż w Finderze") {
@@ -199,6 +202,13 @@ struct ProcessRowView: View {
             .foregroundStyle(cpuColor)
     }
 
+    private var energyColumn: some View {
+        Text(String(format: "%.1f", process.energyImpact))
+            .font(ThemeTypography.rowValue)
+            .monospacedDigit()
+            .foregroundStyle(energyColor)
+    }
+
     private var memoryColumn: some View {
         Text(ByteFormatter.formatBytes(process.memoryBytes))
             .font(ThemeTypography.rowValue)
@@ -290,6 +300,20 @@ struct ProcessRowView: View {
             return ThemeColors.statusElevated
         } else {
             return ThemeColors.textPrimary
+        }
+    }
+
+    private var energyColor: Color {
+        if process.energyImpact >= 50 {
+            return ThemeColors.statusCritical
+        } else if process.energyImpact >= 20 {
+            return ThemeColors.statusElevated
+        } else if process.energyImpact >= 1 {
+            return ThemeColors.textPrimary
+        } else if process.energyImpact >= 0.05 {
+            return ThemeColors.textSecondary
+        } else {
+            return ThemeColors.textTertiary
         }
     }
 }

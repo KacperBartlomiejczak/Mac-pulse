@@ -15,12 +15,26 @@ public struct NotchExpandedView: View {
         )
     }
 
-    // 14 pt NotchShape topCornerRadius inset + 12 pt inner visual margin (ThemeSpacing.sm)
-    private let horizontalInset: CGFloat = 26
+    // 14 pt NotchShape topCornerRadius inset + 12 pt inner visual margin on hardware notch;
+    // standard 16 pt margin on floating capsule without ears.
+    private var horizontalInset: CGFloat {
+        viewModel.geometry.isFloatingCapsule ? ThemeSpacing.md : 26
+    }
 
     public var body: some View {
         VStack(spacing: ThemeSpacing.xs) {
             headerRow
+
+            if let primaryAlert = viewModel.primaryAlert {
+                NotchAlertBannerView(
+                    alert: primaryAlert,
+                    additionalCount: max(0, viewModel.activeAlerts.count - 1),
+                    isCompact: false
+                ) {
+                    viewModel.dismissAlert(primaryAlert)
+                }
+                .padding(.horizontal, horizontalInset)
+            }
 
             Grid(horizontalSpacing: ThemeSpacing.xs, verticalSpacing: ThemeSpacing.xs) {
                 GridRow {

@@ -7,6 +7,7 @@ public struct ProcessResourceSample: Sendable, Equatable {
     public let diskWriteBytes: UInt64
     public let networkInBytes: UInt64
     public let networkOutBytes: UInt64
+    public let idleWakeups: UInt64
     public let timestamp: Date
 
     public init(
@@ -16,6 +17,7 @@ public struct ProcessResourceSample: Sendable, Equatable {
         diskWriteBytes: UInt64,
         networkInBytes: UInt64,
         networkOutBytes: UInt64,
+        idleWakeups: UInt64 = 0,
         timestamp: Date
     ) {
         self.pid = pid
@@ -24,6 +26,7 @@ public struct ProcessResourceSample: Sendable, Equatable {
         self.diskWriteBytes = diskWriteBytes
         self.networkInBytes = networkInBytes
         self.networkOutBytes = networkOutBytes
+        self.idleWakeups = idleWakeups
         self.timestamp = timestamp
     }
 }

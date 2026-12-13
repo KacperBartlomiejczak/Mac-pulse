@@ -50,4 +50,8 @@ public struct ProcessApplicationGroup: Identifiable, Sendable, Equatable {
     public var totalNetworkBytesPerSecond: Double {
         totalNetworkDownloadBytesPerSecond + totalNetworkUploadBytesPerSecond
     }
+
+    public var totalEnergyImpact: Double {
+        subprocesses.reduce(mainProcess.energyImpact) { $0 + $1.energyImpact }
+    }
 }
