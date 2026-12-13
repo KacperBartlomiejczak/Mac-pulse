@@ -42,7 +42,7 @@ public struct DiskScannerView: View {
             viewModel.cancelScan()
         }
         .alert(
-            "Przenieść do Kosza?",
+            L10n.text("Przenieść do Kosza?", en: "Move to Trash?"),
             isPresented: Binding(
                 get: { viewModel.pendingTrashEntry != nil },
                 set: { isPresented in
@@ -53,16 +53,19 @@ public struct DiskScannerView: View {
             ),
             presenting: viewModel.pendingTrashEntry
         ) { _ in
-            Button("Anuluj", role: .cancel) {
+            Button(L10n.text("Anuluj", en: "Cancel"), role: .cancel) {
                 viewModel.cancelMoveToTrash()
             }
-            Button("Przenieś do Kosza", role: .destructive) {
+            Button(L10n.text("Przenieś do Kosza", en: "Move to Trash"), role: .destructive) {
                 Task {
                     await viewModel.confirmMoveToTrash()
                 }
             }
         } message: { entry in
-            Text("Element „\(entry.name)” (\(ByteFormatter.formatBytes(entry.sizeBytes))) zostanie przeniesiony do Kosza macOS. Możesz go później przywrócić z Kosza.")
+            Text(L10n.text(
+                "Element „\(entry.name)” (\(ByteFormatter.formatBytes(entry.sizeBytes))) zostanie przeniesiony do Kosza macOS. Możesz go później przywrócić z Kosza.",
+                en: "“\(entry.name)” (\(ByteFormatter.formatBytes(entry.sizeBytes))) will be moved to the macOS Trash. You can restore it later from Trash."
+            ))
         }
     }
 
@@ -250,7 +253,7 @@ public struct DiskScannerView: View {
                             .controlSize(.small)
                             .tint(ThemeColors.accentPurple)
 
-                        Text("SKANOWANIE W TOKU")
+                        Text(L10n.text("SKANOWANIE W TOKU", en: "SCANNING IN PROGRESS"))
                             .font(ThemeTypography.cardHeader)
                             .tracking(0.5)
                             .foregroundStyle(ThemeColors.textPrimary)
@@ -258,7 +261,10 @@ public struct DiskScannerView: View {
 
                     Spacer()
 
-                    Text("\(viewModel.progress.scannedFilesCount) plików • \(ByteFormatter.formatBytes(viewModel.progress.totalScannedBytes))")
+                    Text(L10n.text(
+                        "\(viewModel.progress.scannedFilesCount) plików • \(ByteFormatter.formatBytes(viewModel.progress.totalScannedBytes))",
+                        en: "\(viewModel.progress.scannedFilesCount) files • \(ByteFormatter.formatBytes(viewModel.progress.totalScannedBytes))"
+                    ))
                         .font(ThemeTypography.rowValue)
                         .monospacedDigit()
                         .foregroundStyle(ThemeColors.textPrimary)
@@ -289,23 +295,31 @@ public struct DiskScannerView: View {
     private var summaryStrip: some View {
         HStack(spacing: ThemeSpacing.md) {
             summaryCard(
-                title: viewModel.itemKind == .file ? "ZNALEZIONE PLIKI" : "ZNALEZIONE FOLDERY",
+                title: viewModel.itemKind == .file
+                    ? L10n.text("ZNALEZIONE PLIKI", en: "FOUND FILES")
+                    : L10n.text("ZNALEZIONE FOLDERY", en: "FOUND FOLDERS"),
                 value: ByteFormatter.formatBytes(viewModel.totalFilteredBytes),
-                detail: "\(viewModel.filteredItems.count) elementów spełnia próg \(viewModel.sizeThreshold.title)",
+                detail: L10n.text(
+                    "\(viewModel.filteredItems.count) elementów spełnia próg \(viewModel.sizeThreshold.title)",
+                    en: "\(viewModel.filteredItems.count) items match threshold \(viewModel.sizeThreshold.title)"
+                ),
                 accent: ThemeColors.accentPurple
             )
 
             summaryCard(
-                title: "PRZESKANOWANO",
+                title: L10n.text("PRZESKANOWANO", en: "SCANNED"),
                 value: ByteFormatter.formatBytes(viewModel.progress.totalScannedBytes),
-                detail: "\(viewModel.progress.scannedFilesCount) plików w \(viewModel.progress.scannedDirectoriesCount) folderach",
+                detail: L10n.text(
+                    "\(viewModel.progress.scannedFilesCount) plików w \(viewModel.progress.scannedDirectoriesCount) folderach",
+                    en: "\(viewModel.progress.scannedFilesCount) files in \(viewModel.progress.scannedDirectoriesCount) folders"
+                ),
                 accent: ThemeColors.accentBlue
             )
 
             summaryCard(
-                title: "NAJWIĘKSZY ELEMENT",
+                title: L10n.text("NAJWIĘKSZY ELEMENT", en: "LARGEST ITEM"),
                 value: viewModel.largestItem.map { ByteFormatter.formatBytes($0.sizeBytes) } ?? "0 B",
-                detail: viewModel.largestItem?.name ?? "Brak wyników",
+                detail: viewModel.largestItem?.name ?? L10n.text("Brak wyników", en: "No results"),
                 accent: ThemeColors.accentCyan
             )
         }
@@ -348,14 +362,17 @@ public struct DiskScannerView: View {
             Image(systemName: "lock.shield.fill")
                 .foregroundStyle(ThemeColors.statusElevated)
 
-            Text("Pominięto \(viewModel.progress.permissionDeniedCount) chronionych lokalizacji (brak uprawnień). Przyznaj Pełny dostęp do dysku, aby skanować wszystkie katalogi.")
+            Text(L10n.text(
+                "Pominięto \(viewModel.progress.permissionDeniedCount) chronionych lokalizacji (brak uprawnień). Przyznaj Pełny dostęp do dysku, aby skanować wszystkie katalogi.",
+                en: "Skipped \(viewModel.progress.permissionDeniedCount) protected locations (permission denied). Grant Full Disk Access to scan all directories."
+            ))
                 .font(ThemeTypography.caption)
                 .monospacedDigit()
                 .foregroundStyle(ThemeColors.textPrimary)
 
             Spacer()
 
-            Button("Ustawienia prywatności") {
+            Button(L10n.text("Ustawienia prywatności", en: "Privacy Settings")) {
                 viewModel.openFullDiskAccessSettings()
             }
             .buttonStyle(GamingButtonStyle(variant: .secondary))
@@ -390,8 +407,8 @@ public struct DiskScannerView: View {
                     .foregroundStyle(ThemeColors.textSecondary)
             }
             .buttonStyle(.plain)
-            .accessibilityLabel("Zamknij komunikat")
-            .help("Zamknij")
+            .accessibilityLabel(L10n.text("Zamknij komunikat", en: "Dismiss banner"))
+            .help(L10n.text("Zamknij", en: "Dismiss"))
         }
         .padding(.horizontal, ThemeSpacing.md)
         .padding(.vertical, ThemeSpacing.xs)
@@ -430,8 +447,8 @@ public struct DiskScannerView: View {
                                 .foregroundStyle(ThemeColors.textTertiary)
                         }
                         .buttonStyle(.plain)
-                        .accessibilityLabel("Wyczyść wyszukiwanie")
-                        .help("Wyczyść wyszukiwanie")
+                        .accessibilityLabel(L10n.text("Wyczyść wyszukiwanie", en: "Clear search"))
+                        .help(L10n.text("Wyczyść wyszukiwanie", en: "Clear search"))
                     }
                 }
                 .padding(.horizontal, ThemeSpacing.sm)
@@ -675,15 +692,18 @@ public struct DiskScannerView: View {
                 .foregroundStyle(viewModel.hasScanned ? ThemeColors.statusOptimal : ThemeColors.accentPurple)
 
             if viewModel.isScanning {
-                Text("Przeszukiwanie katalogu…")
+                Text(L10n.text("Przeszukiwanie katalogu…", en: "Scanning directory…"))
                     .font(ThemeTypography.rowPrimary)
                     .foregroundStyle(ThemeColors.textSecondary)
             } else if !viewModel.hasScanned {
-                Text("Gotowy do skanowania")
+                Text(L10n.text("Gotowy do skanowania", en: "Ready to Scan"))
                     .font(ThemeTypography.rowPrimary)
                     .foregroundStyle(ThemeColors.textPrimary)
 
-                Text("Wybierz katalog powyżej i kliknij „Skanuj”, aby znaleźć największe pliki oraz foldery.")
+                Text(L10n.text(
+                    "Wybierz katalog powyżej i kliknij „Skanuj”, aby znaleźć największe pliki oraz foldery.",
+                    en: "Choose a folder above and click “Scan” to find the largest files and folders."
+                ))
                     .font(ThemeTypography.caption)
                     .foregroundStyle(ThemeColors.textSecondary)
                     .multilineTextAlignment(.center)
@@ -692,17 +712,17 @@ public struct DiskScannerView: View {
                 Button {
                     viewModel.startScan()
                 } label: {
-                    Label("Rozpocznij skanowanie", systemImage: "magnifyingglass")
+                    Label(L10n.text("Rozpocznij skanowanie", en: "Start Scan"), systemImage: "magnifyingglass")
                 }
                 .buttonStyle(GamingButtonStyle(variant: .primary))
                 .padding(.top, ThemeSpacing.xs)
             } else {
-                Text("Brak elementów spełniających wybrane kryteria")
+                Text(L10n.text("Brak elementów spełniających wybrane kryteria", en: "No items match the current filters"))
                     .font(ThemeTypography.rowPrimary)
                     .foregroundStyle(ThemeColors.textSecondary)
 
                 if !viewModel.searchText.isEmpty || viewModel.selectedCategory != .all {
-                    Button("Wyczyść filtry") {
+                    Button(L10n.text("Wyczyść filtry", en: "Clear Filters")) {
                         viewModel.searchText = ""
                         viewModel.selectedCategory = .all
                     }

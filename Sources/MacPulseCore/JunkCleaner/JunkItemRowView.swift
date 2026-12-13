@@ -60,10 +60,10 @@ struct JunkItemRowView: View {
         .contentShape(Rectangle())
         .onTapGesture(perform: onToggleSelection)
         .accessibilityElement(children: .combine)
-        .accessibilityLabel("\(item.name), \(item.category.title), \(ByteFormatter.formatBytes(item.sizeBytes)), \(isSelected ? "zaznaczone" : "odznaczone")")
+        .accessibilityLabel("\(item.name), \(item.category.title), \(ByteFormatter.formatBytes(item.sizeBytes)), \(isSelected ? L10n.text("zaznaczone", en: "selected") : L10n.text("odznaczone", en: "unselected"))")
         .accessibilityAddTraits(isSelected ? [.isButton, .isSelected] : .isButton)
         .accessibilityAction(.default, onToggleSelection)
-        .accessibilityAction(named: "Pokaż w Finderze", onRevealInFinder)
+        .accessibilityAction(named: L10n.text("Pokaż w Finderze", en: "Reveal in Finder"), onRevealInFinder)
         .onHover { hovering in
             if reduceMotion {
                 isHovered = hovering
@@ -78,7 +78,9 @@ struct JunkItemRowView: View {
                 onToggleSelection()
             } label: {
                 Label(
-                    isSelected ? "Odznacz element" : "Zaznacz do czyszczenia",
+                    isSelected
+                        ? L10n.text("Odznacz element", en: "Deselect Item")
+                        : L10n.text("Zaznacz do czyszczenia", en: "Select for Cleanup"),
                     systemImage: isSelected ? "minus.circle" : "checkmark.circle"
                 )
             }
@@ -88,7 +90,7 @@ struct JunkItemRowView: View {
             Button {
                 onRevealInFinder()
             } label: {
-                Label("Pokaż w Finderze", systemImage: "folder")
+                Label(L10n.text("Pokaż w Finderze", en: "Reveal in Finder"), systemImage: "folder")
             }
         }
     }
@@ -153,7 +155,7 @@ struct JunkItemRowView: View {
                         .truncationMode(.middle)
 
                     if item.itemCount > 1 {
-                        Text("• \(item.itemCount) plików")
+                        Text(L10n.text("• \(item.itemCount) plików", en: "• \(item.itemCount) files"))
                             .font(ThemeTypography.micro)
                             .monospacedDigit()
                             .foregroundStyle(ThemeColors.textSecondary)
@@ -177,8 +179,8 @@ struct JunkItemRowView: View {
                 .frame(width: 24, height: 24)
         }
         .buttonStyle(CompactInteractiveButtonStyle())
-        .accessibilityLabel("Pokaż w Finderze")
-        .help("Pokaż w Finderze")
+        .accessibilityLabel(L10n.text("Pokaż w Finderze", en: "Reveal in Finder"))
+        .help(L10n.text("Pokaż w Finderze", en: "Reveal in Finder"))
         .opacity(isHovered || isSelected ? 1 : 0)
         .allowsHitTesting(isHovered || isSelected)
         .accessibilityHidden(!(isHovered || isSelected))

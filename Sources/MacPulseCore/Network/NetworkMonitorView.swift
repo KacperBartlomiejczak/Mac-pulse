@@ -15,11 +15,17 @@ public struct NetworkMonitorView: View {
             VStack(alignment: .leading, spacing: ThemeSpacing.lg) {
                 headerSection
 
-                wifiStatusRow
+                tabSwitcher
 
-                controlsBar
+                if viewModel.selectedTab == .liveConnections {
+                    wifiStatusRow
 
-                connectionsTableCard
+                    controlsBar
+
+                    connectionsTableCard
+                } else {
+                    NetworkUsageStatsView(viewModel: viewModel)
+                }
             }
             .padding(ThemeSpacing.xl)
         }
@@ -27,10 +33,50 @@ public struct NetworkMonitorView: View {
         .preferredColorScheme(AppearanceMode.current.preferredColorScheme)
         .onAppear {
             viewModel.startMonitoring()
+            viewModel.startUsageTracking()
         }
         .onDisappear {
             viewModel.stopMonitoring()
         }
+    }
+
+    private var tabSwitcher: some View {
+        HStack(spacing: ThemeSpacing.xxs) {
+            ForEach(NetworkViewTab.allCases) { tab in
+                let isSelected = viewModel.selectedTab == tab
+                Button {
+                    selectWithMotion {
+                        viewModel.selectedTab = tab
+                    }
+                } label: {
+                    HStack(spacing: ThemeSpacing.xs) {
+                        Image(systemName: tab == .liveConnections ? "dot.radiowaves.left.and.right" : "chart.bar.doc.horizontal")
+                            .font(.system(size: 12, weight: .semibold))
+                        Text(tab.title)
+                            .font(ThemeTypography.rowPrimary)
+                    }
+                    .foregroundStyle(isSelected ? ThemeColors.textPrimary : ThemeColors.textSecondary)
+                    .padding(.horizontal, ThemeSpacing.md)
+                    .padding(.vertical, ThemeSpacing.xs)
+                }
+                .buttonStyle(
+                    CompactInteractiveButtonStyle(
+                        isSelected: isSelected,
+                        showsIdleBackground: true,
+                        cornerRadius: ThemeSpacing.rowCornerRadius
+                    )
+                )
+            }
+        }
+        .padding(ThemeSpacing.xxs)
+        .background(
+            RoundedRectangle(cornerRadius: ThemeSpacing.controlCornerRadius, style: .continuous)
+                .fill(ThemeColors.bgElevated)
+                .overlay(
+                    RoundedRectangle(cornerRadius: ThemeSpacing.controlCornerRadius, style: .continuous)
+                        .strokeBorder(ThemeColors.borderSubtle, lineWidth: 1)
+                )
+        )
     }
 
     private var headerSection: some View {

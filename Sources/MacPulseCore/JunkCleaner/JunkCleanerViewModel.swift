@@ -39,7 +39,7 @@ public final class JunkCleanerViewModel {
     public func scanNow() async {
         isScanning = true
         statusBannerMessage = nil
-        currentScanLabel = "Przygotowanie skanowania…"
+        currentScanLabel = L10n.text("Przygotowanie skanowania…", en: "Preparing scan…")
 
         let summary = await cleanerProvider.scan { [weak self] label in
             Task { @MainActor [weak self] in
@@ -62,7 +62,10 @@ public final class JunkCleanerViewModel {
         scanTask = nil
 
         if summary.wasCancelled {
-            statusBannerMessage = "Skanowanie zostało zatrzymane. Wyświetlono dotychczas znalezione elementy."
+            statusBannerMessage = L10n.text(
+                "Skanowanie zostało zatrzymane. Wyświetlono dotychczas znalezione elementy.",
+                en: "Scan stopped. Showing items found so far."
+            )
         }
     }
 
@@ -125,11 +128,20 @@ public final class JunkCleanerViewModel {
         isCleaning = false
 
         if result.cleanedItemIDs.isEmpty && result.failedCount > 0 {
-            statusBannerMessage = "Nie udało się przenieść wybranych elementów do Kosza — sprawdź uprawnienia."
+            statusBannerMessage = L10n.text(
+                "Nie udało się przenieść wybranych elementów do Kosza — sprawdź uprawnienia.",
+                en: "Could not move selected items to Trash — check permissions."
+            )
         } else if result.failedCount > 0 {
-            statusBannerMessage = "Przeniesiono \(result.cleanedItemIDs.count) elementów (\(ByteFormatter.formatBytes(result.reclaimedBytes))) do Kosza. Pominięto \(result.failedCount) z powodu uprawnień."
+            statusBannerMessage = L10n.text(
+                "Przeniesiono \(result.cleanedItemIDs.count) elementów (\(ByteFormatter.formatBytes(result.reclaimedBytes))) do Kosza. Pominięto \(result.failedCount) z powodu uprawnień.",
+                en: "Moved \(result.cleanedItemIDs.count) items (\(ByteFormatter.formatBytes(result.reclaimedBytes))) to Trash. Skipped \(result.failedCount) due to permissions."
+            )
         } else {
-            statusBannerMessage = "Przeniesiono \(result.cleanedItemIDs.count) elementów (\(ByteFormatter.formatBytes(result.reclaimedBytes))) do Kosza macOS."
+            statusBannerMessage = L10n.text(
+                "Przeniesiono \(result.cleanedItemIDs.count) elementów (\(ByteFormatter.formatBytes(result.reclaimedBytes))) do Kosza macOS.",
+                en: "Moved \(result.cleanedItemIDs.count) items (\(ByteFormatter.formatBytes(result.reclaimedBytes))) to macOS Trash."
+            )
         }
     }
 

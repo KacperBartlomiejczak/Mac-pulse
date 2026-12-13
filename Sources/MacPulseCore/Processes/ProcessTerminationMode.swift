@@ -7,9 +7,9 @@ public enum ProcessTerminationMode: String, Sendable, Equatable {
     public var title: String {
         switch self {
         case .graceful:
-            return "Zakończ proces"
+            return L10n.text("Zakończ proces", en: "Quit Process")
         case .force:
-            return "Wymuś zakończenie"
+            return L10n.text("Wymuś zakończenie", en: "Force Quit")
         }
     }
 }

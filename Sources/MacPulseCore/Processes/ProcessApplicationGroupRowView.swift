@@ -76,8 +76,10 @@ struct ProcessApplicationGroupRowView: View {
         .accessibilityAddTraits(isGroupSelected ? [.isButton, .isSelected] : .isButton)
         .accessibilityHint(
             group.hasSubprocesses
-                ? (isExpanded ? "Kliknij, aby zwinąć podprocesy" : "Kliknij, aby rozwinąć podprocesy")
-                : "Kliknij, aby zaznaczyć aplikację"
+                ? (isExpanded
+                    ? L10n.text("Kliknij, aby zwinąć podprocesy", en: "Click to collapse subprocesses")
+                    : L10n.text("Kliknij, aby rozwinąć podprocesy", en: "Click to expand subprocesses"))
+                : L10n.text("Kliknij, aby zaznaczyć aplikację", en: "Click to select application")
         )
         .accessibilityAction(.default) {
             onSelectProcess(group.mainProcess.pid)
@@ -85,17 +87,17 @@ struct ProcessApplicationGroupRowView: View {
                 performToggle()
             }
         }
-        .accessibilityAction(named: isExpanded ? "Zwiń podprocesy" : "Rozwiń podprocesy") {
+        .accessibilityAction(named: isExpanded ? L10n.text("Zwiń podprocesy", en: "Collapse Subprocesses") : L10n.text("Rozwiń podprocesy", en: "Expand Subprocesses")) {
             if group.hasSubprocesses {
                 performToggle()
             }
         }
-        .accessibilityAction(named: "Pokaż w Finderze") {
+        .accessibilityAction(named: L10n.text("Pokaż w Finderze", en: "Reveal in Finder")) {
             if group.mainProcess.executablePath != nil {
                 onRevealInFinder(group.mainProcess)
             }
         }
-        .accessibilityAction(named: "Zakończ aplikację") {
+        .accessibilityAction(named: L10n.text("Zakończ aplikację", en: "Quit App")) {
             onTerminate(group.mainProcess, .graceful)
         }
         .onHover { hovering in
@@ -113,7 +115,9 @@ struct ProcessApplicationGroupRowView: View {
                     performToggle()
                 } label: {
                     Label(
-                        isExpanded ? "Zwiń podprocesy" : "Rozwiń podprocesy (\(group.totalProcessCount))",
+                        isExpanded
+                            ? L10n.text("Zwiń podprocesy", en: "Collapse Subprocesses")
+                            : L10n.text("Rozwiń podprocesy (\(group.totalProcessCount))", en: "Expand Subprocesses (\(group.totalProcessCount))"),
                         systemImage: isExpanded ? "chevron.up" : "chevron.down"
                     )
                 }
@@ -124,7 +128,7 @@ struct ProcessApplicationGroupRowView: View {
             Button {
                 onRevealInFinder(group.mainProcess)
             } label: {
-                Label("Pokaż w Finderze", systemImage: "folder")
+                Label(L10n.text("Pokaż w Finderze", en: "Reveal in Finder"), systemImage: "folder")
             }
             .disabled(group.mainProcess.executablePath == nil)
 
@@ -133,13 +137,13 @@ struct ProcessApplicationGroupRowView: View {
             Button(role: .destructive) {
                 onTerminate(group.mainProcess, .graceful)
             } label: {
-                Label("Zakończ aplikację", systemImage: "xmark.circle")
+                Label(L10n.text("Zakończ aplikację", en: "Quit App"), systemImage: "xmark.circle")
             }
 
             Button(role: .destructive) {
                 onTerminate(group.mainProcess, .force)
             } label: {
-                Label("Wymuś zakończenie", systemImage: "bolt.slash.circle")
+                Label(L10n.text("Wymuś zakończenie", en: "Force Quit"), systemImage: "bolt.slash.circle")
             }
         }
     }
@@ -159,7 +163,7 @@ struct ProcessApplicationGroupRowView: View {
                     process: group.mainProcess,
                     isSelected: selectedProcessID == group.mainProcess.pid,
                     isSubprocess: true,
-                    customBadgeText: "Główny",
+                    customBadgeText: L10n.text("Główny", en: "Main"),
                     onSelect: { onSelectProcess(group.mainProcess.pid) },
                     onRevealInFinder: { onRevealInFinder(group.mainProcess) },
                     onTerminate: { mode in onTerminate(group.mainProcess, mode) }
@@ -194,8 +198,12 @@ struct ProcessApplicationGroupRowView: View {
                         .frame(width: 24, height: 24)
                 }
                 .buttonStyle(CompactInteractiveButtonStyle())
-                .accessibilityLabel(isExpanded ? "Zwiń podprocesy \(group.mainProcess.name)" : "Rozwiń podprocesy \(group.mainProcess.name)")
-                .help(isExpanded ? "Zwiń podprocesy" : "Rozwiń podprocesy")
+                .accessibilityLabel(
+                    isExpanded
+                        ? L10n.text("Zwiń podprocesy \(group.mainProcess.name)", en: "Collapse subprocesses of \(group.mainProcess.name)")
+                        : L10n.text("Rozwiń podprocesy \(group.mainProcess.name)", en: "Expand subprocesses of \(group.mainProcess.name)")
+                )
+                .help(isExpanded ? L10n.text("Zwiń podprocesy", en: "Collapse Subprocesses") : L10n.text("Rozwiń podprocesy", en: "Expand Subprocesses"))
             } else {
                 Color.clear
                     .frame(width: 24, height: 24)
@@ -349,8 +357,8 @@ struct ProcessApplicationGroupRowView: View {
             }
             .buttonStyle(CompactInteractiveButtonStyle())
             .disabled(group.mainProcess.executablePath == nil)
-            .accessibilityLabel("Pokaż w Finderze")
-            .help("Pokaż w Finderze")
+            .accessibilityLabel(L10n.text("Pokaż w Finderze", en: "Reveal in Finder"))
+            .help(L10n.text("Pokaż w Finderze", en: "Reveal in Finder"))
 
             Button {
                 onTerminate(group.mainProcess, .graceful)
@@ -361,8 +369,8 @@ struct ProcessApplicationGroupRowView: View {
                     .frame(width: 24, height: 24)
             }
             .buttonStyle(CompactInteractiveButtonStyle())
-            .accessibilityLabel("Zakończ aplikację")
-            .help("Zakończ aplikację")
+            .accessibilityLabel(L10n.text("Zakończ aplikację", en: "Quit App"))
+            .help(L10n.text("Zakończ aplikację", en: "Quit App"))
         }
         .opacity(isHovered || isGroupSelected ? 1 : 0)
         .allowsHitTesting(isHovered || isGroupSelected)
@@ -406,6 +414,9 @@ struct ProcessApplicationGroupRowView: View {
     }
 
     private func subprocessCountLabel(_ count: Int) -> String {
+        if AppLanguage.current == .english {
+            return count == 1 ? "subprocess" : "subprocesses"
+        }
         if count == 1 {
             return "podproces"
         }

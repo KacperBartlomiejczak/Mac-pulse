@@ -9,9 +9,9 @@ public enum DiskScanItemKind: String, CaseIterable, Identifiable, Sendable {
     public var title: String {
         switch self {
         case .file:
-            return "Pliki"
+            return L10n.text("Pliki", en: "Files")
         case .folder:
-            return "Foldery"
+            return L10n.text("Foldery", en: "Folders")
         }
     }
 

@@ -49,6 +49,7 @@ struct MacPulseApp: App {
             .task {
                 dashboardViewModel.startMonitoring()
                 timelineViewModel.startRecording()
+                networkMonitorViewModel.startUsageTracking()
                 menuBarManager.start(
                     settings: widgetSettings,
                     dashboardViewModel: dashboardViewModel,

@@ -46,15 +46,15 @@ struct WidgetSettingsStoreTests {
         #expect(reloaded.menuBarDisplayStyle == .sparkline)
     }
 
-    @Test("Appearance mode defaults to gaming and persists across store instances")
+    @Test("Appearance mode defaults to minimalist (translucent) and persists across store instances")
     func appearanceModePersists() {
         let defaults = makeIsolatedDefaults()
         let store = WidgetSettingsStore(userDefaults: defaults)
-        #expect(store.appearanceMode == .gaming)
+        #expect(store.appearanceMode == .translucent)
 
-        store.appearanceMode = .translucent
+        store.appearanceMode = .gaming
         let reloaded = WidgetSettingsStore(userDefaults: defaults)
-        #expect(reloaded.appearanceMode == .translucent)
+        #expect(reloaded.appearanceMode == .gaming)
     }
 
     @Test("Appearance mode toggles and maps to the expected color scheme")
@@ -109,14 +109,14 @@ struct WidgetSettingsStoreTests {
         #expect(didChange.withLock { $0 } == true)
     }
 
-    @Test("App language defaults to Polish and persists across store instances")
+    @Test("App language defaults to English and persists across store instances")
     func appLanguagePersists() {
         let defaults = makeIsolatedDefaults()
         let store = WidgetSettingsStore(userDefaults: defaults)
-        #expect(store.appLanguage == .polish)
+        #expect(store.appLanguage == .english)
 
-        store.appLanguage = .english
+        store.appLanguage = .polish
         let reloaded = WidgetSettingsStore(userDefaults: defaults)
-        #expect(reloaded.appLanguage == .english)
+        #expect(reloaded.appLanguage == .polish)
     }
 }

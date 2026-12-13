@@ -346,7 +346,7 @@ public struct LiveDiskScannerService: DiskScannerProvider {
                     DiskTreemapNode(
                         id: "\(path)::__other_files__",
                         url: parentURL,
-                        name: "Pozostałe pliki (\(extraCount))",
+                        name: L10n.text("Pozostałe pliki (\(extraCount))", en: "Other files (\(extraCount))"),
                         sizeBytes: extraBytes,
                         kind: .file,
                         category: .other,

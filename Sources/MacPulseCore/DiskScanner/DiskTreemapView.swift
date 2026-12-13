@@ -53,8 +53,8 @@ struct DiskTreemapView: View {
                         .frame(width: 24, height: 24)
                 }
                 .buttonStyle(CompactInteractiveButtonStyle(showsIdleBackground: true))
-                .accessibilityLabel("Wróć do folderu nadrzędnego")
-                .help("Wróć poziom wyżej")
+                .accessibilityLabel(L10n.text("Wróć do folderu nadrzędnego", en: "Go to parent folder"))
+                .help(L10n.text("Wróć poziom wyżej", en: "Go up one level"))
             }
 
             ScrollView(.horizontal, showsIndicators: false) {
@@ -204,7 +204,7 @@ struct DiskTreemapView: View {
                             .foregroundStyle(ThemeColors.textSecondary)
 
                         if node.kind == .folder {
-                            Text("• \(node.itemCount) plików")
+                            Text(L10n.text("• \(node.itemCount) plików", en: "• \(node.itemCount) files"))
                                 .font(ThemeTypography.micro)
                                 .monospacedDigit()
                                 .foregroundStyle(ThemeColors.textTertiary)
@@ -236,7 +236,7 @@ struct DiskTreemapView: View {
                     if !node.isAggregatedOther {
                         actionIconButton(
                             systemImage: "eye",
-                            helpText: "Szybki podgląd (Quick Look)",
+                            helpText: L10n.text("Szybki podgląd (Quick Look)", en: "Quick Look"),
                             tint: ThemeColors.textSecondary
                         ) {
                             viewModel.quickLook(node: node)
@@ -244,7 +244,7 @@ struct DiskTreemapView: View {
 
                         actionIconButton(
                             systemImage: "folder",
-                            helpText: "Pokaż w Finderze",
+                            helpText: L10n.text("Pokaż w Finderze", en: "Reveal in Finder"),
                             tint: ThemeColors.textSecondary
                         ) {
                             viewModel.revealInFinder(node: node)
@@ -252,7 +252,7 @@ struct DiskTreemapView: View {
 
                         actionIconButton(
                             systemImage: "trash",
-                            helpText: "Przenieś do Kosza",
+                            helpText: L10n.text("Przenieś do Kosza", en: "Move to Trash"),
                             tint: ThemeColors.statusCritical
                         ) {
                             viewModel.requestMoveToTrash(node: node)
@@ -303,15 +303,18 @@ struct DiskTreemapView: View {
                 .foregroundStyle(ThemeColors.accentPurple)
 
             if viewModel.isScanning {
-                Text("Budowanie mapy zajętości dysku…")
+                Text(L10n.text("Budowanie mapy zajętości dysku…", en: "Building disk usage map…"))
                     .font(ThemeTypography.rowPrimary)
                     .foregroundStyle(ThemeColors.textSecondary)
             } else if !viewModel.hasScanned {
-                Text("Mapa dysku gotowa do wygenerowania")
+                Text(L10n.text("Mapa dysku gotowa do wygenerowania", en: "Disk map ready to generate"))
                     .font(ThemeTypography.rowPrimary)
                     .foregroundStyle(ThemeColors.textPrimary)
 
-                Text("Wybierz katalog powyżej i kliknij „Skanuj”, aby zobaczyć wizualną mapę zajętości.")
+                Text(L10n.text(
+                    "Wybierz katalog powyżej i kliknij „Skanuj”, aby zobaczyć wizualną mapę zajętości.",
+                    en: "Choose a folder above and click “Scan” to view the visual disk map."
+                ))
                     .font(ThemeTypography.caption)
                     .foregroundStyle(ThemeColors.textSecondary)
                     .multilineTextAlignment(.center)
@@ -320,17 +323,17 @@ struct DiskTreemapView: View {
                 Button {
                     viewModel.startScan()
                 } label: {
-                    Label("Rozpocznij skanowanie", systemImage: "magnifyingglass")
+                    Label(L10n.text("Rozpocznij skanowanie", en: "Start Scan"), systemImage: "magnifyingglass")
                 }
                 .buttonStyle(GamingButtonStyle(variant: .primary))
                 .padding(.top, ThemeSpacing.xs)
             } else {
-                Text("Brak elementów w tym widoku mapy")
+                Text(L10n.text("Brak elementów w tym widoku mapy", en: "No items in this map view"))
                     .font(ThemeTypography.rowPrimary)
                     .foregroundStyle(ThemeColors.textSecondary)
 
                 if !viewModel.searchText.isEmpty {
-                    Button("Wyczyść wyszukiwanie") {
+                    Button(L10n.text("Wyczyść wyszukiwanie", en: "Clear Search")) {
                         viewModel.searchText = ""
                     }
                     .buttonStyle(GamingButtonStyle(variant: .secondary))

@@ -95,14 +95,20 @@ public final class ProcessesViewModel {
         )
 
         if succeeded {
-            statusBannerMessage = "Wysłano polecenie zakończenia dla „\(request.process.name)” (PID \(request.process.pid))."
+            statusBannerMessage = L10n.text(
+                "Wysłano polecenie zakończenia dla „\(request.process.name)” (PID \(request.process.pid)).",
+                en: "Sent termination request to “\(request.process.name)” (PID \(request.process.pid))."
+            )
             processes.removeAll { $0.pid == request.process.pid }
             expandedApplicationIDs.remove(request.process.pid)
             if selectedProcessID == request.process.pid {
                 selectedProcessID = nil
             }
         } else {
-            statusBannerMessage = "Nie udało się zakończyć „\(request.process.name)” — brak uprawnień lub proces już nie działa."
+            statusBannerMessage = L10n.text(
+                "Nie udało się zakończyć „\(request.process.name)” — brak uprawnień lub proces już nie działa.",
+                en: "Could not terminate “\(request.process.name)” — missing permissions or process already exited."
+            )
         }
     }
 
@@ -112,7 +118,10 @@ public final class ProcessesViewModel {
 
     public func revealInFinder(process: ProcessEntry) {
         guard let path = process.executablePath, !path.isEmpty else {
-            statusBannerMessage = "Brak ścieżki pliku dla procesu „\(process.name)”."
+            statusBannerMessage = L10n.text(
+                "Brak ścieżki pliku dla procesu „\(process.name)”.",
+                en: "No executable path available for “\(process.name)”."
+            )
             return
         }
         let url = URL(fileURLWithPath: path)

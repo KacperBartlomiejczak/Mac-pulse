@@ -206,7 +206,8 @@ struct DiskScannerViewModelTests {
         #expect(provider.trashedURLs == [target.url])
         #expect(viewModel.files.count == 2)
         #expect(viewModel.reclaimedBytesSession == target.sizeBytes)
-        #expect(viewModel.statusBannerMessage?.contains("Kosza") == true)
+        let message = viewModel.statusBannerMessage ?? ""
+        #expect(message.contains("Kosza") || message.contains("Trash"))
     }
 
     @Test("Shows error banner and preserves entry when moveToTrash fails")
@@ -222,7 +223,8 @@ struct DiskScannerViewModelTests {
 
         #expect(viewModel.files.count == 3)
         #expect(viewModel.reclaimedBytesSession == 0)
-        #expect(viewModel.statusBannerMessage?.contains("Nie udało się") == true)
+        let message = viewModel.statusBannerMessage ?? ""
+        #expect(message.contains("Nie udało się") || message.contains("Could not move"))
     }
 
     @Test("Navigates treemap hierarchy with breadcrumbs and updates tree after moving item to Trash")

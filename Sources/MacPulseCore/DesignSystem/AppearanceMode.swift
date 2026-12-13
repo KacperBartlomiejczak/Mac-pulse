@@ -16,7 +16,7 @@ public enum AppearanceMode: String, CaseIterable, Identifiable, Sendable {
 
     /// Aktualny tryb zapisany w `UserDefaults.standard` (bezpieczne z dowolnego wątku).
     public static var current: AppearanceMode {
-        UserDefaults.standard.string(forKey: defaultsKey).flatMap(AppearanceMode.init(rawValue:)) ?? .gaming
+        UserDefaults.standard.string(forKey: defaultsKey).flatMap(AppearanceMode.init(rawValue:)) ?? .translucent
     }
 
     public var isTranslucent: Bool {

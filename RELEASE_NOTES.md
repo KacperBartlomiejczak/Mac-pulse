@@ -1,16 +1,15 @@
-## Co nowego w MacPulse v1.1.0
+## What's New in MacPulse v1.2.0
 
-### Czujniki temperatur, wentylatory (RPM), Memory Pressure i Energy Impact per-app
-- **Czujniki SMC i chłodzenie:** Natywny odczyt temperatur (CPU, GPU, SSD/NAND, Bateria, Obudowa) oraz obrotów wentylatorów (RPM, zakres min–max, % prędkości) bez uprawnień root (IOKit `AppleSMC`) + nowa karta **Czujniki temperatur i wentylatory** na Dashboardzie (z obsługą MacBooków z chłodzeniem pasywnym).
-- **Unified Memory Pressure:** Odczyt natywnej presji pamięci macOS (`kern.memorystatus_vm_pressure_level`) z kolorowym wskaźnikiem na karcie struktury RAM.
-- **Energy Impact per-app:** Obliczanie zużycia energii na proces i grupę aplikacji (CPU + package idle wakeups + dysk I/O + sieć z `rusage_info_v4`), nowa sortowalna kolumna **Energia** oraz karta **Najwyższa energia** w Monitorze Procesów.
+### Daily & Monthly Per-App Data Usage
+- Added a **Data Usage** tab inside **Network & Connections** showing per-app **Download (`↓`)**, **Upload (`↑`)**, **Total transfer**, and share percentage.
+- Switch between **Today** and **This Month** views (great for tethering / metered connections), search by app name, sample on demand, or reset history safely with confirmation.
+- Lightweight background sampling (every 15 seconds) persists daily buckets locally for up to 90 days without bloating CPU or battery usage.
 
-### Inteligentny Dynamic Island (Notch UI) z alertami i poprawką Menu Bar
-- **Samoczynne alerty w Notchu:** Powiadomienia przy CPU > 90% przez 15 s, niskim miejscu na dysku, baterii ≤ 15% oraz zawieszonych aplikacjach (*Not Responding*), z trybem pływającej kapsuły dla monitorów bez notcha.
-- **Zwarty pasek Menu Bar:** Wszystkie włączone wskaźniki (CPU, RAM, Dysk, Sieć) renderowane w jednym kompaktowym slocie z równym spacingiem (`8 pt`), z mikro-wykresami (*sparklines*) i szybkim popoverem — ikony nie rozpychają się już pod Dynamic Island, a systemowe ikony nie wcinają się między metryki MacPulse.
-- **Węższy kompaktowy Notch:** Zacieśnione uszy notcha dające dodatkowy luz dla ikon paska menu.
+### English & Minimalist Defaults + Full Localization
+- **English** is now the default language for fresh installations (Polish remains available in Settings).
+- **Minimalist** translucent macOS glass is now the default appearance mode (Minimalist Light and Gaming Dark remain available in Settings).
+- Completed missing English translations across **Disk Scanner**, **Visual Treemap**, **Junk Cleaner**, **Processes**, and status banners/tooltips.
 
-### Oś czasu, Monitor Sieci i In-App Updater
-- **Oś czasu („Co zjadło zasoby?”):** Bufor kołowy 1h / 24h z wykrywaniem skoków obciążenia i przypisaniem winnych procesów.
-- **Aktywne połączenia sieciowe i Wi-Fi:** Podgląd hostów/portów per proces (`lsof`) oraz status Wi-Fi (RSSI, prędkość linku, lokalne/publiczne IP).
-- **Wbudowane aktualizacje z GitHub Releases:** Automatyczne sprawdzanie nowych wersji, pobieranie `.dmg` z paskiem postępu i otwieranie instalatora jednym kliknięciem.
+### Documentation & Polish
+- Rewrote `README.md` in English with complete feature documentation, installation instructions, build steps, and project structure.
+- Verified with **105 passing Swift Testing unit tests** across 30 suites.

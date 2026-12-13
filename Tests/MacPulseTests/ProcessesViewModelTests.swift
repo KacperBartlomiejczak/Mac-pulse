@@ -161,7 +161,8 @@ struct ProcessesViewModelTests {
         await viewModel.confirmTermination()
 
         #expect(viewModel.processes.contains(where: { $0.pid == target.pid }) == true)
-        #expect(viewModel.statusBannerMessage?.contains("Nie udało się") == true)
+        let message = viewModel.statusBannerMessage ?? ""
+        #expect(message.contains("Nie udało się") || message.contains("Could not terminate"))
     }
 
     @Test("Toggles running applications mode and manages expandable subprocess groups")

@@ -27,7 +27,7 @@ Lista rekomendowanych funkcji do rozbudowy aplikacji (poza bazowym zakresem z [`
 - [x] **Podgląd aktywnych połączeń sieciowych procesu**
   - Domeny/IP i porty, z którymi łączy się dany proces.
   - Status Wi-Fi (siła sygnału RSSI, prędkość linku, lokalne/publiczne IP).
-- [ ] **Statystyki dzienne/miesięczne transferu**
+- [x] **Statystyki dzienne/miesięczne transferu**
   - Podsumowanie zużycia GB per-app (przydatne przy tetheringu).
 - [ ] **Menedżer autostartu (Login Items & LaunchAgents)**
   - Lista aplikacji i agentów uruchamianych przy starcie systemu z możliwością ich wyłączenia.

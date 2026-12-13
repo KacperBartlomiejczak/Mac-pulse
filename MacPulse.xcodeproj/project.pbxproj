@@ -128,6 +128,12 @@
 		C40100000000000000000005 /* MemoryPressureLevel.swift in Sources */ = {isa = PBXBuildFile; fileRef = C40200000000000000000005 /* MemoryPressureLevel.swift */; };
 		C40100000000000000000006 /* SMCSensorDecoder.swift in Sources */ = {isa = PBXBuildFile; fileRef = C40200000000000000000006 /* SMCSensorDecoder.swift */; };
 		C40100000000000000000007 /* SMCHardwareSensorReader.swift in Sources */ = {isa = PBXBuildFile; fileRef = C40200000000000000000007 /* SMCHardwareSensorReader.swift */; };
+		C50100000000000000000001 /* NetworkUsagePeriod.swift in Sources */ = {isa = PBXBuildFile; fileRef = C50200000000000000000001 /* NetworkUsagePeriod.swift */; };
+		C50100000000000000000002 /* NetworkViewTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = C50200000000000000000002 /* NetworkViewTab.swift */; };
+		C50100000000000000000003 /* NetworkUsageRecord.swift in Sources */ = {isa = PBXBuildFile; fileRef = C50200000000000000000003 /* NetworkUsageRecord.swift */; };
+		C50100000000000000000004 /* NetworkUsageAggregator.swift in Sources */ = {isa = PBXBuildFile; fileRef = C50200000000000000000004 /* NetworkUsageAggregator.swift */; };
+		C50100000000000000000005 /* NetworkUsageStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = C50200000000000000000005 /* NetworkUsageStore.swift */; };
+		C50100000000000000000006 /* NetworkUsageStatsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C50200000000000000000006 /* NetworkUsageStatsView.swift */; };
 		D5A15EDA0F9050DE6CC0F2B8 /* NotchDisplayMode.swift in Sources */ = {isa = PBXBuildFile; fileRef = AF22CD8D2425A10CEB9B3C3C /* NotchDisplayMode.swift */; };
 		AE21369E49BBE53956387E98 /* NotchCompactView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 0F29FA7DF4E263BB02AC6745 /* NotchCompactView.swift */; };
 		979A39652E21F0E17D21BF43 /* NotchExpandedView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9F36C84F644E620B8482D538 /* NotchExpandedView.swift */; };
@@ -337,6 +343,12 @@
 		C40200000000000000000005 /* MemoryPressureLevel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "MemoryPressureLevel.swift"; path = "Sources/MacPulseCore/Models/MemoryPressureLevel.swift"; sourceTree = SOURCE_ROOT; };
 		C40200000000000000000006 /* SMCSensorDecoder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SMCSensorDecoder.swift"; path = "Sources/MacPulseCore/Services/SMCSensorDecoder.swift"; sourceTree = SOURCE_ROOT; };
 		C40200000000000000000007 /* SMCHardwareSensorReader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "SMCHardwareSensorReader.swift"; path = "Sources/MacPulseCore/Services/SMCHardwareSensorReader.swift"; sourceTree = SOURCE_ROOT; };
+		C50200000000000000000001 /* NetworkUsagePeriod.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "NetworkUsagePeriod.swift"; path = "Sources/MacPulseCore/Network/NetworkUsagePeriod.swift"; sourceTree = SOURCE_ROOT; };
+		C50200000000000000000002 /* NetworkViewTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "NetworkViewTab.swift"; path = "Sources/MacPulseCore/Network/NetworkViewTab.swift"; sourceTree = SOURCE_ROOT; };
+		C50200000000000000000003 /* NetworkUsageRecord.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "NetworkUsageRecord.swift"; path = "Sources/MacPulseCore/Network/NetworkUsageRecord.swift"; sourceTree = SOURCE_ROOT; };
+		C50200000000000000000004 /* NetworkUsageAggregator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "NetworkUsageAggregator.swift"; path = "Sources/MacPulseCore/Network/NetworkUsageAggregator.swift"; sourceTree = SOURCE_ROOT; };
+		C50200000000000000000005 /* NetworkUsageStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "NetworkUsageStore.swift"; path = "Sources/MacPulseCore/Network/NetworkUsageStore.swift"; sourceTree = SOURCE_ROOT; };
+		C50200000000000000000006 /* NetworkUsageStatsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "NetworkUsageStatsView.swift"; path = "Sources/MacPulseCore/Network/NetworkUsageStatsView.swift"; sourceTree = SOURCE_ROOT; };
 		AF22CD8D2425A10CEB9B3C3C /* NotchDisplayMode.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "NotchDisplayMode.swift"; path = "Sources/MacPulseCore/Models/NotchDisplayMode.swift"; sourceTree = SOURCE_ROOT; };
 		0F29FA7DF4E263BB02AC6745 /* NotchCompactView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "NotchCompactView.swift"; path = "Sources/MacPulseCore/Notch/NotchCompactView.swift"; sourceTree = SOURCE_ROOT; };
 		9F36C84F644E620B8482D538 /* NotchExpandedView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "NotchExpandedView.swift"; path = "Sources/MacPulseCore/Notch/NotchExpandedView.swift"; sourceTree = SOURCE_ROOT; };
@@ -523,6 +535,12 @@
 				C40200000000000000000005 /* MemoryPressureLevel.swift */,
 				C40200000000000000000006 /* SMCSensorDecoder.swift */,
 				C40200000000000000000007 /* SMCHardwareSensorReader.swift */,
+				C50200000000000000000001 /* NetworkUsagePeriod.swift */,
+				C50200000000000000000002 /* NetworkViewTab.swift */,
+				C50200000000000000000003 /* NetworkUsageRecord.swift */,
+				C50200000000000000000004 /* NetworkUsageAggregator.swift */,
+				C50200000000000000000005 /* NetworkUsageStore.swift */,
+				C50200000000000000000006 /* NetworkUsageStatsView.swift */,
 				E21F70017790492123AFAD97 /* CompactInteractiveButtonStyle.swift */,
 				58BB9B5E6AD88905C9DCF356 /* DiskScanViewMode.swift */,
 				E72DBF3606EEA9F45169569E /* DiskTreemapNode.swift */,
@@ -888,6 +906,12 @@
 				C40100000000000000000005 /* MemoryPressureLevel.swift in Sources */,
 				C40100000000000000000006 /* SMCSensorDecoder.swift in Sources */,
 				C40100000000000000000007 /* SMCHardwareSensorReader.swift in Sources */,
+				C50100000000000000000001 /* NetworkUsagePeriod.swift in Sources */,
+				C50100000000000000000002 /* NetworkViewTab.swift in Sources */,
+				C50100000000000000000003 /* NetworkUsageRecord.swift in Sources */,
+				C50100000000000000000004 /* NetworkUsageAggregator.swift in Sources */,
+				C50100000000000000000005 /* NetworkUsageStore.swift in Sources */,
+				C50100000000000000000006 /* NetworkUsageStatsView.swift in Sources */,
 				973697DA52594E71DB3B14A2 /* CompactInteractiveButtonStyle.swift in Sources */,
 				71823AA9F59823565912C796 /* DiskScanViewMode.swift in Sources */,
 				3DFFBDA5844E6A8B5D68DFBA /* DiskTreemapNode.swift in Sources */,

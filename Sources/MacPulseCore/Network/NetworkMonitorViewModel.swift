@@ -11,21 +11,42 @@ public final class NetworkMonitorViewModel {
     public private(set) var isLoading = false
     public private(set) var isFetchingPublicIP = false
     public private(set) var lastUpdated: Date?
+    public private(set) var usageSummary: NetworkUsageSummary = .empty(for: .today)
+    public private(set) var isTrackingUsage = false
+    public private(set) var lastUsageSampledAt: Date?
 
+    public var selectedTab: NetworkViewTab = .liveConnections
+    public var selectedUsagePeriod: NetworkUsagePeriod = .today {
+        didSet {
+            refreshUsageSummary()
+        }
+    }
+    public var usageSearchQuery: String = ""
     public var searchQuery: String = ""
     public var selectedFilter: NetworkConnectionFilter = .all
 
     private let provider: any NetworkMonitorProviding
+    private let usageStore: NetworkUsageStore
     private let refreshInterval: Duration
+    private let usageRefreshInterval: Duration
     private var monitoringTask: Task<Void, Never>?
+    private var usageTrackingTask: Task<Void, Never>?
+    private var usageAggregator: NetworkUsageAggregator
     private var cachedPublicIP: String?
 
     public init(
         provider: any NetworkMonitorProviding = LiveNetworkMonitorService(),
-        refreshInterval: Duration = .seconds(3)
+        usageStore: NetworkUsageStore = NetworkUsageStore(),
+        refreshInterval: Duration = .seconds(3),
+        usageRefreshInterval: Duration = .seconds(15)
     ) {
         self.provider = provider
+        self.usageStore = usageStore
         self.refreshInterval = refreshInterval
+        self.usageRefreshInterval = usageRefreshInterval
+        let loaded = usageStore.loadBuckets()
+        self.usageAggregator = NetworkUsageAggregator(buckets: loaded)
+        self.usageSummary = self.usageAggregator.summary(for: .today)
     }
 
     public var filteredConnections: [NetworkConnectionEntry] {
@@ -62,6 +83,60 @@ public final class NetworkMonitorViewModel {
 
     public var uniqueProcessCount: Int {
         Set(connections.map(\.pid)).count
+    }
+
+    public var filteredUsageApps: [AppNetworkUsageRecord] {
+        let query = usageSearchQuery.trimmingCharacters(in: .whitespacesAndNewlines).lowercased()
+        guard !query.isEmpty else { return usageSummary.apps }
+        return usageSummary.apps.filter { record in
+            if record.appName.lowercased().contains(query) { return true }
+            if let path = record.appPath?.lowercased(), path.contains(query) { return true }
+            return false
+        }
+    }
+
+    public func startUsageTracking() {
+        guard usageTrackingTask == nil else { return }
+        isTrackingUsage = true
+        usageTrackingTask = Task { [weak self] in
+            guard let self else { return }
+            while !Task.isCancelled {
+                await self.sampleNetworkUsageOnce()
+                do {
+                    try await Task.sleep(for: self.usageRefreshInterval)
+                } catch {
+                    break
+                }
+            }
+            self.isTrackingUsage = false
+            self.usageTrackingTask = nil
+        }
+    }
+
+    public func stopUsageTracking() {
+        usageTrackingTask?.cancel()
+        usageTrackingTask = nil
+        isTrackingUsage = false
+    }
+
+    public func sampleNetworkUsageOnce(at date: Date = Date()) async {
+        let samples = await provider.collectProcessNetworkSamples()
+        let recorded = usageAggregator.ingest(samples: samples, at: date)
+        lastUsageSampledAt = date
+        if recorded {
+            usageStore.saveBuckets(usageAggregator.buckets)
+        }
+        refreshUsageSummary(at: date)
+    }
+
+    public func resetUsageHistory() {
+        usageAggregator.resetAll()
+        usageStore.clear()
+        refreshUsageSummary()
+    }
+
+    public func refreshUsageSummary(at date: Date = Date()) {
+        usageSummary = usageAggregator.summary(for: selectedUsagePeriod, at: date)
     }
 
     public func startMonitoring() {

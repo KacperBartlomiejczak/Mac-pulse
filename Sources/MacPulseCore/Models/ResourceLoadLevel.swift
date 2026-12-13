@@ -19,11 +19,11 @@ public enum ResourceLoadLevel: String, Sendable, Equatable {
     public var label: String {
         switch self {
         case .optimal:
-            return "Optymalne"
+            return L10n.text("Optymalne", en: "Optimal")
         case .elevated:
-            return "Podwyższone"
+            return L10n.text("Podwyższone", en: "Elevated")
         case .critical:
-            return "Krytyczne"
+            return L10n.text("Krytyczne", en: "Critical")
         }
     }
 

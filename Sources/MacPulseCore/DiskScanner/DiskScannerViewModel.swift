@@ -47,8 +47,8 @@ public final class DiskScannerViewModel {
 
     public func chooseDirectory() {
         let panel = NSOpenPanel()
-        panel.title = "Wybierz katalog do przeskanowania"
-        panel.prompt = "Skanuj ten katalog"
+        panel.title = L10n.text("Wybierz katalog do przeskanowania", en: "Choose folder to scan")
+        panel.prompt = L10n.text("Skanuj ten katalog", en: "Scan This Folder")
         panel.canChooseFiles = false
         panel.canChooseDirectories = true
         panel.allowsMultipleSelection = false
@@ -99,7 +99,10 @@ public final class DiskScannerViewModel {
         scanTask = nil
 
         if result.wasCancelled {
-            statusBannerMessage = "Skanowanie zostało zatrzymane. Wyświetlono dotychczas znalezione wyniki."
+            statusBannerMessage = L10n.text(
+                "Skanowanie zostało zatrzymane. Wyświetlono dotychczas znalezione wyniki.",
+                en: "Scan stopped. Showing results found so far."
+            )
         }
     }
 
@@ -153,9 +156,15 @@ public final class DiskScannerViewModel {
                 selectedTreemapNodeID = nil
             }
             reclaimedBytesSession &+= entry.sizeBytes
-            statusBannerMessage = "Przeniesiono „\(entry.name)” (\(ByteFormatter.formatBytes(entry.sizeBytes))) do Kosza."
+            statusBannerMessage = L10n.text(
+                "Przeniesiono „\(entry.name)” (\(ByteFormatter.formatBytes(entry.sizeBytes))) do Kosza.",
+                en: "Moved “\(entry.name)” (\(ByteFormatter.formatBytes(entry.sizeBytes))) to Trash."
+            )
         } catch {
-            statusBannerMessage = "Nie udało się przenieść „\(entry.name)” do Kosza — sprawdź uprawnienia do pliku."
+            statusBannerMessage = L10n.text(
+                "Nie udało się przenieść „\(entry.name)” do Kosza — sprawdź uprawnienia do pliku.",
+                en: "Could not move “\(entry.name)” to Trash — check file permissions."
+            )
         }
     }
 

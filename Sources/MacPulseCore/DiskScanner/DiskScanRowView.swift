@@ -71,17 +71,17 @@ public struct DiskScanRowView: View {
             }
         }
         .contextMenu {
-            Button("Podgląd (Quick Look)", systemImage: "eye") {
+            Button(L10n.text("Podgląd (Quick Look)", en: "Quick Look"), systemImage: "eye") {
                 onQuickLook()
             }
 
-            Button("Pokaż w Finderze", systemImage: "folder") {
+            Button(L10n.text("Pokaż w Finderze", en: "Reveal in Finder"), systemImage: "folder") {
                 onRevealInFinder()
             }
 
             Divider()
 
-            Button("Przenieś do Kosza…", systemImage: "trash", role: .destructive) {
+            Button(L10n.text("Przenieś do Kosza…", en: "Move to Trash…"), systemImage: "trash", role: .destructive) {
                 onMoveToTrash()
             }
         }
@@ -118,7 +118,7 @@ public struct DiskScanRowView: View {
     @ViewBuilder
     private var badgeView: some View {
         if entry.kind == .folder, let count = entry.itemCount {
-            Text("\(count) plików")
+            Text(L10n.text("\(count) plików", en: "\(count) files"))
                 .font(ThemeTypography.micro)
                 .monospacedDigit()
                 .foregroundStyle(ThemeColors.textSecondary)
@@ -182,8 +182,8 @@ public struct DiskScanRowView: View {
                     )
             }
             .buttonStyle(.plain)
-            .accessibilityLabel("Podgląd Quick Look dla \(entry.name)")
-            .help("Podgląd (Quick Look)")
+            .accessibilityLabel(L10n.text("Podgląd Quick Look dla \(entry.name)", en: "Quick Look preview for \(entry.name)"))
+            .help(L10n.text("Podgląd (Quick Look)", en: "Quick Look"))
 
             Button {
                 onRevealInFinder()
@@ -198,8 +198,8 @@ public struct DiskScanRowView: View {
                     )
             }
             .buttonStyle(.plain)
-            .accessibilityLabel("Pokaż \(entry.name) w Finderze")
-            .help("Pokaż w Finderze")
+            .accessibilityLabel(L10n.text("Pokaż \(entry.name) w Finderze", en: "Reveal \(entry.name) in Finder"))
+            .help(L10n.text("Pokaż w Finderze", en: "Reveal in Finder"))
 
             Button {
                 onMoveToTrash()
@@ -214,8 +214,8 @@ public struct DiskScanRowView: View {
                     )
             }
             .buttonStyle(.plain)
-            .accessibilityLabel("Przenieś \(entry.name) do Kosza")
-            .help("Przenieś do Kosza")
+            .accessibilityLabel(L10n.text("Przenieś \(entry.name) do Kosza", en: "Move \(entry.name) to Trash"))
+            .help(L10n.text("Przenieś do Kosza", en: "Move to Trash"))
         }
         .opacity(isHovered || isSelected ? 1 : 0.72)
     }

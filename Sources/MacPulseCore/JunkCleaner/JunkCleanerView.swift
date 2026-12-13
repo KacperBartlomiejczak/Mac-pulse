@@ -113,7 +113,7 @@ public struct JunkCleanerView: View {
                         .controlSize(.small)
                         .tint(ThemeColors.accentPurple)
 
-                    Text("SKANOWANIE PAMIĘCI PODRĘCZNEJ")
+                    Text(L10n.text("SKANOWANIE PAMIĘCI PODRĘCZNEJ", en: "SCANNING CACHES"))
                         .font(ThemeTypography.cardHeader)
                         .tracking(0.5)
                         .foregroundStyle(ThemeColors.textPrimary)
@@ -302,14 +302,17 @@ public struct JunkCleanerView: View {
             Image(systemName: "lock.shield.fill")
                 .foregroundStyle(ThemeColors.statusElevated)
 
-            Text("Pominięto \(viewModel.permissionDeniedCount) chronionych lokalizacji. Przyznaj Pełny dostęp do dysku, aby sprawdzić wszystkie katalogi.")
+            Text(L10n.text(
+                "Pominięto \(viewModel.permissionDeniedCount) chronionych lokalizacji. Przyznaj Pełny dostęp do dysku, aby sprawdzić wszystkie katalogi.",
+                en: "Skipped \(viewModel.permissionDeniedCount) protected locations. Grant Full Disk Access to scan all directories."
+            ))
                 .font(ThemeTypography.caption)
                 .monospacedDigit()
                 .foregroundStyle(ThemeColors.textPrimary)
 
             Spacer()
 
-            Button("Ustawienia prywatności") {
+            Button(L10n.text("Ustawienia prywatności", en: "Privacy Settings")) {
                 viewModel.openFullDiskAccessSettings()
             }
             .buttonStyle(GamingButtonStyle(variant: .secondary))
@@ -345,8 +348,8 @@ public struct JunkCleanerView: View {
                     .frame(width: 24, height: 24)
             }
             .buttonStyle(CompactInteractiveButtonStyle())
-            .accessibilityLabel("Zamknij komunikat")
-            .help("Zamknij")
+            .accessibilityLabel(L10n.text("Zamknij komunikat", en: "Dismiss banner"))
+            .help(L10n.text("Zamknij", en: "Dismiss"))
         }
         .padding(.horizontal, ThemeSpacing.md)
         .padding(.vertical, ThemeSpacing.xs)
@@ -385,8 +388,8 @@ public struct JunkCleanerView: View {
                             .frame(width: 20, height: 20)
                     }
                     .buttonStyle(CompactInteractiveButtonStyle())
-                    .accessibilityLabel("Wyczyść wyszukiwanie")
-                    .help("Wyczyść wyszukiwanie")
+                    .accessibilityLabel(L10n.text("Wyczyść wyszukiwanie", en: "Clear search"))
+                    .help(L10n.text("Wyczyść wyszukiwanie", en: "Clear search"))
                 }
             }
             .padding(.horizontal, ThemeSpacing.sm)
@@ -525,15 +528,18 @@ public struct JunkCleanerView: View {
                 .foregroundStyle(viewModel.hasScanned ? ThemeColors.statusOptimal : ThemeColors.accentPurple)
 
             if viewModel.isScanning {
-                Text("Analizowanie katalogów cache i logów…")
+                Text(L10n.text("Analizowanie katalogów cache i logów…", en: "Analyzing cache and log directories…"))
                     .font(ThemeTypography.rowPrimary)
                     .foregroundStyle(ThemeColors.textSecondary)
             } else if !viewModel.hasScanned {
-                Text("Gotowy do bezpiecznego skanowania")
+                Text(L10n.text("Gotowy do bezpiecznego skanowania", en: "Ready for Safe Scan"))
                     .font(ThemeTypography.rowPrimary)
                     .foregroundStyle(ThemeColors.textPrimary)
 
-                Text("Sprawdzimy cache aplikacji, logi, Xcode DerivedData, Homebrew/npm oraz stare instalatory. Wszystkie usuwane pliki trafią bezpiecznie do Kosza.")
+                Text(L10n.text(
+                    "Sprawdzimy cache aplikacji, logi, Xcode DerivedData, Homebrew/npm oraz stare instalatory. Wszystkie usuwane pliki trafią bezpiecznie do Kosza.",
+                    en: "We will check app caches, logs, Xcode DerivedData, Homebrew/npm, and old installers. All removed files are safely moved to Trash."
+                ))
                     .font(ThemeTypography.caption)
                     .foregroundStyle(ThemeColors.textSecondary)
                     .multilineTextAlignment(.center)
@@ -542,17 +548,17 @@ public struct JunkCleanerView: View {
                 Button {
                     viewModel.startScan()
                 } label: {
-                    Label("Skanuj śmieci", systemImage: "sparkles")
+                    Label(L10n.text("Skanuj śmieci", en: "Scan Junk"), systemImage: "sparkles")
                 }
                 .buttonStyle(GamingButtonStyle(variant: .primary))
                 .padding(.top, ThemeSpacing.xs)
             } else {
-                Text("Brak elementów w tej kategorii")
+                Text(L10n.text("Brak elementów w tej kategorii", en: "No items in this category"))
                     .font(ThemeTypography.rowPrimary)
                     .foregroundStyle(ThemeColors.textSecondary)
 
                 if viewModel.selectedCategoryFilter != nil || !viewModel.searchText.isEmpty {
-                    Button("Pokaż wszystkie kategorie") {
+                    Button(L10n.text("Pokaż wszystkie kategorie", en: "Show All Categories")) {
                         viewModel.selectedCategoryFilter = nil
                         viewModel.searchText = ""
                     }

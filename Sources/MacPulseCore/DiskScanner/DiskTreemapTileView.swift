@@ -117,7 +117,7 @@ struct DiskTreemapTileView: View {
                 Button {
                     onDrillDown()
                 } label: {
-                    Label("Wejdź do folderu", systemImage: "arrow.down.right.square")
+                    Label(L10n.text("Wejdź do folderu", en: "Open Folder"), systemImage: "arrow.down.right.square")
                 }
                 Divider()
             }
@@ -126,13 +126,13 @@ struct DiskTreemapTileView: View {
                 Button {
                     onQuickLook()
                 } label: {
-                    Label("Szybki podgląd (Quick Look)", systemImage: "eye")
+                    Label(L10n.text("Szybki podgląd (Quick Look)", en: "Quick Look"), systemImage: "eye")
                 }
 
                 Button {
                     onRevealInFinder()
                 } label: {
-                    Label("Pokaż w Finderze", systemImage: "folder")
+                    Label(L10n.text("Pokaż w Finderze", en: "Reveal in Finder"), systemImage: "folder")
                 }
 
                 Divider()
@@ -140,7 +140,7 @@ struct DiskTreemapTileView: View {
                 Button(role: .destructive) {
                     onMoveToTrash()
                 } label: {
-                    Label("Przenieś do Kosza…", systemImage: "trash")
+                    Label(L10n.text("Przenieś do Kosza…", en: "Move to Trash…"), systemImage: "trash")
                 }
             }
         }
@@ -151,12 +151,12 @@ struct DiskTreemapTileView: View {
         .accessibilityAction {
             onSelect()
         }
-        .accessibilityAction(named: "Wejdź do folderu") {
+        .accessibilityAction(named: L10n.text("Wejdź do folderu", en: "Open Folder")) {
             if tile.node.canDrillDown {
                 onDrillDown()
             }
         }
-        .accessibilityAction(named: "Szybki podgląd") {
+        .accessibilityAction(named: L10n.text("Szybki podgląd", en: "Quick Look")) {
             if !tile.node.isAggregatedOther {
                 onQuickLook()
             }
@@ -264,17 +264,26 @@ struct DiskTreemapTileView: View {
     }
 
     private var accessibilityDescription: String {
-        let kindLabel = tile.node.kind == .folder ? "Folder" : "Plik"
+        let kindLabel = tile.node.kind == .folder ? L10n.text("Folder", en: "Folder") : L10n.text("Plik", en: "File")
         return "\(kindLabel) \(tile.node.name), \(ByteFormatter.formatBytes(tile.node.sizeBytes)), \(percentageText)"
     }
 
     private var accessibilityHintText: String {
         if tile.node.canDrillDown {
-            return "Kliknij, aby zaznaczyć, lub kliknij dwukrotnie, aby otworzyć folder w mapie."
+            return L10n.text(
+                "Kliknij, aby zaznaczyć, lub kliknij dwukrotnie, aby otworzyć folder w mapie.",
+                en: "Click to select, or double-click to open folder in map."
+            )
         }
         if tile.node.isAggregatedOther {
-            return "Zgrupowane mniejsze pliki w tym folderze."
+            return L10n.text(
+                "Zgrupowane mniejsze pliki w tym folderze.",
+                en: "Grouped smaller files in this folder."
+            )
         }
-        return "Kliknij, aby zaznaczyć, lub kliknij dwukrotnie, aby otworzyć szybki podgląd."
+        return L10n.text(
+            "Kliknij, aby zaznaczyć, lub kliknij dwukrotnie, aby otworzyć szybki podgląd.",
+            en: "Click to select, or double-click to open Quick Look."
+        )
     }
 }

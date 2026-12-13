@@ -80,7 +80,7 @@ public enum SquarifiedTreemapLayout {
         let aggregated = DiskTreemapNode(
             id: "\(parentURL.path)::__treemap_tail__",
             url: parentURL,
-            name: "Pozostałe (\(tail.count))",
+            name: L10n.text("Pozostałe (\(tail.count))", en: "Other (\(tail.count))"),
             sizeBytes: tailBytes,
             kind: .file,
             category: .other,

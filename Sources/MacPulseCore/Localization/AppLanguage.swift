@@ -9,7 +9,7 @@ public enum AppLanguage: String, CaseIterable, Identifiable, Sendable {
     public static var current: AppLanguage {
         guard let raw = UserDefaults.standard.string(forKey: defaultsKey),
               let language = AppLanguage(rawValue: raw) else {
-            return .polish
+            return .english
         }
         return language
     }

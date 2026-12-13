@@ -73,12 +73,12 @@ struct ProcessRowView: View {
         .accessibilityLabel("\(process.name), PID \(process.pid), CPU \(ByteFormatter.formatUnclampedPercent(process.cpuPercent)), \(L10n.text("Energia", en: "Energy")) \(String(format: "%.1f", process.energyImpact)), RAM \(ByteFormatter.formatBytes(process.memoryBytes))")
         .accessibilityAddTraits(isSelected ? [.isButton, .isSelected] : .isButton)
         .accessibilityAction(.default, onSelect)
-        .accessibilityAction(named: "Pokaż w Finderze") {
+        .accessibilityAction(named: L10n.text("Pokaż w Finderze", en: "Reveal in Finder")) {
             if process.executablePath != nil {
                 onRevealInFinder()
             }
         }
-        .accessibilityAction(named: "Zakończ proces") {
+        .accessibilityAction(named: L10n.text("Zakończ proces", en: "Quit Process")) {
             onTerminate(.graceful)
         }
         .onHover { hovering in
@@ -94,7 +94,7 @@ struct ProcessRowView: View {
             Button {
                 onRevealInFinder()
             } label: {
-                Label("Pokaż w Finderze", systemImage: "folder")
+                Label(L10n.text("Pokaż w Finderze", en: "Reveal in Finder"), systemImage: "folder")
             }
             .disabled(process.executablePath == nil)
 
@@ -103,13 +103,13 @@ struct ProcessRowView: View {
             Button(role: .destructive) {
                 onTerminate(.graceful)
             } label: {
-                Label("Zakończ proces", systemImage: "xmark.circle")
+                Label(L10n.text("Zakończ proces", en: "Quit Process"), systemImage: "xmark.circle")
             }
 
             Button(role: .destructive) {
                 onTerminate(.force)
             } label: {
-                Label("Wymuś zakończenie", systemImage: "bolt.slash.circle")
+                Label(L10n.text("Wymuś zakończenie", en: "Force Quit"), systemImage: "bolt.slash.circle")
             }
         }
     }
@@ -261,8 +261,8 @@ struct ProcessRowView: View {
             }
             .buttonStyle(CompactInteractiveButtonStyle())
             .disabled(process.executablePath == nil)
-            .accessibilityLabel("Pokaż w Finderze")
-            .help("Pokaż w Finderze")
+            .accessibilityLabel(L10n.text("Pokaż w Finderze", en: "Reveal in Finder"))
+            .help(L10n.text("Pokaż w Finderze", en: "Reveal in Finder"))
 
             Button {
                 onTerminate(.graceful)
@@ -273,8 +273,8 @@ struct ProcessRowView: View {
                     .frame(width: 24, height: 24)
             }
             .buttonStyle(CompactInteractiveButtonStyle())
-            .accessibilityLabel("Zakończ proces")
-            .help("Zakończ proces")
+            .accessibilityLabel(L10n.text("Zakończ proces", en: "Quit Process"))
+            .help(L10n.text("Zakończ proces", en: "Quit Process"))
         }
         .opacity(isHovered || isSelected ? 1 : 0)
         .allowsHitTesting(isHovered || isSelected)

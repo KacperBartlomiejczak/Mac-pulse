@@ -16,21 +16,21 @@ public enum DiskFileCategory: String, CaseIterable, Identifiable, Sendable {
     public var title: String {
         switch self {
         case .all:
-            return "Wszystkie"
+            return L10n.text("Wszystkie", en: "All")
         case .video:
-            return "Wideo"
+            return L10n.text("Wideo", en: "Video")
         case .image:
-            return "Obrazy"
+            return L10n.text("Obrazy", en: "Images")
         case .archive:
-            return "Archiwa"
+            return L10n.text("Archiwa", en: "Archives")
         case .diskImage:
             return "DMG / App"
         case .document:
-            return "Dokumenty"
+            return L10n.text("Dokumenty", en: "Documents")
         case .audio:
             return "Audio"
         case .other:
-            return "Inne"
+            return L10n.text("Inne", en: "Other")
         }
     }
 

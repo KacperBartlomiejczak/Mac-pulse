@@ -12,15 +12,15 @@ public enum DiskScanLocationPreset: String, CaseIterable, Identifiable, Sendable
     public var title: String {
         switch self {
         case .home:
-            return "Katalog domowy"
+            return L10n.text("Katalog domowy", en: "Home")
         case .downloads:
-            return "Pobrane"
+            return L10n.text("Pobrane", en: "Downloads")
         case .desktop:
-            return "Biurko"
+            return L10n.text("Biurko", en: "Desktop")
         case .documents:
-            return "Dokumenty"
+            return L10n.text("Dokumenty", en: "Documents")
         case .applications:
-            return "Aplikacje"
+            return L10n.text("Aplikacje", en: "Applications")
         }
     }
 

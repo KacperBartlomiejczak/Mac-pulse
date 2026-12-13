@@ -31,7 +31,7 @@ public struct ProcessesView: View {
             viewModel.stopMonitoring()
         }
         .alert(
-            viewModel.pendingTermination?.mode.title ?? "Zakończ proces",
+            viewModel.pendingTermination?.mode.title ?? L10n.text("Zakończ proces", en: "Quit Process"),
             isPresented: Binding(
                 get: { viewModel.pendingTermination != nil },
                 set: { isPresented in
@@ -42,7 +42,7 @@ public struct ProcessesView: View {
             ),
             presenting: viewModel.pendingTermination
         ) { request in
-            Button("Anuluj", role: .cancel) {
+            Button(L10n.text("Anuluj", en: "Cancel"), role: .cancel) {
                 viewModel.cancelTermination()
             }
             Button(request.mode.title, role: .destructive) {
@@ -52,9 +52,15 @@ public struct ProcessesView: View {
             }
         } message: { request in
             if request.mode == .force {
-                Text("Czy na pewno chcesz wymusić zakończenie „\(request.process.name)” (PID \(request.process.pid))? Niezapisane dane mogą zostać utracone.")
+                Text(L10n.text(
+                    "Czy na pewno chcesz wymusić zakończenie „\(request.process.name)” (PID \(request.process.pid))? Niezapisane dane mogą zostać utracone.",
+                    en: "Are you sure you want to force quit “\(request.process.name)” (PID \(request.process.pid))? Unsaved changes may be lost."
+                ))
             } else {
-                Text("Czy na pewno chcesz zakończyć „\(request.process.name)” (PID \(request.process.pid))?")
+                Text(L10n.text(
+                    "Czy na pewno chcesz zakończyć „\(request.process.name)” (PID \(request.process.pid))?",
+                    en: "Are you sure you want to quit “\(request.process.name)” (PID \(request.process.pid))?"
+                ))
             }
         }
     }
@@ -209,8 +215,15 @@ public struct ProcessesView: View {
             radius: isAppsMode ? 14 : 0,
             y: isAppsMode ? 6 : 0
         )
-        .accessibilityLabel("Otwarte aplikacje: \(viewModel.runningApplicationCount), łącznie \(viewModel.processCount) procesów")
-        .accessibilityHint(isAppsMode ? "Kliknij, aby wyświetlić wszystkie procesy" : "Kliknij, aby wyświetlić otwarte aplikacje i ich podprocesy")
+        .accessibilityLabel(L10n.text(
+            "Otwarte aplikacje: \(viewModel.runningApplicationCount), łącznie \(viewModel.processCount) procesów",
+            en: "Running apps: \(viewModel.runningApplicationCount), total \(viewModel.processCount) processes"
+        ))
+        .accessibilityHint(
+            isAppsMode
+                ? L10n.text("Kliknij, aby wyświetlić wszystkie procesy", en: "Click to show all processes")
+                : L10n.text("Kliknij, aby wyświetlić otwarte aplikacje i ich podprocesy", en: "Click to show running apps and their subprocesses")
+        )
     }
 
     private func summaryCard(title: String, value: String, detail: String, accent: Color) -> some View {
@@ -270,8 +283,8 @@ public struct ProcessesView: View {
                             .frame(width: 20, height: 20)
                     }
                     .buttonStyle(CompactInteractiveButtonStyle())
-                    .accessibilityLabel("Wyczyść wyszukiwanie")
-                    .help("Wyczyść wyszukiwanie")
+                    .accessibilityLabel(L10n.text("Wyczyść wyszukiwanie", en: "Clear search"))
+                    .help(L10n.text("Wyczyść wyszukiwanie", en: "Clear search"))
                 }
             }
             .padding(.horizontal, ThemeSpacing.sm)
@@ -386,8 +399,8 @@ public struct ProcessesView: View {
                     .frame(width: 24, height: 24)
             }
             .buttonStyle(CompactInteractiveButtonStyle())
-            .accessibilityLabel("Zamknij komunikat")
-            .help("Zamknij")
+            .accessibilityLabel(L10n.text("Zamknij komunikat", en: "Dismiss banner"))
+            .help(L10n.text("Zamknij", en: "Dismiss"))
         }
         .padding(.horizontal, ThemeSpacing.md)
         .padding(.vertical, ThemeSpacing.xs)
@@ -522,8 +535,8 @@ public struct ProcessesView: View {
             .contentShape(Rectangle())
         }
         .buttonStyle(CompactInteractiveButtonStyle())
-        .accessibilityValue(isActive ? (viewModel.sortDirection == .ascending ? "Rosnąco" : "Malejąco") : "")
-        .accessibilityHint("Kliknij, aby zmienić sortowanie")
+        .accessibilityValue(isActive ? (viewModel.sortDirection == .ascending ? L10n.text("Rosnąco", en: "Ascending") : L10n.text("Malejąco", en: "Descending")) : "")
+        .accessibilityHint(L10n.text("Kliknij, aby zmienić sortowanie", en: "Click to change sort order"))
     }
 
     private var emptyState: some View {
@@ -532,12 +545,16 @@ public struct ProcessesView: View {
                 .font(.system(size: 28, weight: .semibold))
                 .foregroundStyle(ThemeColors.textTertiary)
 
-            Text(viewModel.processes.isEmpty ? "Zbieranie listy procesów..." : "Brak procesów pasujących do filtra")
+            Text(
+                viewModel.processes.isEmpty
+                    ? L10n.text("Zbieranie listy procesów...", en: "Collecting process list...")
+                    : L10n.text("Brak procesów pasujących do filtra", en: "No processes match the current filter")
+            )
                 .font(ThemeTypography.rowPrimary)
                 .foregroundStyle(ThemeColors.textSecondary)
 
             if !viewModel.searchText.isEmpty || viewModel.filterMode != .all {
-                Button("Wyczyść filtry") {
+                Button(L10n.text("Wyczyść filtry", en: "Clear Filters")) {
                     viewModel.searchText = ""
                     viewModel.filterMode = .all
                 }

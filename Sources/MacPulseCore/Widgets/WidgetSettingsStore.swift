@@ -79,14 +79,14 @@ public final class WidgetSettingsStore {
            let mode = AppearanceMode(rawValue: rawMode) {
             self.appearanceMode = mode
         } else {
-            self.appearanceMode = .gaming
+            self.appearanceMode = .translucent
         }
 
         if let rawLang = userDefaults.string(forKey: AppLanguage.defaultsKey),
            let language = AppLanguage(rawValue: rawLang) {
             self.appLanguage = language
         } else {
-            self.appLanguage = .polish
+            self.appLanguage = .english
         }
 
         if let rawPosition = userDefaults.string(forKey: Keys.menuBarTextPosition),

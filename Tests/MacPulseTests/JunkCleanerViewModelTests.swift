@@ -111,6 +111,7 @@ struct JunkCleanerViewModelTests {
         #expect(viewModel.isCleanupConfirmationPresented == false)
         #expect(viewModel.reclaimedBytesSession == 1_000_000_000)
         #expect(viewModel.items.count == 2) // Chrome failed, Installer was unselected
-        #expect(viewModel.statusBannerMessage?.contains("Pominięto 1") == true)
+        let message = viewModel.statusBannerMessage ?? ""
+        #expect(message.contains("Pominięto 1") || message.contains("Skipped 1"))
     }
 }

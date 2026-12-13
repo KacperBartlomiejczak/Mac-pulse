@@ -1,3 +1,4 @@
+import AppKit
 import CoreWLAN
 import Darwin
 import Foundation
@@ -61,6 +62,111 @@ public struct LiveNetworkMonitorService: NetworkMonitorProviding {
             return nil
         }
         return ip
+    }
+
+    public func collectProcessNetworkSamples() async -> [ProcessNetworkSample] {
+        let runningApps: [pid_t: (name: String, path: String?)] = await MainActor.run {
+            var map: [pid_t: (name: String, path: String?)] = [:]
+            for app in NSWorkspace.shared.runningApplications {
+                let pid = app.processIdentifier
+                guard pid > 0 else { continue }
+                let name = app.localizedName ?? app.bundleURL?.deletingPathExtension().lastPathComponent
+                if let name, !name.isEmpty {
+                    map[pid] = (name: name, path: app.bundleURL?.path)
+                }
+            }
+            return map
+        }
+
+        return await Task.detached(priority: .utility) {
+            let output = Self.runNettop()
+            guard !output.isEmpty else { return [] }
+            let totalsByPID = NettopOutputParser.parse(output)
+
+            var samples: [ProcessNetworkSample] = []
+            samples.reserveCapacity(totalsByPID.count)
+
+            for (pid, totals) in totalsByPID where pid > 0 {
+                let resolved = Self.resolveAppIdentity(for: pid, runningApps: runningApps)
+                samples.append(
+                    ProcessNetworkSample(
+                        pid: pid,
+                        appName: resolved.name,
+                        appPath: resolved.path,
+                        bytesIn: totals.bytesIn,
+                        bytesOut: totals.bytesOut
+                    )
+                )
+            }
+            return samples
+        }.value
+    }
+
+    private static func runNettop() -> String {
+        let process = Process()
+        process.executableURL = URL(fileURLWithPath: "/usr/bin/nettop")
+        process.arguments = ["-P", "-L", "1", "-x", "-J", "bytes_in,bytes_out"]
+
+        let stdoutPipe = Pipe()
+        process.standardOutput = stdoutPipe
+        process.standardError = FileHandle.nullDevice
+
+        do {
+            try process.run()
+        } catch {
+            return ""
+        }
+
+        let data = stdoutPipe.fileHandleForReading.readDataToEndOfFile()
+        process.waitUntilExit()
+        guard process.terminationStatus == 0 else { return "" }
+        return String(data: data, encoding: .utf8) ?? ""
+    }
+
+    private static func resolveAppIdentity(
+        for pid: pid_t,
+        runningApps: [pid_t: (name: String, path: String?)]
+    ) -> (name: String, path: String?) {
+        if let app = runningApps[pid] {
+            return app
+        }
+
+        if let execPath = readProcessPath(pid: pid) {
+            if let bundlePath = ProcessEntry.extractAppBundlePath(from: execPath) {
+                let appName = URL(fileURLWithPath: bundlePath).deletingPathExtension().lastPathComponent
+                if !appName.isEmpty {
+                    return (name: appName, path: bundlePath)
+                }
+            }
+            let binaryName = URL(fileURLWithPath: execPath).lastPathComponent
+            if !binaryName.isEmpty {
+                return (name: binaryName, path: execPath)
+            }
+        }
+
+        if let procName = readProcessName(pid: pid), !procName.isEmpty {
+            return (name: procName, path: nil)
+        }
+
+        return (name: "PID \(pid)", path: nil)
+    }
+
+    private static func readProcessName(pid: pid_t) -> String? {
+        var buffer = [CChar](repeating: 0, count: 256)
+        let length = proc_name(pid, &buffer, UInt32(buffer.count))
+        guard length > 0 else { return nil }
+        let endIndex = buffer.firstIndex(of: 0) ?? buffer.endIndex
+        let bytes = buffer[..<endIndex].map { UInt8(bitPattern: $0) }
+        return String(decoding: bytes, as: UTF8.self)
+    }
+
+    private static func readProcessPath(pid: pid_t) -> String? {
+        var buffer = [CChar](repeating: 0, count: 4096)
+        let length = proc_pidpath(pid, &buffer, UInt32(buffer.count))
+        guard length > 0 else { return nil }
+        let endIndex = buffer.firstIndex(of: 0) ?? buffer.endIndex
+        let bytes = buffer[..<endIndex].map { UInt8(bitPattern: $0) }
+        return String(decoding: bytes, as: UTF8.self)
     }
 
     private static func runLsof() -> String {
