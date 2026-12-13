@@ -119,3 +119,7 @@ Projekt zawiera **7 skilli** w `.agents/skills/` wspierających tworzenie natywn
 6. **Brak zbędnych zależności** — nie dodawaj zewnętrznych bibliotek/frameworków bez wcześniejszego uzgodnienia; preferuj natywne API Apple (SwiftUI, AppKit, Foundation, Darwin/libproc/sysctl/IOKit).
 7. **Czysta struktura plików** — rozdzielaj osobne typy (`struct`, `class`, `enum`) na osobne pliki Swift i grupuj je według funkcjonalności (np. `Dashboard/`, `Processes/`, `DiskScanner/`, `Notch/`, `Services/`, `DesignSystem/`).
 8. **Uprawnienia macOS** — pamiętaj o wymaganiach systemowych przy monitorowaniu procesów i skanowaniu dysku (np. App Sandbox vs Full Disk Access / uprawnienia do katalogów) i projektuj przepływ uprawnień w sposób czytelny dla użytkownika.
+9. **Tłumacz każdą decyzję prostym, nietechnicznym językiem (OBOWIĄZKOWO)** — zawsze, gdy podejmujesz decyzję projektową lub wdrożeniową (przed lub po zmianie), **wytłumacz użytkownikowi najprościej jak się da — jak osobie nietechnicznej** (bez żargonu, na prostych porównaniach z życia):
+   - **Co wybrałeś i dlaczego** (po co to robimy i jaki daje efekt),
+   - **Jakie były alternatywy** (jak inaczej można było to rozwiązać),
+   - **Jakie są minusy / kompromisy Twojej decyzji** (co tracimy albo na co trzeba uważać).
