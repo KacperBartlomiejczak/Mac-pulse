@@ -44,7 +44,7 @@ struct JunkItemRowView: View {
                 .frame(width: 92, alignment: .trailing)
 
             actionsColumn
-                .frame(width: 36, alignment: .trailing)
+                .frame(width: 60, alignment: .trailing)
         }
         .padding(.horizontal, ThemeSpacing.sm)
         .padding(.vertical, ThemeSpacing.xs)

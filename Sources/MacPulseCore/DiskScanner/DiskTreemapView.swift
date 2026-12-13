@@ -98,10 +98,10 @@ struct DiskTreemapView: View {
 
             if let current = viewModel.currentTreemapNode {
                 HStack(spacing: ThemeSpacing.sm) {
-                    legendDot(color: ThemeColors.accentPurple, label: "Foldery")
-                    legendDot(color: ThemeColors.accentBlue, label: "Wideo")
-                    legendDot(color: ThemeColors.accentCyan, label: "Obrazy")
-                    legendDot(color: ThemeColors.statusElevated, label: "Archiwa")
+                    legendDot(color: ThemeColors.accentPurple, label: L10n.text("Foldery", en: "Folders"))
+                    legendDot(color: ThemeColors.accentBlue, label: L10n.text("Wideo", en: "Video"))
+                    legendDot(color: ThemeColors.accentCyan, label: L10n.text("Obrazy", en: "Images"))
+                    legendDot(color: ThemeColors.statusElevated, label: L10n.text("Archiwa", en: "Archives"))
 
                     Text(ByteFormatter.formatBytes(current.sizeBytes))
                         .font(ThemeTypography.rowPrimary)
@@ -228,7 +228,7 @@ struct DiskTreemapView: View {
                                 viewModel.drillIntoTreemap(node: node)
                             }
                         } label: {
-                            Label("Wejdź", systemImage: "arrow.down.right.square")
+                            Label(L10n.text("Wejdź", en: "Open"), systemImage: "arrow.down.right.square")
                         }
                         .buttonStyle(GamingButtonStyle(variant: .secondary))
                     }
@@ -264,7 +264,10 @@ struct DiskTreemapView: View {
                     .font(.system(size: 12, weight: .medium))
                     .foregroundStyle(ThemeColors.textTertiary)
 
-                Text("Najedź lub kliknij kafelek, aby zobaczyć szczegóły. Kliknij dwukrotnie folder, aby wejść głębiej.")
+                Text(L10n.text(
+                    "Najedź lub kliknij kafelek, aby zobaczyć szczegóły. Kliknij dwukrotnie folder, aby wejść głębiej.",
+                    en: "Hover or click a tile to inspect details. Double-click a folder to drill down."
+                ))
                     .font(ThemeTypography.caption)
                     .foregroundStyle(ThemeColors.textSecondary)
 

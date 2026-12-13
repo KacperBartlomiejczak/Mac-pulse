@@ -10,11 +10,11 @@ public enum ProcessFilterMode: String, CaseIterable, Identifiable, Sendable {
     public var title: String {
         switch self {
         case .all:
-            return "Wszystkie"
+            return L10n.text("Wszystkie", en: "All")
         case .applications:
-            return "Aplikacje"
+            return L10n.text("Aplikacje", en: "Applications")
         case .heavy:
-            return "Wysokie zużycie"
+            return L10n.text("Wysokie zużycie", en: "High Usage")
         }
     }
 }

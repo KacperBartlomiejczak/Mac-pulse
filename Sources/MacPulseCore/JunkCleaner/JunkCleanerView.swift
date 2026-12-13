@@ -44,20 +44,23 @@ public struct JunkCleanerView: View {
             viewModel.cancelScan()
         }
         .alert(
-            "Przenieść zaznaczone elementy do Kosza?",
+            L10n.text("Przenieść zaznaczone elementy do Kosza?", en: "Move selected items to Trash?"),
             isPresented: $viewModel.isCleanupConfirmationPresented
         ) {
-            Button("Anuluj", role: .cancel) {
+            Button(L10n.text("Anuluj", en: "Cancel"), role: .cancel) {
                 viewModel.cancelCleanup()
             }
-            Button("Przenieś do Kosza", role: .destructive) {
+            Button(L10n.text("Przenieś do Kosza", en: "Move to Trash"), role: .destructive) {
                 Task {
                     await viewModel.confirmCleanup()
                 }
             }
         } message: {
             Text(
-                "\(viewModel.selectedItems.count) elementów (\(ByteFormatter.formatBytes(viewModel.selectedTotalBytes))) zostanie przeniesionych do Kosza macOS. Możesz je przywrócić z Kosza przed jego opróżnieniem."
+                L10n.text(
+                    "\(viewModel.selectedItems.count) elementów (\(ByteFormatter.formatBytes(viewModel.selectedTotalBytes))) zostanie przeniesionych do Kosza macOS. Możesz je przywrócić z Kosza przed jego opróżnieniem.",
+                    en: "\(viewModel.selectedItems.count) items (\(ByteFormatter.formatBytes(viewModel.selectedTotalBytes))) will be moved to macOS Trash. You can restore them from Trash before emptying it."
+                )
             )
         }
     }
@@ -67,11 +70,14 @@ public struct JunkCleanerView: View {
     private var headerSection: some View {
         HStack(alignment: .center, spacing: ThemeSpacing.md) {
             VStack(alignment: .leading, spacing: ThemeSpacing.xxs) {
-                Text("Czyszczenie")
+                Text(L10n.text("Czyszczenie", en: "Cleaner"))
                     .font(ThemeTypography.sectionTitle)
                     .foregroundStyle(ThemeColors.textPrimary)
 
-                Text("Bezpieczne czyszczenie pamięci podręcznej aplikacji, logów, Xcode i menedżerów pakietów")
+                Text(L10n.text(
+                    "Bezpieczne czyszczenie pamięci podręcznej aplikacji, logów, Xcode i menedżerów pakietów",
+                    en: "Safe cleanup of app caches, logs, Xcode, and package manager caches"
+                ))
                     .font(ThemeTypography.caption)
                     .foregroundStyle(ThemeColors.textSecondary)
             }
@@ -86,7 +92,9 @@ public struct JunkCleanerView: View {
                 }
             } label: {
                 Label(
-                    viewModel.isScanning ? "Zatrzymaj" : (viewModel.hasScanned ? "Skanuj ponownie" : "Skanuj śmieci"),
+                    viewModel.isScanning
+                        ? L10n.text("Zatrzymaj", en: "Stop")
+                        : (viewModel.hasScanned ? L10n.text("Skanuj ponownie", en: "Scan Again") : L10n.text("Skanuj śmieci", en: "Scan Junk")),
                     systemImage: viewModel.isScanning ? "stop.fill" : "sparkles"
                 )
             }
@@ -129,25 +137,34 @@ public struct JunkCleanerView: View {
     private var summaryStrip: some View {
         HStack(spacing: ThemeSpacing.md) {
             summaryCard(
-                title: "ZNALEZIONE ŚMIECI",
+                title: L10n.text("ZNALEZIONE ŚMIECI", en: "JUNK FOUND"),
                 value: ByteFormatter.formatBytes(viewModel.totalFoundBytes),
-                detail: "\(viewModel.items.count) elementów w \(viewModel.scannedLocationsCount) lokalizacjach",
+                detail: L10n.text(
+                    "\(viewModel.items.count) elementów w \(viewModel.scannedLocationsCount) lokalizacjach",
+                    en: "\(viewModel.items.count) items across \(viewModel.scannedLocationsCount) locations"
+                ),
                 accent: ThemeColors.accentPurple,
                 isHighlighted: false
             )
 
             summaryCard(
-                title: "ZAZNACZONE DO KOSZA",
+                title: L10n.text("ZAZNACZONE DO KOSZA", en: "SELECTED FOR TRASH"),
                 value: ByteFormatter.formatBytes(viewModel.selectedTotalBytes),
-                detail: "\(viewModel.selectedItems.count) wybranych elementów",
+                detail: L10n.text(
+                    "\(viewModel.selectedItems.count) wybranych elementów",
+                    en: "\(viewModel.selectedItems.count) selected items"
+                ),
                 accent: ThemeColors.accentCyan,
                 isHighlighted: !viewModel.selectedItems.isEmpty
             )
 
             summaryCard(
-                title: "ODZYSKANO W SESJI",
+                title: L10n.text("ODZYSKANO W SESJI", en: "RECLAIMED THIS SESSION"),
                 value: ByteFormatter.formatBytes(viewModel.reclaimedBytesSession),
-                detail: "Przeniesiono bezpiecznie do Kosza macOS",
+                detail: L10n.text(
+                    "Przeniesiono bezpiecznie do Kosza macOS",
+                    en: "Safely moved to macOS Trash"
+                ),
                 accent: ThemeColors.statusOptimal,
                 isHighlighted: false
             )
@@ -196,7 +213,7 @@ public struct JunkCleanerView: View {
         ScrollView(.horizontal, showsIndicators: false) {
             HStack(spacing: ThemeSpacing.sm) {
                 categoryFilterCard(
-                    title: "Wszystkie",
+                    title: L10n.text("Wszystkie", en: "All"),
                     systemImage: "square.grid.2x2",
                     bytes: viewModel.totalFoundBytes,
                     count: viewModel.items.count,
@@ -350,7 +367,10 @@ public struct JunkCleanerView: View {
                     .font(.system(size: 13, weight: .medium))
                     .foregroundStyle(ThemeColors.textTertiary)
 
-                TextField("Szukaj po nazwie lub ścieżce...", text: $viewModel.searchText)
+                TextField(
+                    L10n.text("Szukaj po nazwie lub ścieżce...", en: "Search by name or path..."),
+                    text: $viewModel.searchText
+                )
                     .textFieldStyle(.plain)
                     .font(ThemeTypography.rowValue)
                     .foregroundStyle(ThemeColors.textPrimary)
@@ -382,7 +402,7 @@ public struct JunkCleanerView: View {
             Button {
                 viewModel.selectAllSafe()
             } label: {
-                Text("Zaznacz bezpieczne")
+                Text(L10n.text("Zaznacz bezpieczne", en: "Select Safe"))
                     .font(ThemeTypography.caption)
                     .foregroundStyle(ThemeColors.textSecondary)
                     .padding(.horizontal, ThemeSpacing.sm)
@@ -394,7 +414,7 @@ public struct JunkCleanerView: View {
             Button {
                 viewModel.deselectAll()
             } label: {
-                Text("Odznacz")
+                Text(L10n.text("Odznacz", en: "Clear"))
                     .font(ThemeTypography.caption)
                     .foregroundStyle(ThemeColors.textSecondary)
                     .padding(.horizontal, ThemeSpacing.sm)
@@ -412,8 +432,11 @@ public struct JunkCleanerView: View {
                     Image(systemName: "trash")
                     Text(
                         viewModel.selectedTotalBytes > 0
-                            ? "Wyczyść (\(ByteFormatter.formatBytes(viewModel.selectedTotalBytes)))"
-                            : "Wyczyść zaznaczone"
+                            ? L10n.text(
+                                "Wyczyść (\(ByteFormatter.formatBytes(viewModel.selectedTotalBytes)))",
+                                en: "Clean (\(ByteFormatter.formatBytes(viewModel.selectedTotalBytes)))"
+                            )
+                            : L10n.text("Wyczyść zaznaczone", en: "Clean Selected")
                     )
                     .monospacedDigit()
                 }
@@ -467,29 +490,30 @@ public struct JunkCleanerView: View {
             Color.clear
                 .frame(width: 20, height: 1)
 
-            Text("ELEMENT")
+            Text(L10n.text("ELEMENT", en: "ITEM"))
                 .font(ThemeTypography.cardHeader)
                 .tracking(0.5)
                 .foregroundStyle(ThemeColors.textSecondary)
                 .frame(minWidth: 240, maxWidth: .infinity, alignment: .leading)
 
-            Text("UDZIAŁ")
+            Text(L10n.text("UDZIAŁ", en: "SHARE"))
                 .font(ThemeTypography.cardHeader)
                 .tracking(0.5)
                 .foregroundStyle(ThemeColors.textSecondary)
                 .frame(width: 112, alignment: .leading)
 
-            Text("ROZMIAR")
+            Text(L10n.text("ROZMIAR", en: "SIZE"))
                 .font(ThemeTypography.cardHeader)
                 .tracking(0.5)
                 .foregroundStyle(ThemeColors.textSecondary)
                 .frame(width: 92, alignment: .trailing)
 
-            Text("AKCJA")
+            Text(L10n.text("AKCJA", en: "ACTION"))
                 .font(ThemeTypography.cardHeader)
                 .tracking(0.5)
                 .foregroundStyle(ThemeColors.textSecondary)
-                .frame(width: 36, alignment: .trailing)
+                .lineLimit(1)
+                .frame(width: 60, alignment: .trailing)
         }
         .padding(.horizontal, ThemeSpacing.sm)
     }

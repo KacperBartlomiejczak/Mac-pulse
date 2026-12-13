@@ -100,4 +100,15 @@ struct WidgetSettingsStoreTests {
         store.setMenuBarWidget(.cpu, enabled: false)
         #expect(didChange.withLock { $0 } == true)
     }
+
+    @Test("App language defaults to Polish and persists across store instances")
+    func appLanguagePersists() {
+        let defaults = makeIsolatedDefaults()
+        let store = WidgetSettingsStore(userDefaults: defaults)
+        #expect(store.appLanguage == .polish)
+
+        store.appLanguage = .english
+        let reloaded = WidgetSettingsStore(userDefaults: defaults)
+        #expect(reloaded.appLanguage == .english)
+    }
 }

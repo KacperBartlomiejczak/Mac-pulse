@@ -64,11 +64,14 @@ public struct ProcessesView: View {
     private var headerSection: some View {
         HStack(alignment: .center, spacing: ThemeSpacing.md) {
             VStack(alignment: .leading, spacing: ThemeSpacing.xxs) {
-                Text("Procesy")
+                Text(L10n.text("Procesy", en: "Processes"))
                     .font(ThemeTypography.sectionTitle)
                     .foregroundStyle(ThemeColors.textPrimary)
 
-                Text("Szczegółowe zużycie CPU, RAM, Dysku I/O i Sieci per aplikacja i proces")
+                Text(L10n.text(
+                    "Szczegółowe zużycie CPU, RAM, Dysku I/O i Sieci per aplikacja i proces",
+                    en: "Detailed CPU, RAM, Disk I/O, and Network usage per app and process"
+                ))
                     .font(ThemeTypography.caption)
                     .foregroundStyle(ThemeColors.textSecondary)
             }
@@ -79,7 +82,11 @@ public struct ProcessesView: View {
                 Circle()
                     .fill(viewModel.isMonitoring ? ThemeColors.statusOptimal : ThemeColors.textTertiary)
                     .frame(width: 8, height: 8)
-                Text(viewModel.isMonitoring ? "Na żywo • 2 s" : "Wstrzymano")
+                Text(
+                    viewModel.isMonitoring
+                        ? L10n.text("Na żywo • 2 s", en: "Live • 2 s")
+                        : L10n.text("Wstrzymano", en: "Paused")
+                )
                     .font(ThemeTypography.micro)
                     .monospacedDigit()
                     .foregroundStyle(ThemeColors.textSecondary)
@@ -96,7 +103,9 @@ public struct ProcessesView: View {
                 viewModel.toggleMonitoring()
             } label: {
                 Label(
-                    viewModel.isMonitoring ? "Pauza" : "Wznów",
+                    viewModel.isMonitoring
+                        ? L10n.text("Pauza", en: "Pause")
+                        : L10n.text("Wznów", en: "Resume"),
                     systemImage: viewModel.isMonitoring ? "pause.fill" : "play.fill"
                 )
             }
@@ -111,16 +120,16 @@ public struct ProcessesView: View {
             runningAppsStatusCard
 
             summaryCard(
-                title: "NAJWYŻSZE CPU",
+                title: L10n.text("NAJWYŻSZE CPU", en: "TOP CPU"),
                 value: viewModel.topCPUProcess.map { ByteFormatter.formatUnclampedPercent($0.cpuPercent) } ?? "0.0%",
-                detail: viewModel.topCPUProcess?.name ?? "Brak danych",
+                detail: viewModel.topCPUProcess?.name ?? L10n.text("Brak danych", en: "No data"),
                 accent: ThemeColors.accentPurple
             )
 
             summaryCard(
-                title: "NAJWIĘKSZY RAM",
+                title: L10n.text("NAJWIĘKSZY RAM", en: "TOP MEMORY"),
                 value: viewModel.topMemoryProcess.map { ByteFormatter.formatBytes($0.memoryBytes) } ?? "0 B",
-                detail: viewModel.topMemoryProcess?.name ?? "Brak danych",
+                detail: viewModel.topMemoryProcess?.name ?? L10n.text("Brak danych", en: "No data"),
                 accent: ThemeColors.accentCyan
             )
         }
@@ -143,7 +152,7 @@ public struct ProcessesView: View {
                     Circle()
                         .fill(isAppsMode ? ThemeColors.accentPurple : ThemeColors.accentBlue)
                         .frame(width: 8, height: 8)
-                    Text("OTWARTE APLIKACJE")
+                    Text(L10n.text("OTWARTE APLIKACJE", en: "RUNNING APPS"))
                         .font(ThemeTypography.cardHeader)
                         .tracking(0.5)
                         .foregroundStyle(isAppsMode ? ThemeColors.textPrimary : ThemeColors.textSecondary)
@@ -163,8 +172,14 @@ public struct ProcessesView: View {
 
                 Text(
                     isAppsMode
-                        ? "\(viewModel.processCount) procesów • kliknij, aby pokazać wszystkie"
-                        : "\(viewModel.processCount) procesów • kliknij, aby rozwinąć aplikacje"
+                        ? L10n.text(
+                            "\(viewModel.processCount) procesów • kliknij, aby pokazać wszystkie",
+                            en: "\(viewModel.processCount) processes • click to show all"
+                        )
+                        : L10n.text(
+                            "\(viewModel.processCount) procesów • kliknij, aby rozwinąć aplikacje",
+                            en: "\(viewModel.processCount) processes • click to expand apps"
+                        )
                 )
                     .font(ThemeTypography.caption)
                     .monospacedDigit()
@@ -230,7 +245,10 @@ public struct ProcessesView: View {
                     .font(.system(size: 13, weight: .medium))
                     .foregroundStyle(ThemeColors.textTertiary)
 
-                TextField("Szukaj aplikacji, PID lub ścieżki...", text: $viewModel.searchText)
+                TextField(
+                    L10n.text("Szukaj aplikacji, PID lub ścieżki...", en: "Search app, PID, or path..."),
+                    text: $viewModel.searchText
+                )
                     .textFieldStyle(.plain)
                     .font(ThemeTypography.rowValue)
                     .foregroundStyle(ThemeColors.textPrimary)
@@ -298,7 +316,11 @@ public struct ProcessesView: View {
                                 : "rectangle.expand.vertical"
                         )
                         .font(.system(size: 11, weight: .semibold))
-                        Text(viewModel.areAllApplicationsExpanded ? "Zwiń wszystkie" : "Rozwiń wszystkie")
+                        Text(
+                            viewModel.areAllApplicationsExpanded
+                                ? L10n.text("Zwiń wszystkie", en: "Collapse All")
+                                : L10n.text("Rozwiń wszystkie", en: "Expand All")
+                        )
                             .font(ThemeTypography.caption)
                     }
                     .foregroundStyle(ThemeColors.textSecondary)
@@ -308,7 +330,7 @@ public struct ProcessesView: View {
                 .buttonStyle(CompactInteractiveButtonStyle(showsIdleBackground: true))
             }
 
-            Text("\(viewModel.displayedResultCount) wyników")
+            Text(L10n.text("\(viewModel.displayedResultCount) wyników", en: "\(viewModel.displayedResultCount) results"))
                 .font(ThemeTypography.micro)
                 .monospacedDigit()
                 .foregroundStyle(ThemeColors.textSecondary)
@@ -456,7 +478,7 @@ public struct ProcessesView: View {
             sortHeaderButton(for: .network, alignment: .trailing)
                 .frame(width: 128, alignment: .trailing)
 
-            Text("AKCJE")
+            Text(L10n.text("AKCJE", en: "ACTIONS"))
                 .font(ThemeTypography.cardHeader)
                 .tracking(0.5)
                 .foregroundStyle(ThemeColors.textSecondary)

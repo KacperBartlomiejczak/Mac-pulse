@@ -80,4 +80,8 @@ public final class DashboardViewModel {
     public var networkThroughputHistoryMB: [Double] {
         history.map { $0.network.totalThroughputBytesPerSecond / 1_048_576.0 }
     }
+
+    public var gpuHistory: [Double] {
+        history.map(\.gpu.utilizationPercent)
+    }
 }

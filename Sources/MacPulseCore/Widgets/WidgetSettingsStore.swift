@@ -29,6 +29,13 @@ public final class WidgetSettingsStore {
         }
     }
 
+    public var appLanguage: AppLanguage {
+        didSet {
+            guard oldValue != appLanguage else { return }
+            userDefaults.set(appLanguage.rawValue, forKey: AppLanguage.defaultsKey)
+        }
+    }
+
     private let userDefaults: UserDefaults
 
     public init(userDefaults: UserDefaults = .standard) {
@@ -52,6 +59,13 @@ public final class WidgetSettingsStore {
             self.appearanceMode = mode
         } else {
             self.appearanceMode = .gaming
+        }
+
+        if let rawLang = userDefaults.string(forKey: AppLanguage.defaultsKey),
+           let language = AppLanguage(rawValue: rawLang) {
+            self.appLanguage = language
+        } else {
+            self.appLanguage = .polish
         }
 
         if let rawPosition = userDefaults.string(forKey: Keys.menuBarTextPosition),

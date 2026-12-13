@@ -12,30 +12,30 @@ public enum JunkCategory: String, CaseIterable, Identifiable, Sendable {
     public var title: String {
         switch self {
         case .userCaches:
-            return "Cache aplikacji"
+            return L10n.text("Cache aplikacji", en: "App Caches")
         case .userLogs:
-            return "Logi systemowe i aplikacji"
+            return L10n.text("Logi systemowe i aplikacji", en: "System & App Logs")
         case .developerCaches:
-            return "Xcode i narzędzia dev"
+            return L10n.text("Xcode i narzędzia dev", en: "Xcode & Dev Tools")
         case .packageManagers:
-            return "Menedżery pakietów"
+            return L10n.text("Menedżery pakietów", en: "Package Managers")
         case .installers:
-            return "Instalatory (.dmg / .pkg)"
+            return L10n.text("Instalatory (.dmg / .pkg)", en: "Installers (.dmg / .pkg)")
         }
     }
 
     public var subtitle: String {
         switch self {
         case .userCaches:
-            return "Tymczasowe dane z ~/Library/Caches"
+            return L10n.text("Tymczasowe dane z ~/Library/Caches", en: "Temporary data from ~/Library/Caches")
         case .userLogs:
-            return "Pliki dzienników z ~/Library/Logs"
+            return L10n.text("Pliki dzienników z ~/Library/Logs", en: "Log files from ~/Library/Logs")
         case .developerCaches:
-            return "DerivedData, SwiftPM i cache symulatorów"
+            return L10n.text("DerivedData, SwiftPM i cache symulatorów", en: "DerivedData, SwiftPM, and Simulator caches")
         case .packageManagers:
-            return "Homebrew, npm, pnpm, Yarn, pip, CocoaPods"
+            return L10n.text("Homebrew, npm, pnpm, Yarn, pip, CocoaPods", en: "Homebrew, npm, pnpm, Yarn, pip, CocoaPods")
         case .installers:
-            return "Obrazy dysków i paczki instalacyjne w Pobranych"
+            return L10n.text("Obrazy dysków i paczki instalacyjne w Pobranych", en: "Disk images and installer packages in Downloads")
         }
     }
 

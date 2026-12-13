@@ -21,6 +21,8 @@ public struct SettingsView: View {
             VStack(alignment: .leading, spacing: ThemeSpacing.lg) {
                 headerSection
 
+                languageCard
+
                 appearanceCard
 
                 menuBarItemsCard
@@ -38,11 +40,14 @@ public struct SettingsView: View {
     private var headerSection: some View {
         HStack(alignment: .center, spacing: ThemeSpacing.md) {
             VStack(alignment: .leading, spacing: ThemeSpacing.xxs) {
-                Text("Ustawienia")
+                Text(L10n.text("Ustawienia", en: "Settings"))
                     .font(ThemeTypography.sectionTitle)
                     .foregroundStyle(ThemeColors.textPrimary)
 
-                Text("Konfiguracja wskaźników w górnym pasku Menu Bar oraz natywnych widgetów pulpitu macOS")
+                Text(L10n.text(
+                    "Konfiguracja języka, wyglądu, wskaźników w górnym pasku Menu Bar oraz widgetów pulpitu macOS",
+                    en: "Configure language, appearance, Menu Bar indicators, and native macOS desktop widgets"
+                ))
                     .font(ThemeTypography.caption)
                     .foregroundStyle(ThemeColors.textSecondary)
             }
@@ -53,7 +58,7 @@ public struct SettingsView: View {
                 Button {
                     settings.enableAllMenuBarWidgets()
                 } label: {
-                    Label("Włącz wszystkie w pasku", systemImage: "menubar.rectangle")
+                    Label(L10n.text("Włącz wszystkie w pasku", en: "Enable All in Menu Bar"), systemImage: "menubar.rectangle")
                 }
                 .buttonStyle(GamingButtonStyle(variant: .primary))
                 .disabled(settings.enabledMenuBarWidgets.count == WidgetMetricKind.allCases.count)
@@ -61,10 +66,46 @@ public struct SettingsView: View {
                 Button {
                     settings.disableAllMenuBarWidgets()
                 } label: {
-                    Text("Wyłącz wszystkie")
+                    Text(L10n.text("Wyłącz wszystkie", en: "Disable All"))
                 }
                 .buttonStyle(GamingButtonStyle(variant: .secondary))
                 .disabled(settings.enabledMenuBarWidgets.isEmpty)
+            }
+        }
+    }
+
+    private var languageCard: some View {
+        GlassCard {
+            VStack(alignment: .leading, spacing: ThemeSpacing.md) {
+                VStack(alignment: .leading, spacing: ThemeSpacing.xxs) {
+                    Text(L10n.text("JĘZYK APLIKACJI", en: "APP LANGUAGE"))
+                        .font(ThemeTypography.cardHeader)
+                        .tracking(0.5)
+                        .foregroundStyle(ThemeColors.textSecondary)
+
+                    Text(L10n.text(
+                        "Wybierz język interfejsu aplikacji (zmiana działa natychmiast)",
+                        en: "Choose the interface language (applies immediately)"
+                    ))
+                        .font(ThemeTypography.caption)
+                        .foregroundStyle(ThemeColors.textSecondary)
+                }
+
+                Divider()
+                    .overlay(ThemeColors.borderSubtle)
+
+                HStack(spacing: ThemeSpacing.sm) {
+                    ForEach(AppLanguage.allCases) { language in
+                        selectableOptionCard(
+                            title: language.title,
+                            subtitle: language.description,
+                            systemImage: language.systemImage,
+                            isSelected: settings.appLanguage == language
+                        ) {
+                            settings.appLanguage = language
+                        }
+                    }
+                }
             }
         }
     }
@@ -73,14 +114,17 @@ public struct SettingsView: View {
         GlassCard {
             VStack(alignment: .leading, spacing: ThemeSpacing.md) {
                 VStack(alignment: .leading, spacing: ThemeSpacing.xxs) {
-                    Text("WYGLĄD APLIKACJI")
+                    Text(L10n.text("WYGLĄD APLIKACJI", en: "APPEARANCE"))
                         .font(ThemeTypography.cardHeader)
                         .tracking(0.5)
                         .foregroundStyle(ThemeColors.textSecondary)
 
-                    Text("Przełącz między gamingowym stylem a przezroczystym, minimalistycznym oknem w duchu macOS")
+                    Text(L10n.text(
+                        "Przełącz między gamingowym stylem a przezroczystym, minimalistycznym oknem w duchu macOS",
+                        en: "Switch between the dark gaming theme and a translucent macOS glass window"
+                    ))
                         .font(ThemeTypography.caption)
-                        .foregroundStyle(ThemeColors.textTertiary)
+                        .foregroundStyle(ThemeColors.textSecondary)
                 }
 
                 Divider()
@@ -107,19 +151,25 @@ public struct SettingsView: View {
             VStack(alignment: .leading, spacing: ThemeSpacing.md) {
                 HStack {
                     VStack(alignment: .leading, spacing: ThemeSpacing.xxs) {
-                        Text("GÓRNY PASEK MENU BAR")
+                        Text(L10n.text("GÓRNY PASEK MENU BAR", en: "MENU BAR INDICATORS"))
                             .font(ThemeTypography.cardHeader)
                             .tracking(0.5)
                             .foregroundStyle(ThemeColors.textSecondary)
 
-                        Text("Osobne wskaźniki widoczne bezpośrednio w pasku. Lewy klik otwiera MacPulse, prawy otwiera szybkie menu.")
+                        Text(L10n.text(
+                            "Osobne wskaźniki widoczne bezpośrednio w pasku. Lewy klik otwiera MacPulse, prawy otwiera szybkie menu.",
+                            en: "Individual live indicators in the top Menu Bar. Left-click opens MacPulse, right-click opens quick actions."
+                        ))
                             .font(ThemeTypography.caption)
-                            .foregroundStyle(ThemeColors.textTertiary)
+                            .foregroundStyle(ThemeColors.textSecondary)
                     }
 
                     Spacer()
 
-                    Text("\(settings.enabledMenuBarWidgets.count) / \(WidgetMetricKind.allCases.count) aktywne")
+                    Text(L10n.text(
+                        "\(settings.enabledMenuBarWidgets.count) / \(WidgetMetricKind.allCases.count) aktywne",
+                        en: "\(settings.enabledMenuBarWidgets.count) / \(WidgetMetricKind.allCases.count) active"
+                    ))
                         .font(ThemeTypography.micro)
                         .monospacedDigit()
                         .foregroundStyle(
@@ -151,21 +201,24 @@ public struct SettingsView: View {
         GlassCard {
             VStack(alignment: .leading, spacing: ThemeSpacing.md) {
                 VStack(alignment: .leading, spacing: ThemeSpacing.xxs) {
-                    Text("FORMAT I POZYCJA W MENU BAR")
+                    Text(L10n.text("FORMAT I POZYCJA W MENU BAR", en: "MENU BAR FORMAT & POSITION"))
                         .font(ThemeTypography.cardHeader)
                         .tracking(0.5)
                         .foregroundStyle(ThemeColors.textSecondary)
 
-                    Text("Wybierz, czy wyświetlać procenty czy zużyte GB oraz po której stronie ikony umieścić wartość")
+                    Text(L10n.text(
+                        "Wybierz, czy wyświetlać procenty czy zużyte GB oraz po której stronie ikony umieścić wartość",
+                        en: "Choose whether to display percentages or GB used, and which side of the icon to place values"
+                    ))
                         .font(ThemeTypography.caption)
-                        .foregroundStyle(ThemeColors.textTertiary)
+                        .foregroundStyle(ThemeColors.textSecondary)
                 }
 
                 Divider()
                     .overlay(ThemeColors.borderSubtle)
 
                 VStack(alignment: .leading, spacing: ThemeSpacing.sm) {
-                    Text("Jednostka dla RAM i Dysku")
+                    Text(L10n.text("Jednostka dla RAM i Dysku", en: "Unit for RAM and Disk"))
                         .font(ThemeTypography.rowPrimary)
                         .foregroundStyle(ThemeColors.textPrimary)
 
@@ -186,7 +239,7 @@ public struct SettingsView: View {
                 }
 
                 VStack(alignment: .leading, spacing: ThemeSpacing.sm) {
-                    Text("Pozycja wartości względem ikony")
+                    Text(L10n.text("Pozycja wartości względem ikony", en: "Value Position Relative to Icon"))
                         .font(ThemeTypography.rowPrimary)
                         .foregroundStyle(ThemeColors.textPrimary)
 
@@ -214,14 +267,17 @@ public struct SettingsView: View {
             VStack(alignment: .leading, spacing: ThemeSpacing.md) {
                 HStack(alignment: .center, spacing: ThemeSpacing.md) {
                     VStack(alignment: .leading, spacing: ThemeSpacing.xxs) {
-                        Text("NATYWNE WIDGETY PULPITU MACOS (WIDGETKIT)")
+                        Text(L10n.text("NATYWNE WIDGETY PULPITU MACOS (WIDGETKIT)", en: "NATIVE MACOS DESKTOP WIDGETS (WIDGETKIT)"))
                             .font(ThemeTypography.cardHeader)
                             .tracking(0.5)
                             .foregroundStyle(ThemeColors.textSecondary)
 
-                        Text("Osobne widgety CPU, RAM, Dysk, Sieć oraz widget zbiorczy integrują się bezpośrednio z pulpitem macOS")
+                        Text(L10n.text(
+                            "Osobne widgety CPU, RAM, Dysk, Sieć oraz widget zbiorczy integrują się bezpośrednio z pulpitem macOS",
+                            en: "Dedicated CPU, RAM, Disk, Network, and overview widgets integrate directly with the macOS desktop"
+                        ))
                             .font(ThemeTypography.caption)
-                            .foregroundStyle(ThemeColors.textTertiary)
+                            .foregroundStyle(ThemeColors.textSecondary)
                     }
 
                     Spacer()
@@ -230,7 +286,9 @@ public struct SettingsView: View {
                         refreshDesktopWidgetsNow()
                     } label: {
                         Label(
-                            widgetsRefreshedFeedback ? "Odświeżono" : "Odśwież widgety",
+                            widgetsRefreshedFeedback
+                                ? L10n.text("Odświeżono", en: "Refreshed")
+                                : L10n.text("Odśwież widgety", en: "Refresh Widgets"),
                             systemImage: widgetsRefreshedFeedback ? "checkmark.circle.fill" : "arrow.clockwise"
                         )
                     }
@@ -247,13 +305,31 @@ public struct SettingsView: View {
                 }
 
                 VStack(alignment: .leading, spacing: ThemeSpacing.xs) {
-                    Text("Jak dodać widgety na pulpit?")
+                    Text(L10n.text("Jak dodać widgety na pulpit?", en: "How to add desktop widgets?"))
                         .font(ThemeTypography.rowPrimary)
                         .foregroundStyle(ThemeColors.textPrimary)
 
-                    instructionRow(step: "1", text: "Uruchom aplikację MacPulse.app (zbudowaną z projektu Xcode MacPulse.xcodeproj), aby macOS zarejestrował rozszerzenie widgetów.")
-                    instructionRow(step: "2", text: "Kliknij prawym przyciskiem myszy na pulpicie macOS i wybierz „Edytuj widżety…”.")
-                    instructionRow(step: "3", text: "Wyszukaj „MacPulse” i przeciągnij wybrane osobne widgety (CPU, RAM, Dysk, Sieć lub Wszystkie zasoby) na pulpit.")
+                    instructionRow(
+                        step: "1",
+                        text: L10n.text(
+                            "Uruchom aplikację MacPulse.app (zbudowaną z projektu Xcode MacPulse.xcodeproj), aby macOS zarejestrował rozszerzenie widgetów.",
+                            en: "Launch MacPulse.app (built from MacPulse.xcodeproj) so macOS registers the widget extension."
+                        )
+                    )
+                    instructionRow(
+                        step: "2",
+                        text: L10n.text(
+                            "Kliknij prawym przyciskiem myszy na pulpicie macOS i wybierz „Edytuj widżety…”.",
+                            en: "Right-click on the macOS desktop and choose “Edit Widgets…”."
+                        )
+                    )
+                    instructionRow(
+                        step: "3",
+                        text: L10n.text(
+                            "Wyszukaj „MacPulse” i przeciągnij wybrane osobne widgety (CPU, RAM, Dysk, Sieć lub Wszystkie zasoby) na pulpit.",
+                            en: "Search for “MacPulse” and drag any metric widget (CPU, RAM, Disk, Network, or Overview) onto your desktop."
+                        )
+                    )
                 }
                 .padding(ThemeSpacing.sm)
                 .background(
@@ -384,9 +460,9 @@ public struct SettingsView: View {
                 .lineLimit(1)
                 .minimumScaleFactor(0.75)
 
-            Text("Mały i średni")
+            Text(L10n.text("Mały i średni", en: "Small & Medium"))
                 .font(ThemeTypography.micro)
-                .foregroundStyle(ThemeColors.textTertiary)
+                .foregroundStyle(ThemeColors.textSecondary)
         }
         .padding(ThemeSpacing.sm)
         .frame(maxWidth: .infinity, alignment: .leading)

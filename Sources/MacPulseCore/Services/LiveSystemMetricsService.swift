@@ -1,13 +1,24 @@
 import Darwin
 import Foundation
 import IOKit
+import Metal
 
 public actor LiveSystemMetricsService: SystemMetricsProvider {
     private var previousCPUTicks: [CPUTickSample]?
     private var previousDiskTotals: (read: UInt64, write: UInt64, timestamp: Date)?
     private var previousNetworkTotals: (received: UInt64, sent: UInt64, timestamp: Date)?
+    private let gpuDeviceName: String
+    private let gpuRecommendedMemoryBytes: UInt64
 
-    public init() {}
+    public init() {
+        if let device = MTLCreateSystemDefaultDevice() {
+            self.gpuDeviceName = device.name
+            self.gpuRecommendedMemoryBytes = device.recommendedMaxWorkingSetSize
+        } else {
+            self.gpuDeviceName = "GPU"
+            self.gpuRecommendedMemoryBytes = 0
+        }
+    }
 
     public func collectSnapshot() async -> SystemSnapshot {
         let now = Date()
@@ -15,13 +26,19 @@ public actor LiveSystemMetricsService: SystemMetricsProvider {
         let memory = readMemoryMetrics()
         let disk = readDiskMetrics(now: now)
         let network = readNetworkMetrics(now: now)
+        let gpu = readGPUMetrics()
+        let battery = readBatteryMetrics()
+        let thermal = readThermalMetrics(temperatureCelsius: battery.temperatureCelsius)
 
         return SystemSnapshot(
             timestamp: now,
             cpu: cpu,
             memory: memory,
             disk: disk,
-            network: network
+            network: network,
+            gpu: gpu,
+            battery: battery,
+            thermal: thermal
         )
     }
 
@@ -268,5 +285,118 @@ public actor LiveSystemMetricsService: SystemMetricsProvider {
         }
 
         return (totalReceived, totalSent)
+    }
+
+    // MARK: - GPU (IOKit IOAccelerator + Metal)
+
+    private func readGPUMetrics() -> GPUMetrics {
+        var iterator: io_iterator_t = 0
+        guard let matching = IOServiceMatching("IOAccelerator") else {
+            return GPUMetrics(
+                deviceName: gpuDeviceName,
+                utilizationPercent: 0,
+                allocatedMemoryBytes: 0,
+                totalMemoryBytes: gpuRecommendedMemoryBytes
+            )
+        }
+
+        let status = IOServiceGetMatchingServices(kIOMainPortDefault, matching, &iterator)
+        guard status == KERN_SUCCESS else {
+            return GPUMetrics(
+                deviceName: gpuDeviceName,
+                utilizationPercent: 0,
+                allocatedMemoryBytes: 0,
+                totalMemoryBytes: gpuRecommendedMemoryBytes
+            )
+        }
+        defer { IOObjectRelease(iterator) }
+
+        var bestMetrics: GPUMetrics?
+        var service = IOIteratorNext(iterator)
+        while service != 0 {
+            defer {
+                IOObjectRelease(service)
+                service = IOIteratorNext(iterator)
+            }
+
+            var propertiesRef: Unmanaged<CFMutableDictionary>?
+            let propResult = IORegistryEntryCreateCFProperties(
+                service,
+                &propertiesRef,
+                kCFAllocatorDefault,
+                0
+            )
+
+            guard propResult == KERN_SUCCESS,
+                  let properties = propertiesRef?.takeRetainedValue() as? [String: Any],
+                  let stats = properties["PerformanceStatistics"] as? [String: Any]
+            else {
+                continue
+            }
+
+            let parsed = GPUMetricsParser.parse(
+                statistics: stats,
+                deviceName: gpuDeviceName,
+                totalMemoryBytes: gpuRecommendedMemoryBytes
+            )
+
+            if let existing = bestMetrics {
+                if parsed.utilizationPercent > existing.utilizationPercent
+                    || (parsed.utilizationPercent == existing.utilizationPercent && parsed.allocatedMemoryBytes > existing.allocatedMemoryBytes) {
+                    bestMetrics = parsed
+                }
+            } else {
+                bestMetrics = parsed
+            }
+        }
+
+        return bestMetrics ?? GPUMetrics(
+            deviceName: gpuDeviceName,
+            utilizationPercent: 0,
+            allocatedMemoryBytes: 0,
+            totalMemoryBytes: gpuRecommendedMemoryBytes
+        )
+    }
+
+    // MARK: - Battery (IOKit AppleSmartBattery)
+
+    private func readBatteryMetrics() -> BatteryMetrics {
+        guard let matching = IOServiceMatching("AppleSmartBattery") else {
+            return .unavailable
+        }
+
+        let service = IOServiceGetMatchingService(kIOMainPortDefault, matching)
+        guard service != 0 else {
+            return .unavailable
+        }
+        defer { IOObjectRelease(service) }
+
+        var propertiesRef: Unmanaged<CFMutableDictionary>?
+        let propResult = IORegistryEntryCreateCFProperties(
+            service,
+            &propertiesRef,
+            kCFAllocatorDefault,
+            0
+        )
+
+        guard propResult == KERN_SUCCESS,
+              let properties = propertiesRef?.takeRetainedValue() as? [String: Any]
+        else {
+            return .unavailable
+        }
+
+        return BatteryMetricsParser.parse(properties: properties)
+    }
+
+    // MARK: - Thermal & Uptime (ProcessInfo)
+
+    private func readThermalMetrics(temperatureCelsius: Double?) -> ThermalMetrics {
+        let info = ProcessInfo.processInfo
+        return ThermalMetrics(
+            state: ThermalStateLevel(processThermalState: info.thermalState),
+            temperatureCelsius: temperatureCelsius,
+            isLowPowerModeEnabled: info.isLowPowerModeEnabled,
+            uptimeSeconds: info.systemUptime
+        )
     }
 }

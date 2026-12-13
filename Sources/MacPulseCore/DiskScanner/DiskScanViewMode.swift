@@ -9,9 +9,9 @@ public enum DiskScanViewMode: String, CaseIterable, Identifiable, Sendable {
     public var title: String {
         switch self {
         case .list:
-            return "Lista"
+            return L10n.text("Lista", en: "List")
         case .treemap:
-            return "Mapa dysku"
+            return L10n.text("Mapa dysku", en: "Disk Map")
         }
     }
 

@@ -40,8 +40,8 @@ public struct MainWindowView: View {
             detailContent
                 .frame(maxWidth: .infinity, maxHeight: .infinity)
         }
-        // Przebudowa drzewa widoków po zmianie trybu, aby odświeżyć kolory motywu.
-        .id(mode)
+        // Przebudowa drzewa widoków po zmianie trybu lub języka.
+        .id("\(mode.rawValue)-\(widgetSettings.appLanguage.rawValue)")
         .background {
             if mode == .translucent {
                 TranslucentWindowBackground()

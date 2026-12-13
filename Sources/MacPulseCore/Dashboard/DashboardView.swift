@@ -22,6 +22,8 @@ public struct DashboardView: View {
                     memoryCard
                     diskCard
                     networkCard
+                    gpuCard
+                    batteryThermalCard
                 }
 
                 HStack(alignment: .top, spacing: ThemeSpacing.md) {
@@ -46,11 +48,14 @@ public struct DashboardView: View {
     private var headerSection: some View {
         HStack(alignment: .center, spacing: ThemeSpacing.md) {
             VStack(alignment: .leading, spacing: ThemeSpacing.xxs) {
-                Text("Dashboard")
+                Text(L10n.text("Dashboard", en: "Dashboard"))
                     .font(ThemeTypography.sectionTitle)
                     .foregroundStyle(ThemeColors.textPrimary)
 
-                Text("Podgląd zużycia zasobów MacBooka w czasie rzeczywistym")
+                Text(L10n.text(
+                    "Podgląd zużycia zasobów MacBooka w czasie rzeczywistym",
+                    en: "Real-time MacBook resource monitoring"
+                ))
                     .font(ThemeTypography.caption)
                     .foregroundStyle(ThemeColors.textSecondary)
             }
@@ -61,7 +66,12 @@ public struct DashboardView: View {
                 Circle()
                     .fill(viewModel.isMonitoring ? ThemeColors.statusOptimal : ThemeColors.textTertiary)
                     .frame(width: 8, height: 8)
-                Text(viewModel.isMonitoring ? "Na żywo • 1 s" : "Wstrzymano")
+                    .accessibilityHidden(true)
+                Text(
+                    viewModel.isMonitoring
+                        ? L10n.text("Na żywo • 1 s", en: "Live • 1 s")
+                        : L10n.text("Wstrzymano", en: "Paused")
+                )
                     .font(ThemeTypography.micro)
                     .monospacedDigit()
                     .foregroundStyle(ThemeColors.textSecondary)
@@ -73,12 +83,15 @@ public struct DashboardView: View {
                     .fill(ThemeColors.bgElevated)
                     .overlay(Capsule().strokeBorder(ThemeColors.borderSubtle, lineWidth: 1))
             )
+            .accessibilityElement(children: .combine)
 
             Button {
                 viewModel.toggleMonitoring()
             } label: {
                 Label(
-                    viewModel.isMonitoring ? "Pauza" : "Wznów",
+                    viewModel.isMonitoring
+                        ? L10n.text("Pauza", en: "Pause")
+                        : L10n.text("Wznów", en: "Resume"),
                     systemImage: viewModel.isMonitoring ? "pause.fill" : "play.fill"
                 )
             }
@@ -88,36 +101,36 @@ public struct DashboardView: View {
 
     private var cpuCard: some View {
         MetricCardView(
-            title: "Procesor (CPU)",
+            title: L10n.text("Procesor (CPU)", en: "Processor (CPU)"),
             systemImage: "cpu",
             primaryValue: ByteFormatter.formatPercent(snapshot.cpu.totalUsagePercent),
-            subtitle: "\(snapshot.cpu.coreCount) rdzeni",
+            subtitle: L10n.text("\(snapshot.cpu.coreCount) rdzeni", en: "\(snapshot.cpu.coreCount) cores"),
             loadLevel: snapshot.cpu.loadLevel,
             progress: snapshot.cpu.totalUsagePercent / 100.0,
             sparklineValues: viewModel.cpuHistory,
             sparklineDomain: 0...100,
             details: [
-                MetricDetailItem(label: "Użytkownik", value: ByteFormatter.formatPercent(snapshot.cpu.userPercent)),
-                MetricDetailItem(label: "System", value: ByteFormatter.formatPercent(snapshot.cpu.systemPercent)),
-                MetricDetailItem(label: "Bezczynny", value: ByteFormatter.formatPercent(snapshot.cpu.idlePercent))
+                MetricDetailItem(label: L10n.text("Użytkownik", en: "User"), value: ByteFormatter.formatPercent(snapshot.cpu.userPercent)),
+                MetricDetailItem(label: L10n.text("System", en: "System"), value: ByteFormatter.formatPercent(snapshot.cpu.systemPercent)),
+                MetricDetailItem(label: L10n.text("Bezczynny", en: "Idle"), value: ByteFormatter.formatPercent(snapshot.cpu.idlePercent))
             ]
         )
     }
 
     private var memoryCard: some View {
         MetricCardView(
-            title: "Pamięć (RAM)",
+            title: L10n.text("Pamięć (RAM)", en: "Memory (RAM)"),
             systemImage: "memorychip",
             primaryValue: ByteFormatter.formatBytes(snapshot.memory.usedBytes),
-            subtitle: "z \(ByteFormatter.formatBytes(snapshot.memory.totalBytes))",
+            subtitle: L10n.text("z \(ByteFormatter.formatBytes(snapshot.memory.totalBytes))", en: "of \(ByteFormatter.formatBytes(snapshot.memory.totalBytes))"),
             loadLevel: snapshot.memory.loadLevel,
             progress: snapshot.memory.usagePercent / 100.0,
             sparklineValues: viewModel.memoryHistory,
             sparklineDomain: 0...100,
             details: [
-                MetricDetailItem(label: "Użycie", value: ByteFormatter.formatPercent(snapshot.memory.usagePercent)),
-                MetricDetailItem(label: "Skompresowana", value: ByteFormatter.formatBytes(snapshot.memory.compressedBytes)),
-                MetricDetailItem(label: "Wolna", value: ByteFormatter.formatBytes(snapshot.memory.freeBytes))
+                MetricDetailItem(label: L10n.text("Użycie", en: "Usage"), value: ByteFormatter.formatPercent(snapshot.memory.usagePercent)),
+                MetricDetailItem(label: L10n.text("Skompresowana", en: "Compressed"), value: ByteFormatter.formatBytes(snapshot.memory.compressedBytes)),
+                MetricDetailItem(label: L10n.text("Wolna", en: "Free"), value: ByteFormatter.formatBytes(snapshot.memory.freeBytes))
             ]
         )
     }
@@ -125,18 +138,18 @@ public struct DashboardView: View {
     private var diskCard: some View {
         let maxDiskMB = max(viewModel.diskThroughputHistoryMB.max() ?? 10, 10)
         return MetricCardView(
-            title: "Dysk (SSD)",
+            title: L10n.text("Dysk (SSD)", en: "Disk (SSD)"),
             systemImage: "internaldrive",
             primaryValue: ByteFormatter.formatBytes(snapshot.disk.usedBytes),
-            subtitle: "wolne \(ByteFormatter.formatBytes(snapshot.disk.freeBytes))",
+            subtitle: L10n.text("wolne \(ByteFormatter.formatBytes(snapshot.disk.freeBytes))", en: "free \(ByteFormatter.formatBytes(snapshot.disk.freeBytes))"),
             loadLevel: snapshot.disk.loadLevel,
             progress: snapshot.disk.usagePercent / 100.0,
             sparklineValues: viewModel.diskThroughputHistoryMB,
             sparklineDomain: 0...(maxDiskMB * 1.15),
             details: [
-                MetricDetailItem(label: "Odczyt", value: ByteFormatter.formatRate(snapshot.disk.readBytesPerSecond)),
-                MetricDetailItem(label: "Zapis", value: ByteFormatter.formatRate(snapshot.disk.writeBytesPerSecond)),
-                MetricDetailItem(label: "Zajętość", value: ByteFormatter.formatPercent(snapshot.disk.usagePercent, decimals: 0))
+                MetricDetailItem(label: L10n.text("Odczyt", en: "Read"), value: ByteFormatter.formatRate(snapshot.disk.readBytesPerSecond)),
+                MetricDetailItem(label: L10n.text("Zapis", en: "Write"), value: ByteFormatter.formatRate(snapshot.disk.writeBytesPerSecond)),
+                MetricDetailItem(label: L10n.text("Zajętość", en: "Used"), value: ByteFormatter.formatPercent(snapshot.disk.usagePercent, decimals: 0))
             ]
         )
     }
@@ -144,7 +157,7 @@ public struct DashboardView: View {
     private var networkCard: some View {
         let maxNetMB = max(viewModel.networkThroughputHistoryMB.max() ?? 5, 5)
         return MetricCardView(
-            title: "Sieć / Internet",
+            title: L10n.text("Sieć / Internet", en: "Network"),
             systemImage: "network",
             primaryValue: ByteFormatter.formatRate(snapshot.network.downloadBytesPerSecond),
             subtitle: "↑ \(ByteFormatter.formatRate(snapshot.network.uploadBytesPerSecond))",
@@ -153,25 +166,50 @@ public struct DashboardView: View {
             sparklineValues: viewModel.networkThroughputHistoryMB,
             sparklineDomain: 0...(maxNetMB * 1.15),
             details: [
-                MetricDetailItem(label: "Pobrano", value: ByteFormatter.formatBytes(snapshot.network.totalReceivedBytes)),
-                MetricDetailItem(label: "Wysłano", value: ByteFormatter.formatBytes(snapshot.network.totalSentBytes)),
-                MetricDetailItem(label: "Łącznie/s", value: ByteFormatter.formatRate(snapshot.network.totalThroughputBytesPerSecond))
+                MetricDetailItem(label: L10n.text("Pobrano", en: "Downloaded"), value: ByteFormatter.formatBytes(snapshot.network.totalReceivedBytes)),
+                MetricDetailItem(label: L10n.text("Wysłano", en: "Uploaded"), value: ByteFormatter.formatBytes(snapshot.network.totalSentBytes)),
+                MetricDetailItem(label: L10n.text("Łącznie/s", en: "Total/s"), value: ByteFormatter.formatRate(snapshot.network.totalThroughputBytesPerSecond))
             ]
+        )
+    }
+
+    private var gpuCard: some View {
+        MetricCardView(
+            title: L10n.text("Grafika (GPU)", en: "Graphics (GPU)"),
+            systemImage: "display",
+            primaryValue: ByteFormatter.formatPercent(snapshot.gpu.utilizationPercent),
+            subtitle: snapshot.gpu.deviceName,
+            loadLevel: snapshot.gpu.loadLevel,
+            progress: snapshot.gpu.utilizationPercent / 100.0,
+            sparklineValues: viewModel.gpuHistory,
+            sparklineDomain: 0...100,
+            details: [
+                MetricDetailItem(label: L10n.text("Pamięć GPU", en: "GPU Memory"), value: ByteFormatter.formatBytes(snapshot.gpu.allocatedMemoryBytes)),
+                MetricDetailItem(label: L10n.text("Limit", en: "Max Budget"), value: ByteFormatter.formatBytes(snapshot.gpu.totalMemoryBytes)),
+                MetricDetailItem(label: L10n.text("Udział VRAM", en: "VRAM Share"), value: ByteFormatter.formatPercent(snapshot.gpu.memoryUsagePercent, decimals: 0))
+            ]
+        )
+    }
+
+    private var batteryThermalCard: some View {
+        BatteryThermalCardView(
+            battery: snapshot.battery,
+            thermal: snapshot.thermal
         )
     }
 
     private var perCoreCard: some View {
         GlassCard {
             VStack(alignment: .leading, spacing: ThemeSpacing.sm) {
-                Text("OBCIĄŻENIE RDZENI CPU")
+                Text(L10n.text("OBCIĄŻENIE RDZENI CPU", en: "CPU CORE UTILIZATION"))
                     .font(ThemeTypography.cardHeader)
                     .tracking(0.5)
                     .foregroundStyle(ThemeColors.textSecondary)
 
                 if snapshot.cpu.perCoreUsagePercent.isEmpty {
-                    Text("Zbieranie danych o rdzeniach...")
+                    Text(L10n.text("Zbieranie danych o rdzeniach...", en: "Collecting core metrics..."))
                         .font(ThemeTypography.caption)
-                        .foregroundStyle(ThemeColors.textTertiary)
+                        .foregroundStyle(ThemeColors.textSecondary)
                         .frame(maxWidth: .infinity, alignment: .leading)
                         .padding(.vertical, ThemeSpacing.md)
                 } else {
@@ -183,7 +221,7 @@ public struct DashboardView: View {
                         ForEach(Array(snapshot.cpu.perCoreUsagePercent.enumerated()), id: \.offset) { index, load in
                             VStack(alignment: .leading, spacing: ThemeSpacing.xxs) {
                                 HStack {
-                                    Text("Rdzeń \(index + 1)")
+                                    Text(L10n.text("Rdzeń \(index + 1)", en: "Core \(index + 1)"))
                                         .font(ThemeTypography.micro)
                                         .monospacedDigit()
                                         .foregroundStyle(ThemeColors.textSecondary)
@@ -194,7 +232,9 @@ public struct DashboardView: View {
                                         .foregroundStyle(ThemeColors.textPrimary)
                                 }
                                 GradientProgressBar(progress: load / 100.0, height: 4)
+                                    .accessibilityHidden(true)
                             }
+                            .accessibilityElement(children: .combine)
                         }
                     }
                 }
@@ -206,28 +246,28 @@ public struct DashboardView: View {
     private var memoryBreakdownCard: some View {
         GlassCard {
             VStack(alignment: .leading, spacing: ThemeSpacing.sm) {
-                Text("STRUKTURA PAMIĘCI RAM")
+                Text(L10n.text("STRUKTURA PAMIĘCI RAM", en: "MEMORY BREAKDOWN"))
                     .font(ThemeTypography.cardHeader)
                     .tracking(0.5)
                     .foregroundStyle(ThemeColors.textSecondary)
 
                 memoryRow(
-                    label: "Aktywna (Active)",
+                    label: L10n.text("Aktywna (Active)", en: "Active"),
                     bytes: snapshot.memory.activeBytes,
                     total: snapshot.memory.totalBytes
                 )
                 memoryRow(
-                    label: "Zablokowana (Wired)",
+                    label: L10n.text("Zablokowana (Wired)", en: "Wired"),
                     bytes: snapshot.memory.wiredBytes,
                     total: snapshot.memory.totalBytes
                 )
                 memoryRow(
-                    label: "Skompresowana",
+                    label: L10n.text("Skompresowana", en: "Compressed"),
                     bytes: snapshot.memory.compressedBytes,
                     total: snapshot.memory.totalBytes
                 )
                 memoryRow(
-                    label: "Dostępna",
+                    label: L10n.text("Dostępna", en: "Available"),
                     bytes: snapshot.memory.freeBytes,
                     total: snapshot.memory.totalBytes
                 )
@@ -250,6 +290,8 @@ public struct DashboardView: View {
                     .foregroundStyle(ThemeColors.textPrimary)
             }
             GradientProgressBar(progress: ratio, height: 4)
+                .accessibilityHidden(true)
         }
+        .accessibilityElement(children: .combine)
     }
 }

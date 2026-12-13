@@ -71,11 +71,14 @@ public struct DiskScannerView: View {
     private var headerSection: some View {
         HStack(alignment: .center, spacing: ThemeSpacing.md) {
             VStack(alignment: .leading, spacing: ThemeSpacing.xxs) {
-                Text("Skaner dysku")
+                Text(L10n.text("Skaner dysku", en: "Disk Scanner"))
                     .font(ThemeTypography.sectionTitle)
                     .foregroundStyle(ThemeColors.textPrimary)
 
-                Text("Wyszukiwanie największych plików i folderów zajmujących miejsce na MacBooku")
+                Text(L10n.text(
+                    "Wyszukiwanie największych plików i folderów zajmujących miejsce na MacBooku",
+                    en: "Find the largest files and folders taking up space on your Mac"
+                ))
                     .font(ThemeTypography.caption)
                     .foregroundStyle(ThemeColors.textSecondary)
             }
@@ -87,7 +90,10 @@ public struct DiskScannerView: View {
                     Image(systemName: "sparkles")
                         .font(.system(size: 12, weight: .semibold))
                         .foregroundStyle(ThemeColors.statusOptimal)
-                    Text("Odzyskano \(ByteFormatter.formatBytes(viewModel.reclaimedBytesSession))")
+                    Text(L10n.text(
+                        "Odzyskano \(ByteFormatter.formatBytes(viewModel.reclaimedBytesSession))",
+                        en: "Reclaimed \(ByteFormatter.formatBytes(viewModel.reclaimedBytesSession))"
+                    ))
                         .font(ThemeTypography.micro)
                         .monospacedDigit()
                         .foregroundStyle(ThemeColors.textPrimary)
@@ -109,7 +115,7 @@ public struct DiskScannerView: View {
                 }
             } label: {
                 Label(
-                    viewModel.isScanning ? "Zatrzymaj" : "Skanuj",
+                    viewModel.isScanning ? L10n.text("Zatrzymaj", en: "Stop") : L10n.text("Skanuj", en: "Scan"),
                     systemImage: viewModel.isScanning ? "stop.fill" : "magnifyingglass"
                 )
             }
@@ -134,7 +140,7 @@ public struct DiskScannerView: View {
                     Button {
                         viewModel.chooseDirectory()
                     } label: {
-                        Label("Wybierz folder…", systemImage: "folder.badge.plus")
+                        Label(L10n.text("Wybierz folder…", en: "Choose Folder…"), systemImage: "folder.badge.plus")
                     }
                     .buttonStyle(GamingButtonStyle(variant: .secondary))
                     .disabled(viewModel.isScanning)
@@ -159,7 +165,7 @@ public struct DiskScannerView: View {
                     Spacer()
 
                     HStack(spacing: ThemeSpacing.xs) {
-                        Text("PRÓG:")
+                        Text(L10n.text("PRÓG:", en: "MIN SIZE:"))
                             .font(ThemeTypography.micro)
                             .tracking(0.5)
                             .foregroundStyle(ThemeColors.textTertiary)
@@ -407,7 +413,10 @@ public struct DiskScannerView: View {
                         .font(.system(size: 13, weight: .medium))
                         .foregroundStyle(ThemeColors.textTertiary)
 
-                    TextField("Szukaj po nazwie lub ścieżce pliku...", text: $viewModel.searchText)
+                    TextField(
+                        L10n.text("Szukaj po nazwie lub ścieżce pliku...", en: "Search by file name or path..."),
+                        text: $viewModel.searchText
+                    )
                         .textFieldStyle(.plain)
                         .font(ThemeTypography.rowValue)
                         .foregroundStyle(ThemeColors.textPrimary)
@@ -468,7 +477,7 @@ public struct DiskScannerView: View {
                 let resultCount = viewModel.viewMode == .treemap
                     ? viewModel.treemapDisplayChildren.count
                     : viewModel.filteredItems.count
-                Text("\(resultCount) wyników")
+                Text(L10n.text("\(resultCount) wyników", en: "\(resultCount) results"))
                     .font(ThemeTypography.micro)
                     .monospacedDigit()
                     .foregroundStyle(ThemeColors.textSecondary)
@@ -614,7 +623,7 @@ public struct DiskScannerView: View {
             sortHeaderButton(for: .name, alignment: .leading)
                 .frame(minWidth: 240, maxWidth: .infinity, alignment: .leading)
 
-            Text("UDZIAŁ")
+            Text(L10n.text("UDZIAŁ", en: "SHARE"))
                 .font(ThemeTypography.cardHeader)
                 .tracking(0.5)
                 .foregroundStyle(ThemeColors.textSecondary)
@@ -626,7 +635,7 @@ public struct DiskScannerView: View {
             sortHeaderButton(for: .modifiedDate, alignment: .trailing)
                 .frame(width: 100, alignment: .trailing)
 
-            Text("AKCJE")
+            Text(L10n.text("AKCJE", en: "ACTIONS"))
                 .font(ThemeTypography.cardHeader)
                 .tracking(0.5)
                 .foregroundStyle(ThemeColors.textSecondary)

@@ -12,15 +12,15 @@ public enum NavigationSection: String, CaseIterable, Identifiable, Sendable {
     public var title: String {
         switch self {
         case .dashboard:
-            return "Dashboard"
+            return L10n.text("Dashboard", en: "Dashboard")
         case .processes:
-            return "Procesy"
+            return L10n.text("Procesy", en: "Processes")
         case .diskScanner:
-            return "Skaner dysku"
+            return L10n.text("Skaner dysku", en: "Disk Scanner")
         case .junkCleaner:
-            return "Czyszczenie"
+            return L10n.text("Czyszczenie", en: "Cleaner")
         case .settings:
-            return "Ustawienia"
+            return L10n.text("Ustawienia", en: "Settings")
         }
     }
 
@@ -42,15 +42,15 @@ public enum NavigationSection: String, CaseIterable, Identifiable, Sendable {
     public var subtitle: String {
         switch self {
         case .dashboard:
-            return "CPU, RAM, Dysk i Sieć w czasie rzeczywistym"
+            return L10n.text("CPU, RAM, Dysk i Sieć w czasie rzeczywistym", en: "Real-time CPU, RAM, Disk, and Network")
         case .processes:
-            return "Zużycie zasobów per aplikacja i proces"
+            return L10n.text("Zużycie zasobów per aplikacja i proces", en: "Resource usage per app and process")
         case .diskScanner:
-            return "Wyszukiwanie dużych plików i folderów"
+            return L10n.text("Wyszukiwanie dużych plików i folderów", en: "Find large files and folders")
         case .junkCleaner:
-            return "Bezpieczne czyszczenie cache, logów i śmieci"
+            return L10n.text("Bezpieczne czyszczenie cache, logów i śmieci", en: "Safe cache, logs, and junk cleanup")
         case .settings:
-            return "Widgety pulpitu i konfiguracja Menu Bar"
+            return L10n.text("Widgety pulpitu i konfiguracja Menu Bar", en: "Desktop widgets and Menu Bar settings")
         }
     }
 }
