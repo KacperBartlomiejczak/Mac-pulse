@@ -8,6 +8,7 @@ public struct MainWindowView: View {
     private let dashboardViewModel: DashboardViewModel
     private let processesViewModel: ProcessesViewModel
     private let diskScannerViewModel: DiskScannerViewModel
+    private let junkCleanerViewModel: JunkCleanerViewModel
     private let widgetSettings: WidgetSettingsStore
 
     public init(
@@ -15,12 +16,14 @@ public struct MainWindowView: View {
         dashboardViewModel: DashboardViewModel,
         processesViewModel: ProcessesViewModel,
         diskScannerViewModel: DiskScannerViewModel,
+        junkCleanerViewModel: JunkCleanerViewModel = JunkCleanerViewModel(cleanerProvider: LiveJunkCleanerService()),
         widgetSettings: WidgetSettingsStore
     ) {
         self._selectedSection = selectedSection
         self.dashboardViewModel = dashboardViewModel
         self.processesViewModel = processesViewModel
         self.diskScannerViewModel = diskScannerViewModel
+        self.junkCleanerViewModel = junkCleanerViewModel
         self.widgetSettings = widgetSettings
     }
 
@@ -199,6 +202,8 @@ public struct MainWindowView: View {
             ProcessesView(viewModel: processesViewModel)
         case .diskScanner:
             DiskScannerView(viewModel: diskScannerViewModel)
+        case .junkCleaner:
+            JunkCleanerView(viewModel: junkCleanerViewModel)
         case .settings:
             SettingsView(
                 settings: widgetSettings,

@@ -1,8 +1,6 @@
 import SwiftUI
 
 public struct SelectableCardButtonStyle: ButtonStyle {
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-
     private let isSelected: Bool
     private let cornerRadius: CGFloat
     private let unselectedBackground: Color
@@ -22,20 +20,19 @@ public struct SelectableCardButtonStyle: ButtonStyle {
             configuration: configuration,
             isSelected: isSelected,
             cornerRadius: cornerRadius,
-            unselectedBackground: unselectedBackground,
-            reduceMotion: reduceMotion
+            unselectedBackground: unselectedBackground
         )
     }
 }
 
 private struct SelectableCardButtonBody: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @State private var isHovered = false
 
     let configuration: ButtonStyle.Configuration
     let isSelected: Bool
     let cornerRadius: CGFloat
     let unselectedBackground: Color
-    let reduceMotion: Bool
 
     var body: some View {
         let shape = RoundedRectangle(cornerRadius: cornerRadius, style: .continuous)

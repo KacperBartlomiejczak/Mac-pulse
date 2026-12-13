@@ -4,6 +4,7 @@ public enum NavigationSection: String, CaseIterable, Identifiable, Sendable {
     case dashboard
     case processes
     case diskScanner
+    case junkCleaner
     case settings
 
     public var id: String { rawValue }
@@ -16,6 +17,8 @@ public enum NavigationSection: String, CaseIterable, Identifiable, Sendable {
             return "Procesy"
         case .diskScanner:
             return "Skaner dysku"
+        case .junkCleaner:
+            return "Czyszczenie"
         case .settings:
             return "Ustawienia"
         }
@@ -29,6 +32,8 @@ public enum NavigationSection: String, CaseIterable, Identifiable, Sendable {
             return "cpu"
         case .diskScanner:
             return "internaldrive"
+        case .junkCleaner:
+            return "sparkles"
         case .settings:
             return "gearshape"
         }
@@ -42,6 +47,8 @@ public enum NavigationSection: String, CaseIterable, Identifiable, Sendable {
             return "Zużycie zasobów per aplikacja i proces"
         case .diskScanner:
             return "Wyszukiwanie dużych plików i folderów"
+        case .junkCleaner:
+            return "Bezpieczne czyszczenie cache, logów i śmieci"
         case .settings:
             return "Widgety pulpitu i konfiguracja Menu Bar"
         }

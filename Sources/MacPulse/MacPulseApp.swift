@@ -14,6 +14,9 @@ struct MacPulseApp: App {
     @State private var diskScannerViewModel = DiskScannerViewModel(
         scannerProvider: LiveDiskScannerService()
     )
+    @State private var junkCleanerViewModel = JunkCleanerViewModel(
+        cleanerProvider: LiveJunkCleanerService()
+    )
     @State private var widgetSettings = WidgetSettingsStore()
     @State private var menuBarManager = MenuBarStatusManager()
 
@@ -31,6 +34,7 @@ struct MacPulseApp: App {
                 dashboardViewModel: dashboardViewModel,
                 processesViewModel: processesViewModel,
                 diskScannerViewModel: diskScannerViewModel,
+                junkCleanerViewModel: junkCleanerViewModel,
                 widgetSettings: widgetSettings
             )
             .preferredColorScheme(widgetSettings.appearanceMode.preferredColorScheme)

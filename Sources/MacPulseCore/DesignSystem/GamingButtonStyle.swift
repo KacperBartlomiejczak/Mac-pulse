@@ -3,11 +3,10 @@ import SwiftUI
 public enum GamingButtonVariant: Sendable {
     case primary
     case secondary
+    case destructive
 }
 
 public struct GamingButtonStyle: ButtonStyle {
-    @Environment(\.accessibilityReduceMotion) private var reduceMotion
-
     private let variant: GamingButtonVariant
     private let fullWidth: Bool
 
@@ -20,20 +19,19 @@ public struct GamingButtonStyle: ButtonStyle {
         GamingButtonBody(
             configuration: configuration,
             variant: variant,
-            fullWidth: fullWidth,
-            reduceMotion: reduceMotion
+            fullWidth: fullWidth
         )
     }
 }
 
 private struct GamingButtonBody: View {
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @Environment(\.isEnabled) private var isEnabled
     @State private var isHovered = false
 
     let configuration: ButtonStyle.Configuration
     let variant: GamingButtonVariant
     let fullWidth: Bool
-    let reduceMotion: Bool
 
     var body: some View {
         let shape = RoundedRectangle(
@@ -42,8 +40,8 @@ private struct GamingButtonBody: View {
         )
 
         configuration.label
-            .font(variant == .primary ? ThemeTypography.rowPrimary : ThemeTypography.caption)
-            .foregroundStyle(variant == .primary ? ThemeColors.textPrimary : ThemeColors.textSecondary)
+            .font(variant == .secondary ? ThemeTypography.caption : ThemeTypography.rowPrimary)
+            .foregroundStyle(variant == .secondary ? ThemeColors.textSecondary : ThemeColors.textPrimary)
             .frame(maxWidth: fullWidth ? .infinity : nil)
             .padding(.horizontal, ThemeSpacing.sm)
             .padding(.vertical, ThemeSpacing.xs)
@@ -57,6 +55,12 @@ private struct GamingButtonBody: View {
                     shape
                         .fill(isHovered ? ThemeColors.bgSurfaceHover : ThemeColors.bgElevated)
                         .overlay(shape.strokeBorder(ThemeColors.borderSubtle, lineWidth: 1))
+                case .destructive:
+                    ZStack {
+                        shape.fill(ThemeColors.bgElevated)
+                        shape.fill(ThemeColors.statusCritical.opacity(isHovered ? 0.28 : 0.20))
+                    }
+                    .overlay(shape.strokeBorder(ThemeColors.statusCritical.opacity(0.55), lineWidth: 1))
                 }
             }
             .clipShape(shape)
