@@ -2,38 +2,60 @@ import CoreGraphics
 
 public struct NotchGeometry: Sendable, Equatable {
     public static let shadowPadding: CGFloat = 16
-    public static let expandedWidth: CGFloat = 440
+    public static let minExpandedWidth: CGFloat = 460
     public static let expandedHeight: CGFloat = 228
-    public static let compactNotchWidth: CGFloat = 356
     public static let compactNoNotchWidth: CGFloat = 248
     public static let defaultCompactHeight: CGFloat = 34
-    public static let hardwareNotchGapWidth: CGFloat = 176
+    public static let defaultHardwareNotchWidth: CGFloat = 212
+    public static let notchSideBreathingRoom: CGFloat = 16
+    public static let compactEarWidth: CGFloat = 100
     public static let noNotchGapWidth: CGFloat = 16
 
     public let hasHardwareNotch: Bool
     public let safeAreaTop: CGFloat
+    public let hardwareNotchWidth: CGFloat
 
-    public init(hasHardwareNotch: Bool, safeAreaTop: CGFloat) {
+    public init(
+        hasHardwareNotch: Bool,
+        safeAreaTop: CGFloat,
+        hardwareNotchWidth: CGFloat? = nil
+    ) {
         self.hasHardwareNotch = hasHardwareNotch
         self.safeAreaTop = max(0, safeAreaTop)
+        if hasHardwareNotch {
+            let measured = hardwareNotchWidth ?? Self.defaultHardwareNotchWidth
+            self.hardwareNotchWidth = measured > 0 ? measured : Self.defaultHardwareNotchWidth
+        } else {
+            self.hardwareNotchWidth = 0
+        }
     }
 
     public var compactSize: CGSize {
-        let width = hasHardwareNotch ? Self.compactNotchWidth : Self.compactNoNotchWidth
+        let width: CGFloat
+        if hasHardwareNotch {
+            let raw = centerGapWidth + (Self.compactEarWidth * 2)
+            width = Self.roundUpToGrid(raw)
+        } else {
+            width = Self.compactNoNotchWidth
+        }
         let height = hasHardwareNotch ? max(Self.defaultCompactHeight, safeAreaTop) : Self.defaultCompactHeight
         return CGSize(width: width, height: height)
     }
 
     public var expandedSize: CGSize {
-        CGSize(width: Self.expandedWidth, height: Self.expandedHeight)
+        let minWidthForNotch = hasHardwareNotch
+            ? Self.roundUpToGrid(hardwareNotchWidth + 240)
+            : Self.minExpandedWidth
+        let width = max(Self.minExpandedWidth, minWidthForNotch)
+        return CGSize(width: width, height: Self.expandedHeight)
     }
 
     public var centerGapWidth: CGFloat {
-        hasHardwareNotch ? Self.hardwareNotchGapWidth : Self.noNotchGapWidth
+        hasHardwareNotch ? (hardwareNotchWidth + Self.notchSideBreathingRoom) : Self.noNotchGapWidth
     }
 
     public var topHeaderHeight: CGFloat {
-        hasHardwareNotch ? max(32, safeAreaTop) : 32
+        hasHardwareNotch ? max(34, safeAreaTop) : 32
     }
 
     public func contentSize(for mode: NotchDisplayMode) -> CGSize {
@@ -58,5 +80,9 @@ public struct NotchGeometry: Sendable, Equatable {
         let y = screenFrame.origin.y + screenFrame.height - totalHeight
 
         return CGRect(x: x, y: y, width: totalWidth, height: totalHeight)
+    }
+
+    private static func roundUpToGrid(_ value: CGFloat) -> CGFloat {
+        ceil(value / 4.0) * 4.0
     }
 }

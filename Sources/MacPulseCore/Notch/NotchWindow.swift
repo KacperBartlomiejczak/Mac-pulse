@@ -122,9 +122,20 @@ public final class NotchWindow: NSPanel {
     private func updateGeometryForCurrentScreen() {
         guard let screen = targetScreen() else { return }
         let safeTop = screen.safeAreaInsets.top
+        let measuredNotchWidth: CGFloat?
+        if safeTop > 0,
+           let leftArea = screen.auxiliaryTopLeftArea,
+           let rightArea = screen.auxiliaryTopRightArea {
+            let gap = screen.frame.width - leftArea.width - rightArea.width
+            measuredNotchWidth = gap > 0 ? gap : nil
+        } else {
+            measuredNotchWidth = nil
+        }
+
         viewModel.geometry = NotchGeometry(
             hasHardwareNotch: safeTop > 0,
-            safeAreaTop: safeTop
+            safeAreaTop: safeTop,
+            hardwareNotchWidth: measuredNotchWidth
         )
     }
 

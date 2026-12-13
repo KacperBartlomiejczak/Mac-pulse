@@ -35,6 +35,8 @@ public struct NotchCompactView: View {
                     .font(.system(size: 11, weight: .semibold))
                     .monospacedDigit()
                     .foregroundStyle(Color(hex: 0xF8FAFC))
+                    .lineLimit(1)
+                    .fixedSize()
             }
             .frame(maxWidth: .infinity, alignment: .trailing)
             .padding(.leading, ThemeSpacing.md)
@@ -55,6 +57,8 @@ public struct NotchCompactView: View {
                     .font(.system(size: 11, weight: .semibold))
                     .monospacedDigit()
                     .foregroundStyle(Color(hex: 0xF8FAFC))
+                    .lineLimit(1)
+                    .fixedSize()
 
                 Circle()
                     .fill(statusColor(for: memoryLoadLevel))
