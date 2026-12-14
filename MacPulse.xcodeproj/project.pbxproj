@@ -109,6 +109,34 @@
 		0FF9D1FD09D8E9FF2C03D88C /* JunkItemRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 07AD751B735B26A692DDFDE1 /* JunkItemRowView.swift */; };
 		17684AF188368CEEE47BF1A7 /* JunkScanSummary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1CB5E716AB1EEB2ECE2F26FD /* JunkScanSummary.swift */; };
 		23CA544DDFBA485F0F627E21 /* LiveJunkCleanerService.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6BD0770483F8315FE2554D4 /* LiveJunkCleanerService.swift */; };
+		AA11BB22CC33DD44EE559101 /* StartupItemCategory.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA11BB22CC33DD44EE559001 /* StartupItemCategory.swift */; };
+		AA11BB22CC33DD44EE559102 /* StartupItemStatus.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA11BB22CC33DD44EE559002 /* StartupItemStatus.swift */; };
+		AA11BB22CC33DD44EE559103 /* StartupItem.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA11BB22CC33DD44EE559003 /* StartupItem.swift */; };
+		AA11BB22CC33DD44EE559104 /* StartupScanSummary.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA11BB22CC33DD44EE559004 /* StartupScanSummary.swift */; };
+		AA11BB22CC33DD44EE559105 /* ParsedLaunchPlist.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA11BB22CC33DD44EE559005 /* ParsedLaunchPlist.swift */; };
+		AA11BB22CC33DD44EE559106 /* StartupPlistParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA11BB22CC33DD44EE559006 /* StartupPlistParser.swift */; };
+		AA11BB22CC33DD44EE559107 /* LaunchctlJobState.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA11BB22CC33DD44EE559007 /* LaunchctlJobState.swift */; };
+		AA11BB22CC33DD44EE559108 /* BTMLoginItemEntry.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA11BB22CC33DD44EE559008 /* BTMLoginItemEntry.swift */; };
+		AA11BB22CC33DD44EE559109 /* LaunchctlOutputParser.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA11BB22CC33DD44EE559009 /* LaunchctlOutputParser.swift */; };
+		AA11BB22CC33DD44EE559110 /* StartupManagerError.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA11BB22CC33DD44EE559010 /* StartupManagerError.swift */; };
+		AA11BB22CC33DD44EE559111 /* StartupManagerProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA11BB22CC33DD44EE559011 /* StartupManagerProvider.swift */; };
+		AA11BB22CC33DD44EE559112 /* LiveStartupManagerService.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA11BB22CC33DD44EE559012 /* LiveStartupManagerService.swift */; };
+		AA11BB22CC33DD44EE559113 /* StartupManagerViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA11BB22CC33DD44EE559013 /* StartupManagerViewModel.swift */; };
+		AA11BB22CC33DD44EE559114 /* StartupItemRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA11BB22CC33DD44EE559014 /* StartupItemRowView.swift */; };
+		AA11BB22CC33DD44EE559115 /* StartupManagerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA11BB22CC33DD44EE559015 /* StartupManagerView.swift */; };
+		AA11BB22CC33DD44EE570000 /* AppLeftover.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA11BB22CC33DD44EE560000 /* AppLeftover.swift */; };
+		AA11BB22CC33DD44EE570001 /* AppLeftoverRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA11BB22CC33DD44EE560001 /* AppLeftoverRowView.swift */; };
+		AA11BB22CC33DD44EE570002 /* AppLeftoverScan.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA11BB22CC33DD44EE560002 /* AppLeftoverScan.swift */; };
+		AA11BB22CC33DD44EE570003 /* AppUninstallResult.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA11BB22CC33DD44EE560003 /* AppUninstallResult.swift */; };
+		AA11BB22CC33DD44EE570004 /* AppUninstallerError.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA11BB22CC33DD44EE560004 /* AppUninstallerError.swift */; };
+		AA11BB22CC33DD44EE570005 /* AppUninstallerProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA11BB22CC33DD44EE560005 /* AppUninstallerProvider.swift */; };
+		AA11BB22CC33DD44EE570006 /* AppUninstallerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA11BB22CC33DD44EE560006 /* AppUninstallerView.swift */; };
+		AA11BB22CC33DD44EE570007 /* AppUninstallerViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA11BB22CC33DD44EE560007 /* AppUninstallerViewModel.swift */; };
+		AA11BB22CC33DD44EE570008 /* InstalledApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA11BB22CC33DD44EE560008 /* InstalledApp.swift */; };
+		AA11BB22CC33DD44EE570009 /* InstalledAppRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA11BB22CC33DD44EE560009 /* InstalledAppRowView.swift */; };
+		AA11BB22CC33DD44EE570010 /* LeftoverLocation.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA11BB22CC33DD44EE560010 /* LeftoverLocation.swift */; };
+		AA11BB22CC33DD44EE570011 /* LeftoverMatcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA11BB22CC33DD44EE560011 /* LeftoverMatcher.swift */; };
+		AA11BB22CC33DD44EE570012 /* LiveAppUninstallerService.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA11BB22CC33DD44EE560012 /* LiveAppUninstallerService.swift */; };
 		AC17C0617605C93E90E0DB9F /* ProcessApplicationGroup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92C0DE805FFE551D528AA497 /* ProcessApplicationGroup.swift */; };
 		5ADEAADB122A5323D4405D9C /* ProcessApplicationGroupRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC7ECCD9C338B9D9DA74EB8D /* ProcessApplicationGroupRowView.swift */; };
 		43EB53CA07516A51912C3042 /* ProcessGroupBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B14192A68EDEE14CF626592 /* ProcessGroupBuilder.swift */; };
@@ -324,6 +352,34 @@
 		07AD751B735B26A692DDFDE1 /* JunkItemRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "JunkItemRowView.swift"; path = "Sources/MacPulseCore/JunkCleaner/JunkItemRowView.swift"; sourceTree = SOURCE_ROOT; };
 		1CB5E716AB1EEB2ECE2F26FD /* JunkScanSummary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "JunkScanSummary.swift"; path = "Sources/MacPulseCore/JunkCleaner/JunkScanSummary.swift"; sourceTree = SOURCE_ROOT; };
 		A6BD0770483F8315FE2554D4 /* LiveJunkCleanerService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "LiveJunkCleanerService.swift"; path = "Sources/MacPulseCore/JunkCleaner/LiveJunkCleanerService.swift"; sourceTree = SOURCE_ROOT; };
+		AA11BB22CC33DD44EE559001 /* StartupItemCategory.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "StartupItemCategory.swift"; path = "Sources/MacPulseCore/Startup/StartupItemCategory.swift"; sourceTree = SOURCE_ROOT; };
+		AA11BB22CC33DD44EE559002 /* StartupItemStatus.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "StartupItemStatus.swift"; path = "Sources/MacPulseCore/Startup/StartupItemStatus.swift"; sourceTree = SOURCE_ROOT; };
+		AA11BB22CC33DD44EE559003 /* StartupItem.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "StartupItem.swift"; path = "Sources/MacPulseCore/Startup/StartupItem.swift"; sourceTree = SOURCE_ROOT; };
+		AA11BB22CC33DD44EE559004 /* StartupScanSummary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "StartupScanSummary.swift"; path = "Sources/MacPulseCore/Startup/StartupScanSummary.swift"; sourceTree = SOURCE_ROOT; };
+		AA11BB22CC33DD44EE559005 /* ParsedLaunchPlist.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ParsedLaunchPlist.swift"; path = "Sources/MacPulseCore/Startup/ParsedLaunchPlist.swift"; sourceTree = SOURCE_ROOT; };
+		AA11BB22CC33DD44EE559006 /* StartupPlistParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "StartupPlistParser.swift"; path = "Sources/MacPulseCore/Startup/StartupPlistParser.swift"; sourceTree = SOURCE_ROOT; };
+		AA11BB22CC33DD44EE559007 /* LaunchctlJobState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "LaunchctlJobState.swift"; path = "Sources/MacPulseCore/Startup/LaunchctlJobState.swift"; sourceTree = SOURCE_ROOT; };
+		AA11BB22CC33DD44EE559008 /* BTMLoginItemEntry.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "BTMLoginItemEntry.swift"; path = "Sources/MacPulseCore/Startup/BTMLoginItemEntry.swift"; sourceTree = SOURCE_ROOT; };
+		AA11BB22CC33DD44EE559009 /* LaunchctlOutputParser.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "LaunchctlOutputParser.swift"; path = "Sources/MacPulseCore/Startup/LaunchctlOutputParser.swift"; sourceTree = SOURCE_ROOT; };
+		AA11BB22CC33DD44EE559010 /* StartupManagerError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "StartupManagerError.swift"; path = "Sources/MacPulseCore/Startup/StartupManagerError.swift"; sourceTree = SOURCE_ROOT; };
+		AA11BB22CC33DD44EE559011 /* StartupManagerProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "StartupManagerProvider.swift"; path = "Sources/MacPulseCore/Startup/StartupManagerProvider.swift"; sourceTree = SOURCE_ROOT; };
+		AA11BB22CC33DD44EE559012 /* LiveStartupManagerService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "LiveStartupManagerService.swift"; path = "Sources/MacPulseCore/Startup/LiveStartupManagerService.swift"; sourceTree = SOURCE_ROOT; };
+		AA11BB22CC33DD44EE559013 /* StartupManagerViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "StartupManagerViewModel.swift"; path = "Sources/MacPulseCore/Startup/StartupManagerViewModel.swift"; sourceTree = SOURCE_ROOT; };
+		AA11BB22CC33DD44EE559014 /* StartupItemRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "StartupItemRowView.swift"; path = "Sources/MacPulseCore/Startup/StartupItemRowView.swift"; sourceTree = SOURCE_ROOT; };
+		AA11BB22CC33DD44EE559015 /* StartupManagerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "StartupManagerView.swift"; path = "Sources/MacPulseCore/Startup/StartupManagerView.swift"; sourceTree = SOURCE_ROOT; };
+		AA11BB22CC33DD44EE560000 /* AppLeftover.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AppLeftover.swift"; path = "Sources/MacPulseCore/Uninstaller/AppLeftover.swift"; sourceTree = SOURCE_ROOT; };
+		AA11BB22CC33DD44EE560001 /* AppLeftoverRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AppLeftoverRowView.swift"; path = "Sources/MacPulseCore/Uninstaller/AppLeftoverRowView.swift"; sourceTree = SOURCE_ROOT; };
+		AA11BB22CC33DD44EE560002 /* AppLeftoverScan.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AppLeftoverScan.swift"; path = "Sources/MacPulseCore/Uninstaller/AppLeftoverScan.swift"; sourceTree = SOURCE_ROOT; };
+		AA11BB22CC33DD44EE560003 /* AppUninstallResult.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AppUninstallResult.swift"; path = "Sources/MacPulseCore/Uninstaller/AppUninstallResult.swift"; sourceTree = SOURCE_ROOT; };
+		AA11BB22CC33DD44EE560004 /* AppUninstallerError.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AppUninstallerError.swift"; path = "Sources/MacPulseCore/Uninstaller/AppUninstallerError.swift"; sourceTree = SOURCE_ROOT; };
+		AA11BB22CC33DD44EE560005 /* AppUninstallerProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AppUninstallerProvider.swift"; path = "Sources/MacPulseCore/Uninstaller/AppUninstallerProvider.swift"; sourceTree = SOURCE_ROOT; };
+		AA11BB22CC33DD44EE560006 /* AppUninstallerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AppUninstallerView.swift"; path = "Sources/MacPulseCore/Uninstaller/AppUninstallerView.swift"; sourceTree = SOURCE_ROOT; };
+		AA11BB22CC33DD44EE560007 /* AppUninstallerViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "AppUninstallerViewModel.swift"; path = "Sources/MacPulseCore/Uninstaller/AppUninstallerViewModel.swift"; sourceTree = SOURCE_ROOT; };
+		AA11BB22CC33DD44EE560008 /* InstalledApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "InstalledApp.swift"; path = "Sources/MacPulseCore/Uninstaller/InstalledApp.swift"; sourceTree = SOURCE_ROOT; };
+		AA11BB22CC33DD44EE560009 /* InstalledAppRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "InstalledAppRowView.swift"; path = "Sources/MacPulseCore/Uninstaller/InstalledAppRowView.swift"; sourceTree = SOURCE_ROOT; };
+		AA11BB22CC33DD44EE560010 /* LeftoverLocation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "LeftoverLocation.swift"; path = "Sources/MacPulseCore/Uninstaller/LeftoverLocation.swift"; sourceTree = SOURCE_ROOT; };
+		AA11BB22CC33DD44EE560011 /* LeftoverMatcher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "LeftoverMatcher.swift"; path = "Sources/MacPulseCore/Uninstaller/LeftoverMatcher.swift"; sourceTree = SOURCE_ROOT; };
+		AA11BB22CC33DD44EE560012 /* LiveAppUninstallerService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "LiveAppUninstallerService.swift"; path = "Sources/MacPulseCore/Uninstaller/LiveAppUninstallerService.swift"; sourceTree = SOURCE_ROOT; };
 		92C0DE805FFE551D528AA497 /* ProcessApplicationGroup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ProcessApplicationGroup.swift"; path = "Sources/MacPulseCore/Processes/ProcessApplicationGroup.swift"; sourceTree = SOURCE_ROOT; };
 		CC7ECCD9C338B9D9DA74EB8D /* ProcessApplicationGroupRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ProcessApplicationGroupRowView.swift"; path = "Sources/MacPulseCore/Processes/ProcessApplicationGroupRowView.swift"; sourceTree = SOURCE_ROOT; };
 		4B14192A68EDEE14CF626592 /* ProcessGroupBuilder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ProcessGroupBuilder.swift"; path = "Sources/MacPulseCore/Processes/ProcessGroupBuilder.swift"; sourceTree = SOURCE_ROOT; };
@@ -557,6 +613,34 @@
 				07AD751B735B26A692DDFDE1 /* JunkItemRowView.swift */,
 				1CB5E716AB1EEB2ECE2F26FD /* JunkScanSummary.swift */,
 				A6BD0770483F8315FE2554D4 /* LiveJunkCleanerService.swift */,
+				AA11BB22CC33DD44EE559001 /* StartupItemCategory.swift */,
+				AA11BB22CC33DD44EE559002 /* StartupItemStatus.swift */,
+				AA11BB22CC33DD44EE559003 /* StartupItem.swift */,
+				AA11BB22CC33DD44EE559004 /* StartupScanSummary.swift */,
+				AA11BB22CC33DD44EE559005 /* ParsedLaunchPlist.swift */,
+				AA11BB22CC33DD44EE559006 /* StartupPlistParser.swift */,
+				AA11BB22CC33DD44EE559007 /* LaunchctlJobState.swift */,
+				AA11BB22CC33DD44EE559008 /* BTMLoginItemEntry.swift */,
+				AA11BB22CC33DD44EE559009 /* LaunchctlOutputParser.swift */,
+				AA11BB22CC33DD44EE559010 /* StartupManagerError.swift */,
+				AA11BB22CC33DD44EE559011 /* StartupManagerProvider.swift */,
+				AA11BB22CC33DD44EE559012 /* LiveStartupManagerService.swift */,
+				AA11BB22CC33DD44EE559013 /* StartupManagerViewModel.swift */,
+				AA11BB22CC33DD44EE559014 /* StartupItemRowView.swift */,
+				AA11BB22CC33DD44EE559015 /* StartupManagerView.swift */,
+				AA11BB22CC33DD44EE560000 /* AppLeftover.swift */,
+				AA11BB22CC33DD44EE560001 /* AppLeftoverRowView.swift */,
+				AA11BB22CC33DD44EE560002 /* AppLeftoverScan.swift */,
+				AA11BB22CC33DD44EE560003 /* AppUninstallResult.swift */,
+				AA11BB22CC33DD44EE560004 /* AppUninstallerError.swift */,
+				AA11BB22CC33DD44EE560005 /* AppUninstallerProvider.swift */,
+				AA11BB22CC33DD44EE560006 /* AppUninstallerView.swift */,
+				AA11BB22CC33DD44EE560007 /* AppUninstallerViewModel.swift */,
+				AA11BB22CC33DD44EE560008 /* InstalledApp.swift */,
+				AA11BB22CC33DD44EE560009 /* InstalledAppRowView.swift */,
+				AA11BB22CC33DD44EE560010 /* LeftoverLocation.swift */,
+				AA11BB22CC33DD44EE560011 /* LeftoverMatcher.swift */,
+				AA11BB22CC33DD44EE560012 /* LiveAppUninstallerService.swift */,
 				92C0DE805FFE551D528AA497 /* ProcessApplicationGroup.swift */,
 				CC7ECCD9C338B9D9DA74EB8D /* ProcessApplicationGroupRowView.swift */,
 				4B14192A68EDEE14CF626592 /* ProcessGroupBuilder.swift */,
@@ -928,6 +1012,34 @@
 				0FF9D1FD09D8E9FF2C03D88C /* JunkItemRowView.swift in Sources */,
 				17684AF188368CEEE47BF1A7 /* JunkScanSummary.swift in Sources */,
 				23CA544DDFBA485F0F627E21 /* LiveJunkCleanerService.swift in Sources */,
+				AA11BB22CC33DD44EE559101 /* StartupItemCategory.swift in Sources */,
+				AA11BB22CC33DD44EE559102 /* StartupItemStatus.swift in Sources */,
+				AA11BB22CC33DD44EE559103 /* StartupItem.swift in Sources */,
+				AA11BB22CC33DD44EE559104 /* StartupScanSummary.swift in Sources */,
+				AA11BB22CC33DD44EE559105 /* ParsedLaunchPlist.swift in Sources */,
+				AA11BB22CC33DD44EE559106 /* StartupPlistParser.swift in Sources */,
+				AA11BB22CC33DD44EE559107 /* LaunchctlJobState.swift in Sources */,
+				AA11BB22CC33DD44EE559108 /* BTMLoginItemEntry.swift in Sources */,
+				AA11BB22CC33DD44EE559109 /* LaunchctlOutputParser.swift in Sources */,
+				AA11BB22CC33DD44EE559110 /* StartupManagerError.swift in Sources */,
+				AA11BB22CC33DD44EE559111 /* StartupManagerProvider.swift in Sources */,
+				AA11BB22CC33DD44EE559112 /* LiveStartupManagerService.swift in Sources */,
+				AA11BB22CC33DD44EE559113 /* StartupManagerViewModel.swift in Sources */,
+				AA11BB22CC33DD44EE559114 /* StartupItemRowView.swift in Sources */,
+				AA11BB22CC33DD44EE559115 /* StartupManagerView.swift in Sources */,
+				AA11BB22CC33DD44EE570000 /* AppLeftover.swift in Sources */,
+				AA11BB22CC33DD44EE570001 /* AppLeftoverRowView.swift in Sources */,
+				AA11BB22CC33DD44EE570002 /* AppLeftoverScan.swift in Sources */,
+				AA11BB22CC33DD44EE570003 /* AppUninstallResult.swift in Sources */,
+				AA11BB22CC33DD44EE570004 /* AppUninstallerError.swift in Sources */,
+				AA11BB22CC33DD44EE570005 /* AppUninstallerProvider.swift in Sources */,
+				AA11BB22CC33DD44EE570006 /* AppUninstallerView.swift in Sources */,
+				AA11BB22CC33DD44EE570007 /* AppUninstallerViewModel.swift in Sources */,
+				AA11BB22CC33DD44EE570008 /* InstalledApp.swift in Sources */,
+				AA11BB22CC33DD44EE570009 /* InstalledAppRowView.swift in Sources */,
+				AA11BB22CC33DD44EE570010 /* LeftoverLocation.swift in Sources */,
+				AA11BB22CC33DD44EE570011 /* LeftoverMatcher.swift in Sources */,
+				AA11BB22CC33DD44EE570012 /* LiveAppUninstallerService.swift in Sources */,
 				AC17C0617605C93E90E0DB9F /* ProcessApplicationGroup.swift in Sources */,
 				5ADEAADB122A5323D4405D9C /* ProcessApplicationGroupRowView.swift in Sources */,
 				43EB53CA07516A51912C3042 /* ProcessGroupBuilder.swift in Sources */,

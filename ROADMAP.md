@@ -29,12 +29,12 @@ Lista rekomendowanych funkcji do rozbudowy aplikacji (poza bazowym zakresem z [`
   - Status Wi-Fi (siła sygnału RSSI, prędkość linku, lokalne/publiczne IP).
 - [x] **Statystyki dzienne/miesięczne transferu**
   - Podsumowanie zużycia GB per-app (przydatne przy tetheringu).
-- [ ] **Menedżer autostartu (Login Items & LaunchAgents)**
+- [x] **Menedżer autostartu (Login Items & LaunchAgents)**
   - Lista aplikacji i agentów uruchamianych przy starcie systemu z możliwością ich wyłączenia.
 
 ## Priorytet 3 — Czyszczenie zaawansowane i dodatki Power-User
 
-- [ ] **App Uninstaller (usuwanie resztek)**
+- [x] **App Uninstaller (usuwanie resztek)**
   - Wykrywanie powiązanych plików w `~/Library/Application Support`, `Caches` i `Preferences` przy usuwaniu aplikacji.
 - [ ] **Wyszukiwarka duplikatów i starych nieużywanych plików**
   - Wykrywanie identycznych plików (rozmiar + hash) oraz dużych plików nieotwieranych np. > 6 miesięcy.

@@ -7,6 +7,8 @@ public enum NavigationSection: String, CaseIterable, Identifiable, Sendable {
     case network
     case diskScanner
     case junkCleaner
+    case startup
+    case uninstaller
     case settings
 
     public var id: String { rawValue }
@@ -25,6 +27,10 @@ public enum NavigationSection: String, CaseIterable, Identifiable, Sendable {
             return L10n.text("Skaner dysku", en: "Disk Scanner")
         case .junkCleaner:
             return L10n.text("Czyszczenie", en: "Cleaner")
+        case .startup:
+            return L10n.text("Autostart", en: "Startup")
+        case .uninstaller:
+            return L10n.text("Dezinstalator", en: "Uninstaller")
         case .settings:
             return L10n.text("Ustawienia", en: "Settings")
         }
@@ -44,6 +50,10 @@ public enum NavigationSection: String, CaseIterable, Identifiable, Sendable {
             return "internaldrive"
         case .junkCleaner:
             return "sparkles"
+        case .startup:
+            return "power.circle"
+        case .uninstaller:
+            return "trash.square"
         case .settings:
             return "gearshape"
         }
@@ -63,6 +73,10 @@ public enum NavigationSection: String, CaseIterable, Identifiable, Sendable {
             return L10n.text("Wyszukiwanie dużych plików i folderów", en: "Find large files and folders")
         case .junkCleaner:
             return L10n.text("Bezpieczne czyszczenie cache, logów i śmieci", en: "Safe cache, logs, and junk cleanup")
+        case .startup:
+            return L10n.text("Zarządzanie aplikacjami i agentami przy starcie", en: "Manage Login Items and LaunchAgents")
+        case .uninstaller:
+            return L10n.text("Usuwanie aplikacji wraz z resztkami", en: "Remove apps with their leftovers")
         case .settings:
             return L10n.text("Widgety pulpitu i konfiguracja Menu Bar", en: "Desktop widgets and Menu Bar settings")
         }

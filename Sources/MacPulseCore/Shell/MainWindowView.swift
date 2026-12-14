@@ -11,6 +11,8 @@ public struct MainWindowView: View {
     private let networkMonitorViewModel: NetworkMonitorViewModel
     private let diskScannerViewModel: DiskScannerViewModel
     private let junkCleanerViewModel: JunkCleanerViewModel
+    private let startupViewModel: StartupManagerViewModel
+    private let uninstallerViewModel: AppUninstallerViewModel
     private let updateViewModel: AppUpdateViewModel
     private let widgetSettings: WidgetSettingsStore
 
@@ -22,6 +24,8 @@ public struct MainWindowView: View {
         networkMonitorViewModel: NetworkMonitorViewModel = NetworkMonitorViewModel(),
         diskScannerViewModel: DiskScannerViewModel,
         junkCleanerViewModel: JunkCleanerViewModel = JunkCleanerViewModel(cleanerProvider: LiveJunkCleanerService()),
+        startupViewModel: StartupManagerViewModel = StartupManagerViewModel(),
+        uninstallerViewModel: AppUninstallerViewModel = AppUninstallerViewModel(),
         updateViewModel: AppUpdateViewModel = AppUpdateViewModel(),
         widgetSettings: WidgetSettingsStore
     ) {
@@ -32,6 +36,8 @@ public struct MainWindowView: View {
         self.networkMonitorViewModel = networkMonitorViewModel
         self.diskScannerViewModel = diskScannerViewModel
         self.junkCleanerViewModel = junkCleanerViewModel
+        self.startupViewModel = startupViewModel
+        self.uninstallerViewModel = uninstallerViewModel
         self.updateViewModel = updateViewModel
         self.widgetSettings = widgetSettings
     }
@@ -264,6 +270,10 @@ public struct MainWindowView: View {
             DiskScannerView(viewModel: diskScannerViewModel)
         case .junkCleaner:
             JunkCleanerView(viewModel: junkCleanerViewModel)
+        case .startup:
+            StartupManagerView(viewModel: startupViewModel)
+        case .uninstaller:
+            AppUninstallerView(viewModel: uninstallerViewModel)
         case .settings:
             SettingsView(
                 settings: widgetSettings,
