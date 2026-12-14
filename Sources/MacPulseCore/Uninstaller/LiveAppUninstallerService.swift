@@ -150,6 +150,64 @@ public struct LiveAppUninstallerService: AppUninstallerProvider {
         return total
     }
 
+    // MARK: - Administrator fallback
+
+    /// Polecenie powłoki, które przenosi aplikację do Kosza użytkownika i oddaje mu ją na własność,
+    /// żeby opróżnienie Kosza nie wymagało potem hasła. `LC_ALL=C` daje angielskie komunikaty `mv`,
+    /// po których rozpoznajemy blokadę „Zarządzanie aplikacjami”.
+    static func administratorTrashCommand(source: URL, destination: URL, uid: uid_t, gid: gid_t) -> String {
+        let src = shellQuoted(source.path)
+        let dst = shellQuoted(destination.path)
+        return "export LC_ALL=C; /bin/mv \(src) \(dst) && /usr/sbin/chown -R \(uid):\(gid) \(dst)"
+    }
+
+    static func shellQuoted(_ value: String) -> String {
+        "'" + value.replacingOccurrences(of: "'", with: "'\\''") + "'"
+    }
+
+    /// Wolna nazwa w ~/.Trash, np. „App 2.app”, gdy „App.app” już tam leży.
+    static func trashDestination(for url: URL, trashURL: URL, fileManager: FileManager = .default) -> URL {
+        let ext = url.pathExtension
+        let base = url.deletingPathExtension().lastPathComponent
+        var candidate = trashURL.appendingPathComponent(url.lastPathComponent)
+        var index = 2
+        while fileManager.fileExists(atPath: candidate.path) {
+            let name = ext.isEmpty ? "\(base) \(index)" : "\(base) \(index).\(ext)"
+            candidate = trashURL.appendingPathComponent(name)
+            index += 1
+        }
+        return candidate
+    }
+
+    private static func moveToTrashAsAdministrator(_ appURL: URL) async throws {
+        let trashURL = FileManager.default.homeDirectoryForCurrentUser.appendingPathComponent(".Trash", isDirectory: true)
+        let destination = trashDestination(for: appURL, trashURL: trashURL)
+        let command = administratorTrashCommand(source: appURL, destination: destination, uid: getuid(), gid: getgid())
+        let escaped = command
+            .replacingOccurrences(of: "\\", with: "\\\\")
+            .replacingOccurrences(of: "\"", with: "\\\"")
+        let source = "do shell script \"\(escaped)\" with administrator privileges"
+
+        // NSAppleScript nie jest bezpieczny wątkowo, więc uruchamiamy go na głównym wątku.
+        let failure: (number: Int?, message: String)? = await MainActor.run {
+            var info: NSDictionary?
+            NSAppleScript(source: source)?.executeAndReturnError(&info)
+            guard let info else { return nil }
+            return (info[NSAppleScript.errorNumber] as? Int, info[NSAppleScript.errorMessage] as? String ?? "")
+        }
+        guard let (number, message) = failure else { return }
+
+        if number == -128 { // userCanceledErr
+            throw AppUninstallerError.authorizationCancelled
+        }
+        if message.contains("Operation not permitted") {
+            throw AppUninstallerError.appManagementPermissionRequired
+        }
+        throw AppUninstallerError.trashFailed(
+            L10n.text("Błąd polecenia administratora (\(number ?? 0)).", en: "Administrator command failed (\(number ?? 0)).")
+        )
+    }
+
     // MARK: - Uninstall
 
     public func uninstall(app: InstalledApp, leftovers: [AppLeftover]) async throws -> AppUninstallResult {
@@ -163,11 +221,17 @@ public struct LiveAppUninstallerService: AppUninstallerProvider {
 
         let appSize = await Task.detached(priority: .utility) { Self.allocatedSize(of: app.url) }.value
 
-        // NSWorkspace.recycle sam poprosi o hasło administratora, jeśli aplikacja należy do roota.
         do {
             _ = try await NSWorkspace.shared.recycle([app.url])
         } catch {
-            throw AppUninstallerError.trashFailed(error.localizedDescription)
+            if !FileManager.default.isWritableFile(atPath: app.url.path) {
+                // Aplikacja należy do roota (np. z App Store): tak jak Finder prosimy o hasło administratora.
+                try await Self.moveToTrashAsAdministrator(app.url)
+            } else if AppUninstallerError.isPermissionDenied(error) {
+                throw AppUninstallerError.appManagementPermissionRequired
+            } else {
+                throw AppUninstallerError.trashFailed(SystemErrorText.describe(error))
+            }
         }
 
         var trashedIDs = Set<String>()

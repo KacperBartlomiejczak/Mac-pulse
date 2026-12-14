@@ -98,6 +98,15 @@ public struct AppUninstallerView: View {
 
             Spacer()
 
+            if viewModel.needsAppManagementPermission {
+                Button {
+                    viewModel.openAppManagementSettings()
+                } label: {
+                    Label(L10n.text("Otwórz Ustawienia", en: "Open Settings"), systemImage: "gearshape")
+                }
+                .buttonStyle(GamingButtonStyle(variant: .secondary))
+            }
+
             Button {
                 viewModel.clearStatusBanner()
             } label: {

@@ -37,13 +37,16 @@ struct AppUninstallerViewModelTests {
     private let prefs = AppLeftover(url: URL(fileURLWithPath: "/tmp/com.acme.Editor.plist"), location: .preferences, sizeBytes: 100)
     private let support = AppLeftover(url: URL(fileURLWithPath: "/tmp/com.acme.Editor"), location: .applicationSupport, sizeBytes: 900)
 
-    private func makeViewModel(error: AppUninstallerError? = nil) -> (AppUninstallerViewModel, MockUninstallerProvider) {
+    private func makeViewModel(
+        error: AppUninstallerError? = nil,
+        openURL: @escaping @MainActor (URL) -> Void = { _ in }
+    ) -> (AppUninstallerViewModel, MockUninstallerProvider) {
         let provider = MockUninstallerProvider(
             apps: [editor, safari],
             scan: AppLeftoverScan(appSizeBytes: 1000, leftovers: [support, prefs]),
             error: error
         )
-        return (AppUninstallerViewModel(provider: provider), provider)
+        return (AppUninstallerViewModel(provider: provider, openURL: openURL), provider)
     }
 
     @Test("Selecting an app scans leftovers and preselects them all")
@@ -113,5 +116,51 @@ struct AppUninstallerViewModelTests {
 
         #expect(vm.apps.contains(editor))
         #expect(vm.statusBannerMessage == AppUninstallerError.appIsRunning.localizedDescription)
+    }
+
+    @Test("Cancelling the administrator password prompt keeps the app and shows no error")
+    func authorizationCancelled() async {
+        var opened: [URL] = []
+        let (vm, _) = makeViewModel(error: .authorizationCancelled, openURL: { opened.append($0) })
+        await vm.refresh()
+        await vm.select(editor)
+        vm.requestUninstall()
+        await vm.confirmUninstall()
+
+        #expect(vm.apps.contains(editor))
+        #expect(vm.statusBannerMessage == nil)
+        #expect(!vm.needsAppManagementPermission)
+        #expect(opened.isEmpty)
+    }
+
+    @Test("Missing App Management permission opens System Settings and shows a localized message")
+    func appManagementPermission() async {
+        var opened: [URL] = []
+        let (vm, _) = makeViewModel(error: .appManagementPermissionRequired, openURL: { opened.append($0) })
+        await vm.refresh()
+        await vm.select(editor)
+        vm.requestUninstall()
+        await vm.confirmUninstall()
+
+        #expect(vm.needsAppManagementPermission)
+        #expect(opened.map(\.absoluteString) == ["x-apple.systempreferences:com.apple.preference.security?Privacy_AppBundles"])
+        #expect(vm.statusBannerMessage == AppUninstallerError.appManagementPermissionRequired.localizedDescription)
+        #expect(vm.apps.contains(editor))
+
+        vm.clearStatusBanner()
+        #expect(!vm.needsAppManagementPermission)
+    }
+
+    @Test(
+        "Permission errors are recognized, including nested ones",
+        arguments: [
+            (NSError(domain: NSCocoaErrorDomain, code: NSFileWriteNoPermissionError), true),
+            (NSError(domain: NSPOSIXErrorDomain, code: Int(EPERM)), true),
+            (NSError(domain: NSCocoaErrorDomain, code: 1, userInfo: [NSUnderlyingErrorKey: NSError(domain: NSPOSIXErrorDomain, code: Int(EACCES))]), true),
+            (NSError(domain: NSCocoaErrorDomain, code: NSFileNoSuchFileError), false)
+        ]
+    )
+    func permissionDetection(error: NSError, expected: Bool) {
+        #expect(AppUninstallerError.isPermissionDenied(error) == expected)
     }
 }

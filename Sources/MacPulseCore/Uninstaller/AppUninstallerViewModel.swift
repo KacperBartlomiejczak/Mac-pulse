@@ -17,12 +17,18 @@ public final class AppUninstallerViewModel {
     public private(set) var isScanningLeftovers = false
     public private(set) var isUninstalling = false
     public private(set) var statusBannerMessage: String?
+    public private(set) var needsAppManagementPermission = false
 
     private let provider: any AppUninstallerProvider
     private var scanToken = 0
+    private let openURL: @MainActor (URL) -> Void
 
-    public init(provider: any AppUninstallerProvider = LiveAppUninstallerService()) {
+    public init(
+        provider: any AppUninstallerProvider = LiveAppUninstallerService(),
+        openURL: @escaping @MainActor (URL) -> Void = { NSWorkspace.shared.open($0) }
+    ) {
         self.provider = provider
+        self.openURL = openURL
     }
 
     // MARK: - Computed
@@ -129,6 +135,7 @@ public final class AppUninstallerViewModel {
 
         isUninstalling = true
         statusBannerMessage = nil
+        needsAppManagementPermission = false
         let chosen = leftovers.filter { selectedLeftoverIDs.contains($0.id) }
 
         do {
@@ -147,6 +154,12 @@ public final class AppUninstallerViewModel {
                 )
             }
             statusBannerMessage = message
+        } catch AppUninstallerError.appManagementPermissionRequired {
+            statusBannerMessage = AppUninstallerError.appManagementPermissionRequired.localizedDescription
+            needsAppManagementPermission = true
+            openAppManagementSettings()
+        } catch AppUninstallerError.authorizationCancelled {
+            statusBannerMessage = nil
         } catch {
             statusBannerMessage = error.localizedDescription
         }
@@ -158,8 +171,15 @@ public final class AppUninstallerViewModel {
         NSWorkspace.shared.activateFileViewerSelecting([url])
     }
 
+    public func openAppManagementSettings() {
+        if let url = URL(string: "x-apple.systempreferences:com.apple.preference.security?Privacy_AppBundles") {
+            openURL(url)
+        }
+    }
+
     public func clearStatusBanner() {
         statusBannerMessage = nil
+        needsAppManagementPermission = false
     }
 
     private func clearSelection() {

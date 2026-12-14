@@ -105,8 +105,8 @@ scripts/build-dmg.sh 1.1.0
 Tagging and pushing a version automatically triggers [`.github/workflows/release.yml`](.github/workflows/release.yml), which builds the Release `.dmg` on `macos-latest` and publishes a GitHub Release using `RELEASE_NOTES.md`:
 
 ```bash
-git tag -a v1.3.0 -m "MacPulse v1.3.0"
-git push origin main v1.3.0
+git tag -a v1.3.1 -m "MacPulse v1.3.1"
+git push origin main v1.3.1
 ```
 
 ---

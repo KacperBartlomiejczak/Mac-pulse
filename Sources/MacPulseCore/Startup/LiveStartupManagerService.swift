@@ -139,7 +139,7 @@ public final class LiveStartupManagerService: StartupManagerProvider, Sendable {
             do {
                 try FileManager.default.trashItem(at: plistURL, resultingItemURL: nil)
             } catch {
-                throw StartupManagerError.trashFailed(error.localizedDescription)
+                throw StartupManagerError.trashFailed(SystemErrorText.describe(error))
             }
         }.value
     }
