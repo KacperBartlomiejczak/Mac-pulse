@@ -10,6 +10,7 @@ public struct MainWindowView: View {
     private let timelineViewModel: TimelineViewModel
     private let networkMonitorViewModel: NetworkMonitorViewModel
     private let diskScannerViewModel: DiskScannerViewModel
+    private let duplicateFinderViewModel: DuplicateFinderViewModel
     private let junkCleanerViewModel: JunkCleanerViewModel
     private let startupViewModel: StartupManagerViewModel
     private let uninstallerViewModel: AppUninstallerViewModel
@@ -23,6 +24,7 @@ public struct MainWindowView: View {
         timelineViewModel: TimelineViewModel = TimelineViewModel(),
         networkMonitorViewModel: NetworkMonitorViewModel = NetworkMonitorViewModel(),
         diskScannerViewModel: DiskScannerViewModel,
+        duplicateFinderViewModel: DuplicateFinderViewModel = DuplicateFinderViewModel(),
         junkCleanerViewModel: JunkCleanerViewModel = JunkCleanerViewModel(cleanerProvider: LiveJunkCleanerService()),
         startupViewModel: StartupManagerViewModel = StartupManagerViewModel(),
         uninstallerViewModel: AppUninstallerViewModel = AppUninstallerViewModel(),
@@ -35,6 +37,7 @@ public struct MainWindowView: View {
         self.timelineViewModel = timelineViewModel
         self.networkMonitorViewModel = networkMonitorViewModel
         self.diskScannerViewModel = diskScannerViewModel
+        self.duplicateFinderViewModel = duplicateFinderViewModel
         self.junkCleanerViewModel = junkCleanerViewModel
         self.startupViewModel = startupViewModel
         self.uninstallerViewModel = uninstallerViewModel
@@ -272,6 +275,8 @@ public struct MainWindowView: View {
             JunkCleanerView(viewModel: junkCleanerViewModel)
         case .startup:
             StartupManagerView(viewModel: startupViewModel)
+        case .duplicates:
+            DuplicateFinderView(viewModel: duplicateFinderViewModel)
         case .uninstaller:
             AppUninstallerView(viewModel: uninstallerViewModel)
         case .settings:

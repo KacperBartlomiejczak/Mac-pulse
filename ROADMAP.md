@@ -36,7 +36,7 @@ Lista rekomendowanych funkcji do rozbudowy aplikacji (poza bazowym zakresem z [`
 
 - [x] **App Uninstaller (usuwanie resztek)**
   - Wykrywanie powiązanych plików w `~/Library/Application Support`, `Caches` i `Preferences` przy usuwaniu aplikacji.
-- [ ] **Wyszukiwarka duplikatów i starych nieużywanych plików**
+- [x] **Wyszukiwarka duplikatów i starych nieużywanych plików**
   - Wykrywanie identycznych plików (rozmiar + hash) oraz dużych plików nieotwieranych np. > 6 miesięcy.
 - [ ] **Tryb „Boost / Game Mode”**
   - Profil użytkownika zamykający wybrane ciężkie aplikacje w tle jednym kliknięciem (np. Docker, Slack, przeglądarki).

@@ -6,6 +6,7 @@ public enum NavigationSection: String, CaseIterable, Identifiable, Sendable {
     case timeline
     case network
     case diskScanner
+    case duplicates
     case junkCleaner
     case startup
     case uninstaller
@@ -25,6 +26,8 @@ public enum NavigationSection: String, CaseIterable, Identifiable, Sendable {
             return L10n.text("Sieć", en: "Network")
         case .diskScanner:
             return L10n.text("Skaner dysku", en: "Disk Scanner")
+        case .duplicates:
+            return L10n.text("Duplikaty", en: "Duplicates")
         case .junkCleaner:
             return L10n.text("Czyszczenie", en: "Cleaner")
         case .startup:
@@ -48,6 +51,8 @@ public enum NavigationSection: String, CaseIterable, Identifiable, Sendable {
             return "network"
         case .diskScanner:
             return "internaldrive"
+        case .duplicates:
+            return "doc.on.doc"
         case .junkCleaner:
             return "sparkles"
         case .startup:
@@ -71,6 +76,8 @@ public enum NavigationSection: String, CaseIterable, Identifiable, Sendable {
             return L10n.text("Aktywne połączenia procesów i status Wi-Fi", en: "Active per-process connections and Wi-Fi status")
         case .diskScanner:
             return L10n.text("Wyszukiwanie dużych plików i folderów", en: "Find large files and folders")
+        case .duplicates:
+            return L10n.text("Identyczne kopie i dawno nieotwierane pliki", en: "Identical copies and long-unopened files")
         case .junkCleaner:
             return L10n.text("Bezpieczne czyszczenie cache, logów i śmieci", en: "Safe cache, logs, and junk cleanup")
         case .startup:

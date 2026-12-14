@@ -19,6 +19,7 @@ struct MacPulseApp: App {
     @State private var junkCleanerViewModel = JunkCleanerViewModel(
         cleanerProvider: LiveJunkCleanerService()
     )
+    @State private var duplicateFinderViewModel = DuplicateFinderViewModel()
     @State private var startupViewModel = StartupManagerViewModel()
     @State private var uninstallerViewModel = AppUninstallerViewModel()
     @State private var updateViewModel = AppUpdateViewModel()
@@ -42,6 +43,7 @@ struct MacPulseApp: App {
                 timelineViewModel: timelineViewModel,
                 networkMonitorViewModel: networkMonitorViewModel,
                 diskScannerViewModel: diskScannerViewModel,
+                duplicateFinderViewModel: duplicateFinderViewModel,
                 junkCleanerViewModel: junkCleanerViewModel,
                 startupViewModel: startupViewModel,
                 uninstallerViewModel: uninstallerViewModel,

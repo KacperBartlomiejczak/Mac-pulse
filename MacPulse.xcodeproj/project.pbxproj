@@ -137,6 +137,20 @@
 		AA11BB22CC33DD44EE570010 /* LeftoverLocation.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA11BB22CC33DD44EE560010 /* LeftoverLocation.swift */; };
 		AA11BB22CC33DD44EE570011 /* LeftoverMatcher.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA11BB22CC33DD44EE560011 /* LeftoverMatcher.swift */; };
 		AA11BB22CC33DD44EE570012 /* LiveAppUninstallerService.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA11BB22CC33DD44EE560012 /* LiveAppUninstallerService.swift */; };
+		AA11BB22CC33DD44EE590000 /* DuplicateFileRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA11BB22CC33DD44EE580000 /* DuplicateFileRowView.swift */; };
+		AA11BB22CC33DD44EE590001 /* DuplicateFinder.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA11BB22CC33DD44EE580001 /* DuplicateFinder.swift */; };
+		AA11BB22CC33DD44EE590002 /* DuplicateFinderProvider.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA11BB22CC33DD44EE580002 /* DuplicateFinderProvider.swift */; };
+		AA11BB22CC33DD44EE590003 /* DuplicateFinderTab.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA11BB22CC33DD44EE580003 /* DuplicateFinderTab.swift */; };
+		AA11BB22CC33DD44EE590004 /* DuplicateFinderView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA11BB22CC33DD44EE580004 /* DuplicateFinderView.swift */; };
+		AA11BB22CC33DD44EE590005 /* DuplicateFinderViewModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA11BB22CC33DD44EE580005 /* DuplicateFinderViewModel.swift */; };
+		AA11BB22CC33DD44EE590006 /* DuplicateGroup.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA11BB22CC33DD44EE580006 /* DuplicateGroup.swift */; };
+		AA11BB22CC33DD44EE590007 /* DuplicateScanProgress.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA11BB22CC33DD44EE580007 /* DuplicateScanProgress.swift */; };
+		AA11BB22CC33DD44EE590008 /* DuplicateScanResult.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA11BB22CC33DD44EE580008 /* DuplicateScanResult.swift */; };
+		AA11BB22CC33DD44EE590009 /* DuplicateTrashResult.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA11BB22CC33DD44EE580009 /* DuplicateTrashResult.swift */; };
+		AA11BB22CC33DD44EE590010 /* FileHasher.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA11BB22CC33DD44EE580010 /* FileHasher.swift */; };
+		AA11BB22CC33DD44EE590011 /* LiveDuplicateFinderService.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA11BB22CC33DD44EE580011 /* LiveDuplicateFinderService.swift */; };
+		AA11BB22CC33DD44EE590012 /* ScannedFile.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA11BB22CC33DD44EE580012 /* ScannedFile.swift */; };
+		AA11BB22CC33DD44EE590013 /* StaleFileAge.swift in Sources */ = {isa = PBXBuildFile; fileRef = AA11BB22CC33DD44EE580013 /* StaleFileAge.swift */; };
 		AC17C0617605C93E90E0DB9F /* ProcessApplicationGroup.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92C0DE805FFE551D528AA497 /* ProcessApplicationGroup.swift */; };
 		5ADEAADB122A5323D4405D9C /* ProcessApplicationGroupRowView.swift in Sources */ = {isa = PBXBuildFile; fileRef = CC7ECCD9C338B9D9DA74EB8D /* ProcessApplicationGroupRowView.swift */; };
 		43EB53CA07516A51912C3042 /* ProcessGroupBuilder.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4B14192A68EDEE14CF626592 /* ProcessGroupBuilder.swift */; };
@@ -380,6 +394,20 @@
 		AA11BB22CC33DD44EE560010 /* LeftoverLocation.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "LeftoverLocation.swift"; path = "Sources/MacPulseCore/Uninstaller/LeftoverLocation.swift"; sourceTree = SOURCE_ROOT; };
 		AA11BB22CC33DD44EE560011 /* LeftoverMatcher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "LeftoverMatcher.swift"; path = "Sources/MacPulseCore/Uninstaller/LeftoverMatcher.swift"; sourceTree = SOURCE_ROOT; };
 		AA11BB22CC33DD44EE560012 /* LiveAppUninstallerService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "LiveAppUninstallerService.swift"; path = "Sources/MacPulseCore/Uninstaller/LiveAppUninstallerService.swift"; sourceTree = SOURCE_ROOT; };
+		AA11BB22CC33DD44EE580000 /* DuplicateFileRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DuplicateFileRowView.swift"; path = "Sources/MacPulseCore/Duplicates/DuplicateFileRowView.swift"; sourceTree = SOURCE_ROOT; };
+		AA11BB22CC33DD44EE580001 /* DuplicateFinder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DuplicateFinder.swift"; path = "Sources/MacPulseCore/Duplicates/DuplicateFinder.swift"; sourceTree = SOURCE_ROOT; };
+		AA11BB22CC33DD44EE580002 /* DuplicateFinderProvider.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DuplicateFinderProvider.swift"; path = "Sources/MacPulseCore/Duplicates/DuplicateFinderProvider.swift"; sourceTree = SOURCE_ROOT; };
+		AA11BB22CC33DD44EE580003 /* DuplicateFinderTab.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DuplicateFinderTab.swift"; path = "Sources/MacPulseCore/Duplicates/DuplicateFinderTab.swift"; sourceTree = SOURCE_ROOT; };
+		AA11BB22CC33DD44EE580004 /* DuplicateFinderView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DuplicateFinderView.swift"; path = "Sources/MacPulseCore/Duplicates/DuplicateFinderView.swift"; sourceTree = SOURCE_ROOT; };
+		AA11BB22CC33DD44EE580005 /* DuplicateFinderViewModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DuplicateFinderViewModel.swift"; path = "Sources/MacPulseCore/Duplicates/DuplicateFinderViewModel.swift"; sourceTree = SOURCE_ROOT; };
+		AA11BB22CC33DD44EE580006 /* DuplicateGroup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DuplicateGroup.swift"; path = "Sources/MacPulseCore/Duplicates/DuplicateGroup.swift"; sourceTree = SOURCE_ROOT; };
+		AA11BB22CC33DD44EE580007 /* DuplicateScanProgress.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DuplicateScanProgress.swift"; path = "Sources/MacPulseCore/Duplicates/DuplicateScanProgress.swift"; sourceTree = SOURCE_ROOT; };
+		AA11BB22CC33DD44EE580008 /* DuplicateScanResult.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DuplicateScanResult.swift"; path = "Sources/MacPulseCore/Duplicates/DuplicateScanResult.swift"; sourceTree = SOURCE_ROOT; };
+		AA11BB22CC33DD44EE580009 /* DuplicateTrashResult.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "DuplicateTrashResult.swift"; path = "Sources/MacPulseCore/Duplicates/DuplicateTrashResult.swift"; sourceTree = SOURCE_ROOT; };
+		AA11BB22CC33DD44EE580010 /* FileHasher.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "FileHasher.swift"; path = "Sources/MacPulseCore/Duplicates/FileHasher.swift"; sourceTree = SOURCE_ROOT; };
+		AA11BB22CC33DD44EE580011 /* LiveDuplicateFinderService.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "LiveDuplicateFinderService.swift"; path = "Sources/MacPulseCore/Duplicates/LiveDuplicateFinderService.swift"; sourceTree = SOURCE_ROOT; };
+		AA11BB22CC33DD44EE580012 /* ScannedFile.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ScannedFile.swift"; path = "Sources/MacPulseCore/Duplicates/ScannedFile.swift"; sourceTree = SOURCE_ROOT; };
+		AA11BB22CC33DD44EE580013 /* StaleFileAge.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "StaleFileAge.swift"; path = "Sources/MacPulseCore/Duplicates/StaleFileAge.swift"; sourceTree = SOURCE_ROOT; };
 		92C0DE805FFE551D528AA497 /* ProcessApplicationGroup.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ProcessApplicationGroup.swift"; path = "Sources/MacPulseCore/Processes/ProcessApplicationGroup.swift"; sourceTree = SOURCE_ROOT; };
 		CC7ECCD9C338B9D9DA74EB8D /* ProcessApplicationGroupRowView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ProcessApplicationGroupRowView.swift"; path = "Sources/MacPulseCore/Processes/ProcessApplicationGroupRowView.swift"; sourceTree = SOURCE_ROOT; };
 		4B14192A68EDEE14CF626592 /* ProcessGroupBuilder.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; name = "ProcessGroupBuilder.swift"; path = "Sources/MacPulseCore/Processes/ProcessGroupBuilder.swift"; sourceTree = SOURCE_ROOT; };
@@ -641,6 +669,20 @@
 				AA11BB22CC33DD44EE560010 /* LeftoverLocation.swift */,
 				AA11BB22CC33DD44EE560011 /* LeftoverMatcher.swift */,
 				AA11BB22CC33DD44EE560012 /* LiveAppUninstallerService.swift */,
+				AA11BB22CC33DD44EE580000 /* DuplicateFileRowView.swift */,
+				AA11BB22CC33DD44EE580001 /* DuplicateFinder.swift */,
+				AA11BB22CC33DD44EE580002 /* DuplicateFinderProvider.swift */,
+				AA11BB22CC33DD44EE580003 /* DuplicateFinderTab.swift */,
+				AA11BB22CC33DD44EE580004 /* DuplicateFinderView.swift */,
+				AA11BB22CC33DD44EE580005 /* DuplicateFinderViewModel.swift */,
+				AA11BB22CC33DD44EE580006 /* DuplicateGroup.swift */,
+				AA11BB22CC33DD44EE580007 /* DuplicateScanProgress.swift */,
+				AA11BB22CC33DD44EE580008 /* DuplicateScanResult.swift */,
+				AA11BB22CC33DD44EE580009 /* DuplicateTrashResult.swift */,
+				AA11BB22CC33DD44EE580010 /* FileHasher.swift */,
+				AA11BB22CC33DD44EE580011 /* LiveDuplicateFinderService.swift */,
+				AA11BB22CC33DD44EE580012 /* ScannedFile.swift */,
+				AA11BB22CC33DD44EE580013 /* StaleFileAge.swift */,
 				92C0DE805FFE551D528AA497 /* ProcessApplicationGroup.swift */,
 				CC7ECCD9C338B9D9DA74EB8D /* ProcessApplicationGroupRowView.swift */,
 				4B14192A68EDEE14CF626592 /* ProcessGroupBuilder.swift */,
@@ -1040,6 +1082,20 @@
 				AA11BB22CC33DD44EE570010 /* LeftoverLocation.swift in Sources */,
 				AA11BB22CC33DD44EE570011 /* LeftoverMatcher.swift in Sources */,
 				AA11BB22CC33DD44EE570012 /* LiveAppUninstallerService.swift in Sources */,
+				AA11BB22CC33DD44EE590000 /* DuplicateFileRowView.swift in Sources */,
+				AA11BB22CC33DD44EE590001 /* DuplicateFinder.swift in Sources */,
+				AA11BB22CC33DD44EE590002 /* DuplicateFinderProvider.swift in Sources */,
+				AA11BB22CC33DD44EE590003 /* DuplicateFinderTab.swift in Sources */,
+				AA11BB22CC33DD44EE590004 /* DuplicateFinderView.swift in Sources */,
+				AA11BB22CC33DD44EE590005 /* DuplicateFinderViewModel.swift in Sources */,
+				AA11BB22CC33DD44EE590006 /* DuplicateGroup.swift in Sources */,
+				AA11BB22CC33DD44EE590007 /* DuplicateScanProgress.swift in Sources */,
+				AA11BB22CC33DD44EE590008 /* DuplicateScanResult.swift in Sources */,
+				AA11BB22CC33DD44EE590009 /* DuplicateTrashResult.swift in Sources */,
+				AA11BB22CC33DD44EE590010 /* FileHasher.swift in Sources */,
+				AA11BB22CC33DD44EE590011 /* LiveDuplicateFinderService.swift in Sources */,
+				AA11BB22CC33DD44EE590012 /* ScannedFile.swift in Sources */,
+				AA11BB22CC33DD44EE590013 /* StaleFileAge.swift in Sources */,
 				AC17C0617605C93E90E0DB9F /* ProcessApplicationGroup.swift in Sources */,
 				5ADEAADB122A5323D4405D9C /* ProcessApplicationGroupRowView.swift in Sources */,
 				43EB53CA07516A51912C3042 /* ProcessGroupBuilder.swift in Sources */,
